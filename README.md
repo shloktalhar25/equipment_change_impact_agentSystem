@@ -9,5 +9,7 @@ Today people do this by hand with spreadsheets, and it takes weeks. The client w
 
 
 start the frontend: python -m http.server 5500 --directory frontend
+--
 start the backend : uvicorn src.api.main:app --reload
+--
 localhost:5500
