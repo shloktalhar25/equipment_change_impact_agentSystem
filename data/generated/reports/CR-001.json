@@ -1,0 +1,415 @@
+{
+    "request_id": "CR-001",
+    "change_type": "replace_part",
+    "description": "Replace C-1001 with C-0018 on every board.",
+    "impact": {
+        "changed_component": {
+            "component_id": "COMP-001",
+            "part_number": "C-1001",
+            "class": "capacitor",
+            "supplier": "Supplier-A",
+            "lifecycle_status": "active"
+        },
+        "change_type": "replace_part",
+        "affected_assemblies": [
+            {
+                "assembly_id": "A-003",
+                "impact_type": "direct",
+                "evidence": [
+                    "BOM:A-003:COMP-001:C3"
+                ]
+            },
+            {
+                "assembly_id": "A-004",
+                "impact_type": "direct",
+                "evidence": [
+                    "BOM:A-004:COMP-001:C3"
+                ]
+            },
+            {
+                "assembly_id": "A-009",
+                "impact_type": "direct",
+                "evidence": [
+                    "BOM:A-009:COMP-001:C3"
+                ]
+            },
+            {
+                "assembly_id": "A-010",
+                "impact_type": "direct",
+                "evidence": [
+                    "BOM:A-010:COMP-001:C3"
+                ]
+            },
+            {
+                "assembly_id": "A-016",
+                "impact_type": "direct",
+                "evidence": [
+                    "BOM:A-016:COMP-001:C3"
+                ]
+            },
+            {
+                "assembly_id": "A-017",
+                "impact_type": "direct",
+                "evidence": [
+                    "BOM:A-017:COMP-001:C3"
+                ]
+            },
+            {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "evidence": [
+                    "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-010"
+                ]
+            },
+            {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "evidence": [
+                    "ASSEMBLY:A-003",
+                    "ASSEMBLY:A-004"
+                ]
+            },
+            {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "evidence": [
+                    "ASSEMBLY:A-017",
+                    "ASSEMBLY:A-016"
+                ]
+            },
+            {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "evidence": [
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "evidence": [
+                    "ASSEMBLY:A-015"
+                ]
+            },
+            {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "evidence": [
+                    "ASSEMBLY:A-002"
+                ]
+            }
+        ],
+        "affected_products": [
+            {
+                "product_id": "P-001",
+                "product_name": "Spectrometer",
+                "affected_assemblies": [
+                    "A-003",
+                    "A-004",
+                    "A-002",
+                    "A-001"
+                ]
+            },
+            {
+                "product_id": "P-002",
+                "product_name": "Chromatography Analyzer",
+                "affected_assemblies": [
+                    "A-009",
+                    "A-010",
+                    "A-008",
+                    "A-007"
+                ]
+            },
+            {
+                "product_id": "P-003",
+                "product_name": "Particle Size Analyzer",
+                "affected_assemblies": [
+                    "A-016",
+                    "A-017",
+                    "A-015",
+                    "A-014"
+                ]
+            }
+        ],
+        "affected_tests": [
+            {
+                "test_id": "TEST-005",
+                "name": "Electrical Test 5",
+                "type": "electrical",
+                "applies_to_assembly_id": "A-003",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-011",
+                "name": "Functional Test 11",
+                "type": "functional",
+                "applies_to_assembly_id": "A-003",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-008",
+                "name": "Calibration Test 8",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-004",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-004",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-006",
+                "name": "Calibration Test 6",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-009",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-010",
+                "name": "Electrical Test 10",
+                "type": "electrical",
+                "applies_to_assembly_id": "A-009",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-017",
+                "name": "Calibration Test 17",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-009",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-002",
+                "name": "Functional Test 2",
+                "type": "functional",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-003",
+                "name": "Environmental Test 3",
+                "type": "environmental",
+                "applies_to_assembly_id": "A-008",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-009",
+                "name": "Electrical Test 9",
+                "type": "electrical",
+                "applies_to_assembly_id": "A-008",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-024",
+                "name": "Calibration Test 24",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-008",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-019",
+                "name": "Functional Test 19",
+                "type": "functional",
+                "applies_to_assembly_id": "A-015",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-007",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "applies_to_assembly_id": "A-014",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-023",
+                "name": "Functional Test 23",
+                "type": "functional",
+                "applies_to_assembly_id": "A-001",
+                "applies_to_component_class": ""
+            },
+            {
+                "test_id": "TEST-034",
+                "name": "Incoming Inspection Test 34",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "",
+                "applies_to_component_class": "capacitor"
+            }
+        ],
+        "affected_documents": [
+            {
+                "doc_id": "DOC-001",
+                "title": "Supplier Qualification 1",
+                "type": "supplier_qualification",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-015",
+                "title": "Supplier Qualification 15",
+                "type": "supplier_qualification",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-019",
+                "title": "Assembly Instruction 19",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-025",
+                "title": "Assembly Instruction 25",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-016",
+                "title": "Drawing 16",
+                "type": "drawing",
+                "linked_assembly_id": "A-016",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-010",
+                "title": "Service Manual 10",
+                "type": "service_manual",
+                "linked_assembly_id": "A-017",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-018",
+                "title": "Test Procedure 18",
+                "type": "test_procedure",
+                "linked_assembly_id": "A-008",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-022",
+                "title": "Drawing 22",
+                "type": "drawing",
+                "linked_assembly_id": "A-008",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-009",
+                "title": "Test Procedure 9",
+                "type": "test_procedure",
+                "linked_assembly_id": "A-002",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-003",
+                "title": "Drawing 3",
+                "type": "drawing",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-012",
+                "title": "Drawing 12",
+                "type": "drawing",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-023",
+                "title": "Drawing 23",
+                "type": "drawing",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "linked_assembly_id": "A-007",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "linked_assembly_id": "A-014",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-007",
+                "title": "Assembly Instruction 7",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-001",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-017",
+                "title": "Assembly Instruction 17",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-001",
+                "linked_component_class": ""
+            },
+            {
+                "doc_id": "DOC-020",
+                "title": "Assembly Instruction 20",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-001",
+                "linked_component_class": ""
+            }
+        ]
+    },
+    "explanation": {
+        "executive_summary": "Replacing capacitor C-1001 with C-0018 on every board will affect 12 assemblies (6 directly, 6 parent), 3 products, 19 test items, and 18 documentation items.",
+        "change_overview": "The proposed change substitutes part number C-1001 (a capacitor supplied by Supplier‑A) with part number C-0018 on all applicable printed circuit boards.",
+        "assembly_analysis": "A total of 12 assemblies are impacted. Six assemblies contain the original capacitor and will require the part swap directly. An additional six assemblies are parent assemblies that incorporate the directly impacted assemblies and therefore will be affected through their sub‑assembly relationship.",
+        "product_analysis": "Three distinct products include the affected assemblies, so each of those product configurations will experience the component substitution.",
+        "test_analysis": "Nineteen test records are linked to the change. The distribution by test type is: electrical (3), functional (4), calibration (4), incoming inspection (6), and environmental (2). All these tests will need to be reviewed or re‑executed to verify the new capacitor performance.",
+        "document_analysis": "Eighteen documents reference the affected component. They are categorized as supplier qualification (3), assembly instruction (5), drawing (6), service manual (2), and test procedure (2). These documents will require updates to reflect the new part number and any associated specification changes.",
+        "limitations": [
+            "Analysis is limited to the counts and categories provided; no specific assembly, product, test, or document identifiers are disclosed.",
+            "The report does not assess electrical, mechanical, or functional compatibility of the replacement part.",
+            "Impact on cost, schedule, or downstream supply chain is not evaluated.",
+            "Any required re‑qualification or regulatory implications are unknown from the supplied data."
+        ],
+        "engineer_review_required": true
+    },
+    "review_status": "pending"
+}

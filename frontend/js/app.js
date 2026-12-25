@@ -10,7 +10,7 @@ const reportSection = document.getElementById("reportSection");
 const reportTitle = document.getElementById("reportTitle");
 const summaryCards = document.getElementById("summaryCards");
 const reportContent = document.getElementById("reportContent");
-
+let currentRequestId = null;
 
 function setStatus(message, isError = false) {
     statusMessage.textContent = message;
@@ -48,7 +48,125 @@ function renderSummary(impact) {
         summaryCards.appendChild(createSummaryCard(label, value));
     });
 }
+function renderAssemblyTable(assemblies) {
 
+    const tableBody = document.getElementById("assemblyTableBody");
+    const countBadge = document.getElementById("assemblyCount");
+
+    tableBody.replaceChildren();
+
+    countBadge.textContent = assemblies.length;
+
+    assemblies.forEach(assembly => {
+
+        const row = document.createElement("tr");
+
+        const idCell = document.createElement("td");
+        idCell.textContent = assembly.assembly_id;
+
+        const typeCell = document.createElement("td");
+
+        const badge = document.createElement("span");
+        badge.className = `impact-badge ${assembly.impact_type}`;
+        badge.textContent = assembly.impact_type;
+
+        typeCell.appendChild(badge);
+
+        const evidenceCell = document.createElement("td");
+
+        evidenceCell.textContent = (
+            assembly.evidence || []
+        ).join(", ") || "No evidence available";
+
+        row.append(idCell, typeCell, evidenceCell);
+
+        tableBody.appendChild(row);
+    });
+}
+
+function renderProductTable(products) {
+
+    const tbody = document.getElementById("productTableBody");
+
+    tbody.replaceChildren();
+
+    document.getElementById("productCount").textContent =
+        products.length;
+
+    products.forEach(product => {
+
+        const row = document.createElement("tr");
+
+        const id = document.createElement("td");
+        id.textContent = product.product_id;
+
+        const name = document.createElement("td");
+        name.textContent = product.product_name;
+
+        const assemblies = document.createElement("td");
+        assemblies.textContent =
+            (product.affected_assemblies || []).join(", ");
+
+        row.append(id, name, assemblies);
+        tbody.appendChild(row);
+    });
+}
+
+
+function renderTestTable(tests) {
+
+    const tbody = document.getElementById("testTableBody");
+
+    tbody.replaceChildren();
+
+    document.getElementById("testCount").textContent =
+        tests.length;
+
+    tests.forEach(test => {
+
+        const row = document.createElement("tr");
+
+        const id = document.createElement("td");
+        id.textContent = test.test_id;
+
+        const name = document.createElement("td");
+        name.textContent = test.name;
+
+        const type = document.createElement("td");
+        type.textContent = test.type;
+
+        row.append(id, name, type);
+        tbody.appendChild(row);
+    });
+}
+
+
+function renderDocumentTable(documents) {
+
+    const tbody = document.getElementById("documentTableBody");
+
+    tbody.replaceChildren();
+
+    document.getElementById("documentCount").textContent =
+        documents.length;
+
+    documents.forEach(doc => {
+
+        const row = document.createElement("tr");
+
+        const id = document.createElement("td");
+        id.textContent = doc.doc_id;
+
+        const title = document.createElement("td");
+        title.textContent = doc.title;
+
+        const type = document.createElement("td");
+        type.textContent = doc.type;
+
+        row.append(id, title, type);
+        tbody.appendChild(row);
+    });
+}
 
 function renderExplanation(explanation) {
     reportContent.replaceChildren();
@@ -135,11 +253,17 @@ async function generateReport() {
         if (!response.ok) {
             throw new Error(result.detail || "Report generation failed.");
         }
-
+        currentRequestId = result.request_id;
+        downloadBtn.disabled = false;
         reportTitle.textContent = `Impact Report — ${result.request_id}`;
 
         renderSummary(result.impact);
         renderExplanation(result.explanation);
+
+        renderAssemblyTable(result.impact.affected_assemblies);
+        renderProductTable(result.impact.affected_products);
+        renderTestTable(result.impact.affected_tests);
+        renderDocumentTable(result.impact.affected_documents);
 
         reportSection.classList.remove("hidden");
 
@@ -160,4 +284,17 @@ requestInput.addEventListener("keydown", event => {
     if (event.key === "Enter") {
         generateReport();
     }
+
+});
+downloadBtn.addEventListener("click", () => {
+
+    if (!currentRequestId) {
+        setStatus("Generate a report before downloading.", true);
+        return;
+    }
+
+    const pdfUrl =
+        `${API_BASE_URL}/api/reports/${encodeURIComponent(currentRequestId)}/pdf`;
+
+    window.location.href = pdfUrl;
 });

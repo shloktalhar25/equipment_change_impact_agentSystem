@@ -26,6 +26,7 @@
 
     <main class="container">
 
+        <!-- Welcome Section -->
         <section class="welcome">
             <p class="eyebrow">ENGINEERING WORKSPACE</p>
             <h1>Change Impact Analysis</h1>
@@ -35,6 +36,7 @@
             </p>
         </section>
 
+        <!-- Change Request Input -->
         <section class="request-panel">
 
             <h2>Generate Impact Report</h2>
@@ -55,8 +57,10 @@
 
         </section>
 
+        <!-- Generated Report -->
         <section id="reportSection" class="report-section hidden">
 
+            <!-- Report Header -->
             <div class="report-header">
                 <div>
                     <p class="eyebrow">ANALYSIS RESULT</p>
@@ -68,9 +72,127 @@
                 </button>
             </div>
 
+            <!-- Impact Summary Cards -->
             <div id="summaryCards" class="summary-grid"></div>
 
+            <!-- AI Generated Explanation -->
             <div id="reportContent"></div>
+
+
+            <!-- Affected Assemblies -->
+            <section class="data-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STRUCTURAL IMPACT</p>
+                        <h2>Affected Assemblies</h2>
+                    </div>
+
+                    <span id="assemblyCount" class="count-badge">0</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Assembly ID</th>
+                                <th>Impact Type</th>
+                                <th>Supporting Evidence</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="assemblyTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- Affected Products -->
+            <section class="data-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PRODUCT IMPACT</p>
+                        <h2>Affected Products</h2>
+                    </div>
+
+                    <span id="productCount" class="count-badge">0</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Affected Assemblies</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- Affected Tests -->
+            <section class="data-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">VERIFICATION IMPACT</p>
+                        <h2>Affected Tests</h2>
+                    </div>
+
+                    <span id="testCount" class="count-badge">0</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Test ID</th>
+                                <th>Test Name</th>
+                                <th>Test Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="testTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- Affected Documents -->
+            <section class="data-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DOCUMENTATION IMPACT</p>
+                        <h2>Affected Documents</h2>
+                    </div>
+
+                    <span id="documentCount" class="count-badge">0</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Document ID</th>
+                                <th>Document Title</th>
+                                <th>Document Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="documentTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
 
         </section>
 
