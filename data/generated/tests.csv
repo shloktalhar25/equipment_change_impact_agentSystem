@@ -1,0 +1,41 @@
+test_id,name,type,applies_to_assembly_id,applies_to_component_class
+TEST-001,Incoming Inspection Test 1,incoming_inspection,A-020,
+TEST-002,Functional Test 2,functional,A-010,
+TEST-003,Environmental Test 3,environmental,A-008,
+TEST-004,Incoming Inspection Test 4,incoming_inspection,A-010,
+TEST-005,Electrical Test 5,electrical,A-003,
+TEST-006,Calibration Test 6,calibration,A-009,
+TEST-007,Incoming Inspection Test 7,incoming_inspection,A-007,
+TEST-008,Calibration Test 8,calibration,A-004,
+TEST-009,Electrical Test 9,electrical,A-008,
+TEST-010,Electrical Test 10,electrical,A-009,
+TEST-011,Functional Test 11,functional,A-003,
+TEST-012,Environmental Test 12,environmental,A-006,
+TEST-013,Calibration Test 13,calibration,A-020,
+TEST-014,Incoming Inspection Test 14,incoming_inspection,A-010,
+TEST-015,Incoming Inspection Test 15,incoming_inspection,A-004,
+TEST-016,Incoming Inspection Test 16,incoming_inspection,A-010,
+TEST-017,Calibration Test 17,calibration,A-009,
+TEST-018,Incoming Inspection Test 18,incoming_inspection,A-018,
+TEST-019,Functional Test 19,functional,A-015,
+TEST-020,Functional Test 20,functional,A-020,
+TEST-021,Environmental Test 21,environmental,A-014,
+TEST-022,Environmental Test 22,environmental,A-020,
+TEST-023,Functional Test 23,functional,A-001,
+TEST-024,Calibration Test 24,calibration,A-008,
+TEST-025,Functional Test 25,functional,A-019,
+TEST-026,Environmental Test 26,environmental,,transistor
+TEST-027,Functional Test 27,functional,,diode
+TEST-028,Electrical Test 28,electrical,,transistor
+TEST-029,Calibration Test 29,calibration,,connector
+TEST-030,Incoming Inspection Test 30,incoming_inspection,,inductor
+TEST-031,Electrical Test 31,electrical,,chip
+TEST-032,Incoming Inspection Test 32,incoming_inspection,,diode
+TEST-033,Incoming Inspection Test 33,incoming_inspection,,inductor
+TEST-034,Incoming Inspection Test 34,incoming_inspection,,capacitor
+TEST-035,Incoming Inspection Test 35,incoming_inspection,,chip
+TEST-036,Environmental Test 36,environmental,,chip
+TEST-037,Functional Test 37,functional,,inductor
+TEST-038,Electrical Test 38,electrical,,transistor
+TEST-039,Incoming Inspection Test 39,incoming_inspection,,chip
+TEST-040,Incoming Inspection Test 40,incoming_inspection,,inductor

@@ -1,0 +1,2953 @@
+[
+    {
+        "request_id": "CR-001",
+        "change_type": "replace_part",
+        "changed_component": {
+            "component_id": "COMP-001",
+            "part_number": "C-1001",
+            "class": "capacitor"
+        },
+        "replacement_component_id": "COMP-018",
+        "affected_assemblies": {
+            "A-003": {
+                "assembly_id": "A-003",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-003:COMP-001:C3"
+                ]
+            },
+            "A-002": {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-003",
+                    "ASSEMBLY:A-002"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001"
+                ]
+            },
+            "A-004": {
+                "assembly_id": "A-004",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-004:COMP-001:C3"
+                ]
+            },
+            "A-009": {
+                "assembly_id": "A-009",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-009:COMP-001:C3"
+                ]
+            },
+            "A-008": {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            },
+            "A-010": {
+                "assembly_id": "A-010",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-010:COMP-001:C3"
+                ]
+            },
+            "A-016": {
+                "assembly_id": "A-016",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-016:COMP-001:C3"
+                ]
+            },
+            "A-015": {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-016",
+                    "ASSEMBLY:A-015"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014"
+                ]
+            },
+            "A-017": {
+                "assembly_id": "A-017",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-017:COMP-001:C3"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-017",
+                    "ASSEMBLY:A-016"
+                ]
+            },
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-003",
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-004"
+                ]
+            },
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-002": {
+                "test_id": "TEST-002",
+                "name": "Functional Test 2",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-002"
+                ]
+            },
+            "TEST-003": {
+                "test_id": "TEST-003",
+                "name": "Environmental Test 3",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-003"
+                ]
+            },
+            "TEST-004": {
+                "test_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-004"
+                ]
+            },
+            "TEST-005": {
+                "test_id": "TEST-005",
+                "name": "Electrical Test 5",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-005"
+                ]
+            },
+            "TEST-006": {
+                "test_id": "TEST-006",
+                "name": "Calibration Test 6",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-006"
+                ]
+            },
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-008": {
+                "test_id": "TEST-008",
+                "name": "Calibration Test 8",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-008"
+                ]
+            },
+            "TEST-009": {
+                "test_id": "TEST-009",
+                "name": "Electrical Test 9",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-009"
+                ]
+            },
+            "TEST-010": {
+                "test_id": "TEST-010",
+                "name": "Electrical Test 10",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-010"
+                ]
+            },
+            "TEST-011": {
+                "test_id": "TEST-011",
+                "name": "Functional Test 11",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-011"
+                ]
+            },
+            "TEST-014": {
+                "test_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-014"
+                ]
+            },
+            "TEST-015": {
+                "test_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-015"
+                ]
+            },
+            "TEST-016": {
+                "test_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-016"
+                ]
+            },
+            "TEST-017": {
+                "test_id": "TEST-017",
+                "name": "Calibration Test 17",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-017"
+                ]
+            },
+            "TEST-019": {
+                "test_id": "TEST-019",
+                "name": "Functional Test 19",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-019"
+                ]
+            },
+            "TEST-021": {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-021"
+                ]
+            },
+            "TEST-023": {
+                "test_id": "TEST-023",
+                "name": "Functional Test 23",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-023"
+                ]
+            },
+            "TEST-024": {
+                "test_id": "TEST-024",
+                "name": "Calibration Test 24",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-024"
+                ]
+            },
+            "TEST-034": {
+                "test_id": "TEST-034",
+                "name": "Incoming Inspection Test 34",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-034"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-001": {
+                "doc_id": "DOC-001",
+                "title": "Supplier Qualification 1",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-001"
+                ]
+            },
+            "DOC-003": {
+                "doc_id": "DOC-003",
+                "title": "Drawing 3",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-003"
+                ]
+            },
+            "DOC-007": {
+                "doc_id": "DOC-007",
+                "title": "Assembly Instruction 7",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-007"
+                ]
+            },
+            "DOC-008": {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-008"
+                ]
+            },
+            "DOC-009": {
+                "doc_id": "DOC-009",
+                "title": "Test Procedure 9",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-009"
+                ]
+            },
+            "DOC-010": {
+                "doc_id": "DOC-010",
+                "title": "Service Manual 10",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-010"
+                ]
+            },
+            "DOC-012": {
+                "doc_id": "DOC-012",
+                "title": "Drawing 12",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-012"
+                ]
+            },
+            "DOC-013": {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-013"
+                ]
+            },
+            "DOC-015": {
+                "doc_id": "DOC-015",
+                "title": "Supplier Qualification 15",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-015"
+                ]
+            },
+            "DOC-016": {
+                "doc_id": "DOC-016",
+                "title": "Drawing 16",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-016"
+                ]
+            },
+            "DOC-017": {
+                "doc_id": "DOC-017",
+                "title": "Assembly Instruction 17",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-017"
+                ]
+            },
+            "DOC-018": {
+                "doc_id": "DOC-018",
+                "title": "Test Procedure 18",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-018"
+                ]
+            },
+            "DOC-019": {
+                "doc_id": "DOC-019",
+                "title": "Assembly Instruction 19",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-019"
+                ]
+            },
+            "DOC-020": {
+                "doc_id": "DOC-020",
+                "title": "Assembly Instruction 20",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-020"
+                ]
+            },
+            "DOC-021": {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-021"
+                ]
+            },
+            "DOC-022": {
+                "doc_id": "DOC-022",
+                "title": "Drawing 22",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-022"
+                ]
+            },
+            "DOC-023": {
+                "doc_id": "DOC-023",
+                "title": "Drawing 23",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-023"
+                ]
+            },
+            "DOC-025": {
+                "doc_id": "DOC-025",
+                "title": "Assembly Instruction 25",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-025"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-002",
+        "change_type": "replace_part",
+        "changed_component": {
+            "component_id": "COMP-100",
+            "part_number": "L-0100",
+            "class": "inductor"
+        },
+        "replacement_component_id": "COMP-091",
+        "affected_assemblies": {
+            "A-004": {
+                "assembly_id": "A-004",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-004:COMP-100:L3"
+                ]
+            },
+            "A-002": {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-004",
+                    "ASSEMBLY:A-002"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-004",
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-008": {
+                "test_id": "TEST-008",
+                "name": "Calibration Test 8",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-008"
+                ]
+            },
+            "TEST-015": {
+                "test_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-015"
+                ]
+            },
+            "TEST-023": {
+                "test_id": "TEST-023",
+                "name": "Functional Test 23",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-023"
+                ]
+            },
+            "TEST-030": {
+                "test_id": "TEST-030",
+                "name": "Incoming Inspection Test 30",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-030"
+                ]
+            },
+            "TEST-033": {
+                "test_id": "TEST-033",
+                "name": "Incoming Inspection Test 33",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-033"
+                ]
+            },
+            "TEST-037": {
+                "test_id": "TEST-037",
+                "name": "Functional Test 37",
+                "type": "functional",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-037"
+                ]
+            },
+            "TEST-040": {
+                "test_id": "TEST-040",
+                "name": "Incoming Inspection Test 40",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-040"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-007": {
+                "doc_id": "DOC-007",
+                "title": "Assembly Instruction 7",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-007"
+                ]
+            },
+            "DOC-009": {
+                "doc_id": "DOC-009",
+                "title": "Test Procedure 9",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-009"
+                ]
+            },
+            "DOC-017": {
+                "doc_id": "DOC-017",
+                "title": "Assembly Instruction 17",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-017"
+                ]
+            },
+            "DOC-020": {
+                "doc_id": "DOC-020",
+                "title": "Assembly Instruction 20",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-020"
+                ]
+            },
+            "DOC-026": {
+                "doc_id": "DOC-026",
+                "title": "Service Manual 26",
+                "type": "service_manual",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-026"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-003",
+        "change_type": "replace_part",
+        "changed_component": {
+            "component_id": "COMP-070",
+            "part_number": "R-0070",
+            "class": "resistor"
+        },
+        "replacement_component_id": "COMP-077",
+        "affected_assemblies": {
+            "A-013": {
+                "assembly_id": "A-013",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-013:COMP-070:R4"
+                ]
+            },
+            "A-011": {
+                "assembly_id": "A-011",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-013",
+                    "ASSEMBLY:A-011"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-007"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-013",
+                    "ASSEMBLY:A-011"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-004": {
+                "doc_id": "DOC-004",
+                "title": "Service Manual 4",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-004"
+                ]
+            },
+            "DOC-005": {
+                "doc_id": "DOC-005",
+                "title": "Drawing 5",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-005"
+                ]
+            },
+            "DOC-006": {
+                "doc_id": "DOC-006",
+                "title": "Assembly Instruction 6",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-006"
+                ]
+            },
+            "DOC-013": {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-013"
+                ]
+            },
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "title": "Supplier Qualification 30",
+                "type": "supplier_qualification",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "title": "Assembly Instruction 31",
+                "type": "assembly_instruction",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-004",
+        "change_type": "replace_part",
+        "changed_component": {
+            "component_id": "COMP-029",
+            "part_number": "Q-0029",
+            "class": "transistor"
+        },
+        "replacement_component_id": "COMP-049",
+        "affected_assemblies": {
+            "A-012": {
+                "assembly_id": "A-012",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-012:COMP-029:Q2"
+                ]
+            },
+            "A-011": {
+                "assembly_id": "A-011",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-012",
+                    "ASSEMBLY:A-011"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-007"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-012"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-026": {
+                "test_id": "TEST-026",
+                "name": "Environmental Test 26",
+                "type": "environmental",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-026"
+                ]
+            },
+            "TEST-028": {
+                "test_id": "TEST-028",
+                "name": "Electrical Test 28",
+                "type": "electrical",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-028"
+                ]
+            },
+            "TEST-038": {
+                "test_id": "TEST-038",
+                "name": "Electrical Test 38",
+                "type": "electrical",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-038"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-004": {
+                "doc_id": "DOC-004",
+                "title": "Service Manual 4",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-004"
+                ]
+            },
+            "DOC-005": {
+                "doc_id": "DOC-005",
+                "title": "Drawing 5",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-005"
+                ]
+            },
+            "DOC-013": {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-013"
+                ]
+            },
+            "DOC-033": {
+                "doc_id": "DOC-033",
+                "title": "Drawing 33",
+                "type": "drawing",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-033"
+                ]
+            },
+            "DOC-038": {
+                "doc_id": "DOC-038",
+                "title": "Assembly Instruction 38",
+                "type": "assembly_instruction",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-038"
+                ]
+            },
+            "DOC-040": {
+                "doc_id": "DOC-040",
+                "title": "Test Procedure 40",
+                "type": "test_procedure",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-040"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-005",
+        "change_type": "replace_part",
+        "changed_component": {
+            "component_id": "COMP-017",
+            "part_number": "D-0017",
+            "class": "diode"
+        },
+        "replacement_component_id": "COMP-145",
+        "affected_assemblies": {
+            "A-009": {
+                "assembly_id": "A-009",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-009:COMP-017:D1"
+                ]
+            },
+            "A-008": {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            },
+            "A-020": {
+                "assembly_id": "A-020",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-020:COMP-017:D3"
+                ]
+            },
+            "A-018": {
+                "assembly_id": "A-018",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-020",
+                    "ASSEMBLY:A-018"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-014"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-020",
+                    "ASSEMBLY:A-018"
+                ]
+            },
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-001": {
+                "test_id": "TEST-001",
+                "name": "Incoming Inspection Test 1",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-001"
+                ]
+            },
+            "TEST-003": {
+                "test_id": "TEST-003",
+                "name": "Environmental Test 3",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-003"
+                ]
+            },
+            "TEST-006": {
+                "test_id": "TEST-006",
+                "name": "Calibration Test 6",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-006"
+                ]
+            },
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-009": {
+                "test_id": "TEST-009",
+                "name": "Electrical Test 9",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-009"
+                ]
+            },
+            "TEST-010": {
+                "test_id": "TEST-010",
+                "name": "Electrical Test 10",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-010"
+                ]
+            },
+            "TEST-013": {
+                "test_id": "TEST-013",
+                "name": "Calibration Test 13",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-013"
+                ]
+            },
+            "TEST-017": {
+                "test_id": "TEST-017",
+                "name": "Calibration Test 17",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-017"
+                ]
+            },
+            "TEST-018": {
+                "test_id": "TEST-018",
+                "name": "Incoming Inspection Test 18",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-018"
+                ]
+            },
+            "TEST-020": {
+                "test_id": "TEST-020",
+                "name": "Functional Test 20",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-020"
+                ]
+            },
+            "TEST-021": {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-021"
+                ]
+            },
+            "TEST-022": {
+                "test_id": "TEST-022",
+                "name": "Environmental Test 22",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-022"
+                ]
+            },
+            "TEST-024": {
+                "test_id": "TEST-024",
+                "name": "Calibration Test 24",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-024"
+                ]
+            },
+            "TEST-027": {
+                "test_id": "TEST-027",
+                "name": "Functional Test 27",
+                "type": "functional",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-027"
+                ]
+            },
+            "TEST-032": {
+                "test_id": "TEST-032",
+                "name": "Incoming Inspection Test 32",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-032"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-002": {
+                "doc_id": "DOC-002",
+                "title": "Drawing 2",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-002"
+                ]
+            },
+            "DOC-011": {
+                "doc_id": "DOC-011",
+                "title": "Supplier Qualification 11",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-011"
+                ]
+            },
+            "DOC-013": {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-013"
+                ]
+            },
+            "DOC-014": {
+                "doc_id": "DOC-014",
+                "title": "Test Procedure 14",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-014"
+                ]
+            },
+            "DOC-018": {
+                "doc_id": "DOC-018",
+                "title": "Test Procedure 18",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-018"
+                ]
+            },
+            "DOC-021": {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-021"
+                ]
+            },
+            "DOC-022": {
+                "doc_id": "DOC-022",
+                "title": "Drawing 22",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-022"
+                ]
+            },
+            "DOC-032": {
+                "doc_id": "DOC-032",
+                "title": "Test Procedure 32",
+                "type": "test_procedure",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-032"
+                ]
+            },
+            "DOC-039": {
+                "doc_id": "DOC-039",
+                "title": "Supplier Qualification 39",
+                "type": "supplier_qualification",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-039"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-006",
+        "change_type": "remove_part",
+        "changed_component": {
+            "component_id": "COMP-144",
+            "part_number": "C-0144",
+            "class": "capacitor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-016": {
+                "assembly_id": "A-016",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-016:COMP-144:C2"
+                ]
+            },
+            "A-015": {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-016",
+                    "ASSEMBLY:A-015"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014"
+                ]
+            },
+            "A-020": {
+                "assembly_id": "A-020",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-020:COMP-144:C1"
+                ]
+            },
+            "A-018": {
+                "assembly_id": "A-018",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-020",
+                    "ASSEMBLY:A-018"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-020",
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-016"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-001": {
+                "test_id": "TEST-001",
+                "name": "Incoming Inspection Test 1",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-001"
+                ]
+            },
+            "TEST-013": {
+                "test_id": "TEST-013",
+                "name": "Calibration Test 13",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-013"
+                ]
+            },
+            "TEST-018": {
+                "test_id": "TEST-018",
+                "name": "Incoming Inspection Test 18",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-018"
+                ]
+            },
+            "TEST-019": {
+                "test_id": "TEST-019",
+                "name": "Functional Test 19",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-019"
+                ]
+            },
+            "TEST-020": {
+                "test_id": "TEST-020",
+                "name": "Functional Test 20",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-020"
+                ]
+            },
+            "TEST-021": {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-021"
+                ]
+            },
+            "TEST-022": {
+                "test_id": "TEST-022",
+                "name": "Environmental Test 22",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-022"
+                ]
+            },
+            "TEST-034": {
+                "test_id": "TEST-034",
+                "name": "Incoming Inspection Test 34",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-034"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-002": {
+                "doc_id": "DOC-002",
+                "title": "Drawing 2",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-002"
+                ]
+            },
+            "DOC-003": {
+                "doc_id": "DOC-003",
+                "title": "Drawing 3",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-003"
+                ]
+            },
+            "DOC-008": {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-008"
+                ]
+            },
+            "DOC-011": {
+                "doc_id": "DOC-011",
+                "title": "Supplier Qualification 11",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-011"
+                ]
+            },
+            "DOC-012": {
+                "doc_id": "DOC-012",
+                "title": "Drawing 12",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-012"
+                ]
+            },
+            "DOC-014": {
+                "doc_id": "DOC-014",
+                "title": "Test Procedure 14",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-014"
+                ]
+            },
+            "DOC-016": {
+                "doc_id": "DOC-016",
+                "title": "Drawing 16",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-016"
+                ]
+            },
+            "DOC-021": {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-021"
+                ]
+            },
+            "DOC-023": {
+                "doc_id": "DOC-023",
+                "title": "Drawing 23",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-023"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-007",
+        "change_type": "remove_part",
+        "changed_component": {
+            "component_id": "COMP-089",
+            "part_number": "R-0089",
+            "class": "resistor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-016": {
+                "assembly_id": "A-016",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-016:COMP-089:R2"
+                ]
+            },
+            "A-015": {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-016",
+                    "ASSEMBLY:A-015"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014"
+                ]
+            },
+            "A-019": {
+                "assembly_id": "A-019",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-019:COMP-089:R1"
+                ]
+            },
+            "A-018": {
+                "assembly_id": "A-018",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-019",
+                    "ASSEMBLY:A-018"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-019",
+                    "ASSEMBLY:A-016"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-018": {
+                "test_id": "TEST-018",
+                "name": "Incoming Inspection Test 18",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-018"
+                ]
+            },
+            "TEST-019": {
+                "test_id": "TEST-019",
+                "name": "Functional Test 19",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-019"
+                ]
+            },
+            "TEST-021": {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-021"
+                ]
+            },
+            "TEST-025": {
+                "test_id": "TEST-025",
+                "name": "Functional Test 25",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-025"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-002": {
+                "doc_id": "DOC-002",
+                "title": "Drawing 2",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-002"
+                ]
+            },
+            "DOC-003": {
+                "doc_id": "DOC-003",
+                "title": "Drawing 3",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-003"
+                ]
+            },
+            "DOC-008": {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-008"
+                ]
+            },
+            "DOC-012": {
+                "doc_id": "DOC-012",
+                "title": "Drawing 12",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-012"
+                ]
+            },
+            "DOC-014": {
+                "doc_id": "DOC-014",
+                "title": "Test Procedure 14",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-014"
+                ]
+            },
+            "DOC-016": {
+                "doc_id": "DOC-016",
+                "title": "Drawing 16",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-016"
+                ]
+            },
+            "DOC-021": {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-021"
+                ]
+            },
+            "DOC-023": {
+                "doc_id": "DOC-023",
+                "title": "Drawing 23",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-023"
+                ]
+            },
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "title": "Supplier Qualification 30",
+                "type": "supplier_qualification",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "title": "Assembly Instruction 31",
+                "type": "assembly_instruction",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-008",
+        "change_type": "remove_part",
+        "changed_component": {
+            "component_id": "COMP-003",
+            "part_number": "L-0003",
+            "class": "inductor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-009": {
+                "assembly_id": "A-009",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-009:COMP-003:L3"
+                ]
+            },
+            "A-008": {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-009"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-003": {
+                "test_id": "TEST-003",
+                "name": "Environmental Test 3",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-003"
+                ]
+            },
+            "TEST-006": {
+                "test_id": "TEST-006",
+                "name": "Calibration Test 6",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-006"
+                ]
+            },
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-009": {
+                "test_id": "TEST-009",
+                "name": "Electrical Test 9",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-009"
+                ]
+            },
+            "TEST-010": {
+                "test_id": "TEST-010",
+                "name": "Electrical Test 10",
+                "type": "electrical",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-010"
+                ]
+            },
+            "TEST-017": {
+                "test_id": "TEST-017",
+                "name": "Calibration Test 17",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-017"
+                ]
+            },
+            "TEST-024": {
+                "test_id": "TEST-024",
+                "name": "Calibration Test 24",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-024"
+                ]
+            },
+            "TEST-030": {
+                "test_id": "TEST-030",
+                "name": "Incoming Inspection Test 30",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-030"
+                ]
+            },
+            "TEST-033": {
+                "test_id": "TEST-033",
+                "name": "Incoming Inspection Test 33",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-033"
+                ]
+            },
+            "TEST-037": {
+                "test_id": "TEST-037",
+                "name": "Functional Test 37",
+                "type": "functional",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-037"
+                ]
+            },
+            "TEST-040": {
+                "test_id": "TEST-040",
+                "name": "Incoming Inspection Test 40",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-040"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-013": {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-013"
+                ]
+            },
+            "DOC-018": {
+                "doc_id": "DOC-018",
+                "title": "Test Procedure 18",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-018"
+                ]
+            },
+            "DOC-022": {
+                "doc_id": "DOC-022",
+                "title": "Drawing 22",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-022"
+                ]
+            },
+            "DOC-026": {
+                "doc_id": "DOC-026",
+                "title": "Service Manual 26",
+                "type": "service_manual",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-026"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-009",
+        "change_type": "remove_part",
+        "changed_component": {
+            "component_id": "COMP-111",
+            "part_number": "IC-0111",
+            "class": "chip"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-006": {
+                "assembly_id": "A-006",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-006:COMP-111:U1"
+                ]
+            },
+            "A-005": {
+                "assembly_id": "A-005",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-006",
+                    "ASSEMBLY:A-005"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-001"
+                ]
+            },
+            "A-020": {
+                "assembly_id": "A-020",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-020:COMP-111:U2"
+                ]
+            },
+            "A-018": {
+                "assembly_id": "A-018",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-020",
+                    "ASSEMBLY:A-018"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-014"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-020",
+                    "ASSEMBLY:A-018"
+                ]
+            },
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-001": {
+                "test_id": "TEST-001",
+                "name": "Incoming Inspection Test 1",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-001"
+                ]
+            },
+            "TEST-012": {
+                "test_id": "TEST-012",
+                "name": "Environmental Test 12",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-012"
+                ]
+            },
+            "TEST-013": {
+                "test_id": "TEST-013",
+                "name": "Calibration Test 13",
+                "type": "calibration",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-013"
+                ]
+            },
+            "TEST-018": {
+                "test_id": "TEST-018",
+                "name": "Incoming Inspection Test 18",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-018"
+                ]
+            },
+            "TEST-020": {
+                "test_id": "TEST-020",
+                "name": "Functional Test 20",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-020"
+                ]
+            },
+            "TEST-021": {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-021"
+                ]
+            },
+            "TEST-022": {
+                "test_id": "TEST-022",
+                "name": "Environmental Test 22",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-022"
+                ]
+            },
+            "TEST-023": {
+                "test_id": "TEST-023",
+                "name": "Functional Test 23",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-023"
+                ]
+            },
+            "TEST-031": {
+                "test_id": "TEST-031",
+                "name": "Electrical Test 31",
+                "type": "electrical",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-031"
+                ]
+            },
+            "TEST-035": {
+                "test_id": "TEST-035",
+                "name": "Incoming Inspection Test 35",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-035"
+                ]
+            },
+            "TEST-036": {
+                "test_id": "TEST-036",
+                "name": "Environmental Test 36",
+                "type": "environmental",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-036"
+                ]
+            },
+            "TEST-039": {
+                "test_id": "TEST-039",
+                "name": "Incoming Inspection Test 39",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-039"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-002": {
+                "doc_id": "DOC-002",
+                "title": "Drawing 2",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-002"
+                ]
+            },
+            "DOC-007": {
+                "doc_id": "DOC-007",
+                "title": "Assembly Instruction 7",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-007"
+                ]
+            },
+            "DOC-011": {
+                "doc_id": "DOC-011",
+                "title": "Supplier Qualification 11",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-011"
+                ]
+            },
+            "DOC-014": {
+                "doc_id": "DOC-014",
+                "title": "Test Procedure 14",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-014"
+                ]
+            },
+            "DOC-017": {
+                "doc_id": "DOC-017",
+                "title": "Assembly Instruction 17",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-017"
+                ]
+            },
+            "DOC-020": {
+                "doc_id": "DOC-020",
+                "title": "Assembly Instruction 20",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-020"
+                ]
+            },
+            "DOC-021": {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-021"
+                ]
+            },
+            "DOC-024": {
+                "doc_id": "DOC-024",
+                "title": "Supplier Qualification 24",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-024"
+                ]
+            },
+            "DOC-034": {
+                "doc_id": "DOC-034",
+                "title": "Supplier Qualification 34",
+                "type": "supplier_qualification",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-034"
+                ]
+            },
+            "DOC-035": {
+                "doc_id": "DOC-035",
+                "title": "Assembly Instruction 35",
+                "type": "assembly_instruction",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-035"
+                ]
+            },
+            "DOC-036": {
+                "doc_id": "DOC-036",
+                "title": "Drawing 36",
+                "type": "drawing",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-036"
+                ]
+            },
+            "DOC-037": {
+                "doc_id": "DOC-037",
+                "title": "Service Manual 37",
+                "type": "service_manual",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-037"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-010",
+        "change_type": "remove_part",
+        "changed_component": {
+            "component_id": "COMP-114",
+            "part_number": "L-0114",
+            "class": "inductor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-006": {
+                "assembly_id": "A-006",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-006:COMP-114:L3"
+                ]
+            },
+            "A-005": {
+                "assembly_id": "A-005",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-006",
+                    "ASSEMBLY:A-005"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-001"
+                ]
+            },
+            "A-019": {
+                "assembly_id": "A-019",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-019:COMP-114:L5"
+                ]
+            },
+            "A-018": {
+                "assembly_id": "A-018",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-019",
+                    "ASSEMBLY:A-018"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-014"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-019"
+                ]
+            },
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-012": {
+                "test_id": "TEST-012",
+                "name": "Environmental Test 12",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-012"
+                ]
+            },
+            "TEST-018": {
+                "test_id": "TEST-018",
+                "name": "Incoming Inspection Test 18",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-018"
+                ]
+            },
+            "TEST-021": {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-021"
+                ]
+            },
+            "TEST-023": {
+                "test_id": "TEST-023",
+                "name": "Functional Test 23",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-023"
+                ]
+            },
+            "TEST-025": {
+                "test_id": "TEST-025",
+                "name": "Functional Test 25",
+                "type": "functional",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-025"
+                ]
+            },
+            "TEST-030": {
+                "test_id": "TEST-030",
+                "name": "Incoming Inspection Test 30",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-030"
+                ]
+            },
+            "TEST-033": {
+                "test_id": "TEST-033",
+                "name": "Incoming Inspection Test 33",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-033"
+                ]
+            },
+            "TEST-037": {
+                "test_id": "TEST-037",
+                "name": "Functional Test 37",
+                "type": "functional",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-037"
+                ]
+            },
+            "TEST-040": {
+                "test_id": "TEST-040",
+                "name": "Incoming Inspection Test 40",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-040"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-002": {
+                "doc_id": "DOC-002",
+                "title": "Drawing 2",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-002"
+                ]
+            },
+            "DOC-007": {
+                "doc_id": "DOC-007",
+                "title": "Assembly Instruction 7",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-007"
+                ]
+            },
+            "DOC-014": {
+                "doc_id": "DOC-014",
+                "title": "Test Procedure 14",
+                "type": "test_procedure",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-014"
+                ]
+            },
+            "DOC-017": {
+                "doc_id": "DOC-017",
+                "title": "Assembly Instruction 17",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-017"
+                ]
+            },
+            "DOC-020": {
+                "doc_id": "DOC-020",
+                "title": "Assembly Instruction 20",
+                "type": "assembly_instruction",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-020"
+                ]
+            },
+            "DOC-021": {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-021"
+                ]
+            },
+            "DOC-024": {
+                "doc_id": "DOC-024",
+                "title": "Supplier Qualification 24",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-024"
+                ]
+            },
+            "DOC-026": {
+                "doc_id": "DOC-026",
+                "title": "Service Manual 26",
+                "type": "service_manual",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-026"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-011",
+        "change_type": "new_supplier_same_spec",
+        "changed_component": {
+            "component_id": "COMP-120",
+            "part_number": "Q-0120",
+            "class": "transistor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-010": {
+                "assembly_id": "A-010",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-010:COMP-120:Q1"
+                ]
+            },
+            "A-008": {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-004": {
+                "test_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-004"
+                ]
+            },
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-014": {
+                "test_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-014"
+                ]
+            },
+            "TEST-016": {
+                "test_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-016"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-001": {
+                "doc_id": "DOC-001",
+                "title": "Supplier Qualification 1",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-001"
+                ]
+            },
+            "DOC-015": {
+                "doc_id": "DOC-015",
+                "title": "Supplier Qualification 15",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-015"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-012",
+        "change_type": "new_supplier_same_spec",
+        "changed_component": {
+            "component_id": "COMP-118",
+            "part_number": "D-0118",
+            "class": "diode"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-004": {
+                "assembly_id": "A-004",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-004:COMP-118:D3"
+                ]
+            },
+            "A-002": {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-004",
+                    "ASSEMBLY:A-002"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001"
+                ]
+            },
+            "A-010": {
+                "assembly_id": "A-010",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-010:COMP-118:D2"
+                ]
+            },
+            "A-008": {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            },
+            "A-017": {
+                "assembly_id": "A-017",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-017:COMP-118:D3"
+                ]
+            },
+            "A-015": {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-017",
+                    "ASSEMBLY:A-015"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-017"
+                ]
+            },
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-004"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-004": {
+                "test_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-004"
+                ]
+            },
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-014": {
+                "test_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-014"
+                ]
+            },
+            "TEST-015": {
+                "test_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-015"
+                ]
+            },
+            "TEST-016": {
+                "test_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-016"
+                ]
+            },
+            "TEST-032": {
+                "test_id": "TEST-032",
+                "name": "Incoming Inspection Test 32",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-032"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-001": {
+                "doc_id": "DOC-001",
+                "title": "Supplier Qualification 1",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-001"
+                ]
+            },
+            "DOC-008": {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-008"
+                ]
+            },
+            "DOC-015": {
+                "doc_id": "DOC-015",
+                "title": "Supplier Qualification 15",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-015"
+                ]
+            },
+            "DOC-039": {
+                "doc_id": "DOC-039",
+                "title": "Supplier Qualification 39",
+                "type": "supplier_qualification",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-039"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-013",
+        "change_type": "new_supplier_same_spec",
+        "changed_component": {
+            "component_id": "COMP-121",
+            "part_number": "CN-0121",
+            "class": "connector"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-012": {
+                "assembly_id": "A-012",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-012:COMP-121:J3"
+                ]
+            },
+            "A-011": {
+                "assembly_id": "A-011",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-012",
+                    "ASSEMBLY:A-011"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-007"
+                ]
+            },
+            "A-013": {
+                "assembly_id": "A-013",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-013:COMP-121:J2"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-013",
+                    "ASSEMBLY:A-012"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-027": {
+                "doc_id": "DOC-027",
+                "title": "Supplier Qualification 27",
+                "type": "supplier_qualification",
+                "reason": "Component-class-linked document",
+                "source_record_ids": [
+                    "DOC-027"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-014",
+        "change_type": "new_supplier_same_spec",
+        "changed_component": {
+            "component_id": "COMP-020",
+            "part_number": "C-0020",
+            "class": "capacitor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-004": {
+                "assembly_id": "A-004",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-004:COMP-020:C1"
+                ]
+            },
+            "A-002": {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-004",
+                    "ASSEMBLY:A-002"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-004",
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-001"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-015": {
+                "test_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-015"
+                ]
+            },
+            "TEST-034": {
+                "test_id": "TEST-034",
+                "name": "Incoming Inspection Test 34",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-034"
+                ]
+            }
+        },
+        "affected_documents": {}
+    },
+    {
+        "request_id": "CR-015",
+        "change_type": "new_supplier_same_spec",
+        "changed_component": {
+            "component_id": "COMP-068",
+            "part_number": "L-0068",
+            "class": "inductor"
+        },
+        "replacement_component_id": "",
+        "affected_assemblies": {
+            "A-006": {
+                "assembly_id": "A-006",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-006:COMP-068:L1"
+                ]
+            },
+            "A-005": {
+                "assembly_id": "A-005",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-006",
+                    "ASSEMBLY:A-005"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-001"
+                ]
+            },
+            "A-010": {
+                "assembly_id": "A-010",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-010:COMP-068:L1"
+                ]
+            },
+            "A-008": {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "A-007": {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-007"
+                ]
+            },
+            "A-016": {
+                "assembly_id": "A-016",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-016:COMP-068:L1"
+                ]
+            },
+            "A-015": {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-016",
+                    "ASSEMBLY:A-015"
+                ]
+            },
+            "A-014": {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-016"
+                ]
+            },
+            "P-002": {
+                "product_id": "P-002",
+                "source_record_ids": [
+                    "ASSEMBLY:A-010",
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
+                ]
+            },
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-004": {
+                "test_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-004"
+                ]
+            },
+            "TEST-007": {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-007"
+                ]
+            },
+            "TEST-014": {
+                "test_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-014"
+                ]
+            },
+            "TEST-016": {
+                "test_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "type": "incoming_inspection",
+                "reason": "Assembly-linked test",
+                "source_record_ids": [
+                    "TEST-016"
+                ]
+            },
+            "TEST-030": {
+                "test_id": "TEST-030",
+                "name": "Incoming Inspection Test 30",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-030"
+                ]
+            },
+            "TEST-033": {
+                "test_id": "TEST-033",
+                "name": "Incoming Inspection Test 33",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-033"
+                ]
+            },
+            "TEST-040": {
+                "test_id": "TEST-040",
+                "name": "Incoming Inspection Test 40",
+                "type": "incoming_inspection",
+                "reason": "Component-class-linked test",
+                "source_record_ids": [
+                    "TEST-040"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-001": {
+                "doc_id": "DOC-001",
+                "title": "Supplier Qualification 1",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-001"
+                ]
+            },
+            "DOC-008": {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-008"
+                ]
+            },
+            "DOC-015": {
+                "doc_id": "DOC-015",
+                "title": "Supplier Qualification 15",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-015"
+                ]
+            },
+            "DOC-024": {
+                "doc_id": "DOC-024",
+                "title": "Supplier Qualification 24",
+                "type": "supplier_qualification",
+                "reason": "Assembly-linked document",
+                "source_record_ids": [
+                    "DOC-024"
+                ]
+            }
+        }
+    }
+]

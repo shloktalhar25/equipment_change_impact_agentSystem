@@ -1,0 +1,15 @@
+{
+    "executive_summary": "Replacing capacitor C-1001 with part C-0018 on every board directly affects six assemblies and six parent assemblies, three end\u2011product families, 19 test procedures, and 18 controlled documents.",
+    "change_overview": "The change request (CR\u2011001) specifies a part\u2011for\u2011part substitution: component COMP\u2011001 (C\u20111001, capacitor, Supplier\u2011A, active) will be replaced by component COMP\u2011018 (C\u20110018). No new supplier is defined for the replacement part.",
+    "assembly_analysis": "Twelve assemblies are flagged. Six assemblies (A\u2011003, A\u2011004, A\u2011009, A\u2011010, A\u2011016, A\u2011017) have a direct BOM reference to the replaced component (evidence: BOM entries). Six additional assemblies (A\u2011008, A\u2011002, A\u2011015, A\u2011007, A\u2011014, A\u2011001) are impacted as parent assemblies because they contain the directly affected assemblies (evidence: ASSEMBLY hierarchy links). No further hierarchical levels are reported.",
+    "product_analysis": "Three products incorporate the affected assemblies: Spectrometer (P\u2011001) includes A\u2011003, A\u2011004, A\u2011002, A\u2011001; Chromatography Analyzer (P\u2011002) includes A\u2011009, A\u2011010, A\u2011008, A\u2011007; Particle Size Analyzer (P\u2011003) includes A\u2011016, A\u2011017, A\u2011015, A\u2011014. No additional products are listed.",
+    "test_analysis": "Nineteen test procedures reference the affected assemblies. The set includes electrical, functional, calibration, incoming inspection, and environmental tests. One test (TEST\u2011034) is linked to the capacitor class rather than a specific assembly, indicating a class\u2011wide impact.",
+    "document_analysis": "Eighteen documents are associated with the impacted assemblies. The collection comprises supplier qualifications, assembly instructions, drawings, service manuals, and test procedures. All are tied to specific assemblies (e.g., A\u2011010, A\u2011016, A\u2011008, etc.).",
+    "limitations": [
+        "The replacement component's supplier and lifecycle status are not provided.",
+        "No electrical, mechanical, or functional compatibility data are included; impact on performance cannot be assessed from this report.",
+        "Only assemblies, products, tests, and documents explicitly listed are considered; indirect downstream effects may exist but are not captured.",
+        "No cost, schedule, or regulatory implications are addressed."
+    ],
+    "engineer_review_required": true
+}

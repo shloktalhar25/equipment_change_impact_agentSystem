@@ -1,0 +1,16 @@
+request_id,change_type,component_id,part_number,replacement_component_id,replacement_part_number,new_supplier,description
+CR-001,replace_part,COMP-001,C-1001,COMP-018,C-0018,,Replace C-1001 with C-0018 on every board.
+CR-002,replace_part,COMP-100,L-0100,COMP-091,L-0091,,Replace L-0100 with L-0091 on every board.
+CR-003,replace_part,COMP-070,R-0070,COMP-077,R-0077,,Replace R-0070 with R-0077 on every board.
+CR-004,replace_part,COMP-029,Q-0029,COMP-049,Q-0049,,Replace Q-0029 with Q-0049 on every board.
+CR-005,replace_part,COMP-017,D-0017,COMP-145,D-0145,,Replace D-0017 with D-0145 on every board.
+CR-006,remove_part,COMP-144,C-0144,,,,Remove C-0144 from every assembly where it is used.
+CR-007,remove_part,COMP-089,R-0089,,,,Remove R-0089 from every assembly where it is used.
+CR-008,remove_part,COMP-003,L-0003,,,,Remove L-0003 from every assembly where it is used.
+CR-009,remove_part,COMP-111,IC-0111,,,,Remove IC-0111 from every assembly where it is used.
+CR-010,remove_part,COMP-114,L-0114,,,,Remove L-0114 from every assembly where it is used.
+CR-011,new_supplier_same_spec,COMP-120,Q-0120,,,Supplier-E,Change supplier of Q-0120 from Supplier-C to Supplier-E. Specification remains unchanged.
+CR-012,new_supplier_same_spec,COMP-118,D-0118,,,Supplier-E,Change supplier of D-0118 from Supplier-A to Supplier-E. Specification remains unchanged.
+CR-013,new_supplier_same_spec,COMP-121,CN-0121,,,Supplier-E,Change supplier of CN-0121 from Supplier-B to Supplier-E. Specification remains unchanged.
+CR-014,new_supplier_same_spec,COMP-020,C-0020,,,Supplier-C,Change supplier of C-0020 from Supplier-B to Supplier-C. Specification remains unchanged.
+CR-015,new_supplier_same_spec,COMP-068,L-0068,,,Supplier-C,Change supplier of L-0068 from Supplier-D to Supplier-C. Specification remains unchanged.

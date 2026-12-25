@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Engineering Change Impact Analysis</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <h2>ECIA</h2>
+            <span>Engineering Change Intelligence</span>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Impact Engine Online
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">ENGINEERING WORKSPACE</p>
+            <h1>Change Impact Analysis</h1>
+            <p>
+                Analyze engineering changes across assemblies,
+                products, tests and technical documentation.
+            </p>
+        </section>
+
+        <section class="request-panel">
+
+            <h2>Generate Impact Report</h2>
+
+            <p>
+                Enter an existing engineering change request ID.
+            </p>
+
+            <div class="request-input">
+                <input type="text" id="requestId" placeholder="Example: CR-001">
+
+                <button id="generateBtn">
+                    Generate Report
+                </button>
+            </div>
+
+            <p id="statusMessage"></p>
+
+        </section>
+
+        <section id="reportSection" class="report-section hidden">
+
+            <div class="report-header">
+                <div>
+                    <p class="eyebrow">ANALYSIS RESULT</p>
+                    <h2 id="reportTitle">Impact Report</h2>
+                </div>
+
+                <button id="downloadBtn" disabled>
+                    Download PDF
+                </button>
+            </div>
+
+            <div id="summaryCards" class="summary-grid"></div>
+
+            <div id="reportContent"></div>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
