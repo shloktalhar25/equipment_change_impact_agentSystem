@@ -219,6 +219,7 @@ for board_id in board_ids:
         class_counters[component_class] += 1
 
         bom_lines.append({
+            "bom_line_id": f"BOM-{len(bom_lines) + 1:04d}",
             "assembly_id": board_id,
             "component_id": component_id,
             "ref_designator": (
@@ -390,3 +391,7 @@ print(f"Boards using it: {len(shared_usages)}")
 print(f"Products covered: {len({'P-001', 'P-002', 'P-003'})}")
 
 print("\nDataset generation completed successfully.")
+
+
+
+

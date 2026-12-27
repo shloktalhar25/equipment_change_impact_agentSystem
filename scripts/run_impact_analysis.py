@@ -2,6 +2,7 @@ import csv
 import json
 import sys
 from pathlib import Path
+import time
 
 # Ensure project root is available for imports
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -28,17 +29,23 @@ def run_all_requests():
     requests = load_change_requests()
 
     results = []
-
+    execution_times = []
     for request in requests:
 
         print(f"Processing {request['request_id']}...")
-
+        start_time = time.perf_counter()
         impact = analyze_change(
             component_id=request["component_id"],
             change_type=request["change_type"],
             data=data
         )
+        execution_time = time.perf_counter() - start_time
+        execution_times.append({
+            "request_id": request["request_id"],
+            "execution_time_seconds": execution_time
+        })
 
+        print(f"Execution time: {execution_time:.6f} seconds")
         result = {
             "request_id": request["request_id"],
             "change_type": request["change_type"],
@@ -57,7 +64,21 @@ def run_all_requests():
         results.append(result)
 
     output_path = DATA_DIR / "impact_results.json"
+    average_time = sum(
+        item["execution_time_seconds"]
+        for item in execution_times
+    ) / len(execution_times)
 
+    timing_path = DATA_DIR / "execution_times.json"
+
+    with open(timing_path, "w", encoding="utf-8") as file:
+        json.dump({
+            "total_requests": len(execution_times),
+            "average_time_seconds": average_time,
+            "request_timings": execution_times
+        }, file, indent=4)
+
+    print(f"\nAverage execution time: {average_time:.6f} seconds")
     with open(output_path, "w", encoding="utf-8") as file:
         json.dump(results, file, indent=4)
 

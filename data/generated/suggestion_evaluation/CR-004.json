@@ -1,0 +1,56 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM to reflect new transistor part",
+      "action": "Replace part number Q-0029 with Q-0049 on BOM line",
+      "reason": "Ensures correct component is procured",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0084"
+      ]
+    },
+    {
+      "title": "Revise service manuals and drawings for affected assemblies",
+      "action": "Update service manuals and drawings to reflect component change",
+      "reason": "Provides accurate maintenance information",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-004",
+        "DOC-005",
+        "DOC-013"
+      ]
+    },
+    {
+      "title": "Amend assembly instructions and component drawings",
+      "action": "Modify assembly instruction and drawing for transistor class",
+      "reason": "Ensures correct assembly steps",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-033",
+        "DOC-038"
+      ]
+    },
+    {
+      "title": "Review test procedure for transistor replacement",
+      "action": "Assess and update test procedure to cover new part",
+      "reason": "Maintains test relevance",
+      "priority": "high",
+      "related_record_ids": [
+        "DOC-040"
+      ]
+    },
+    {
+      "title": "Evaluate test coverage for impacted tests",
+      "action": "Review incoming inspection, environmental, and electrical tests for adequacy",
+      "reason": "Confirm validation of replacement",
+      "priority": "high",
+      "related_record_ids": [
+        "TEST-007",
+        "TEST-026",
+        "TEST-028",
+        "TEST-038"
+      ]
+    }
+  ]
+}

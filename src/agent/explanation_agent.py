@@ -5,15 +5,43 @@ from pathlib import Path
 from dotenv import load_dotenv
 from groq import Groq
 from collections import Counter
+import time
+from collections import defaultdict
 
 
-load_dotenv(override=True)
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+load_dotenv(
+    dotenv_path=BASE_DIR / ".env",
+    override=True
+)
 
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+# we shall get the info on token usage as well
 
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+def extract_token_usage(response):
+    usage = response.usage
+
+    if usage is None:
+        return {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+        }
+
+    return {
+        "prompt_tokens": usage.prompt_tokens,
+        "completion_tokens": usage.completion_tokens,
+        "total_tokens": usage.total_tokens
+    }
+
+def get_groq_client():
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError("GROQ_API_KEY is missing")
+
+    return Groq(api_key=api_key)
 
 
 SYSTEM_PROMPT = """
@@ -66,6 +94,54 @@ IMPORTANT:
 - If information is unavailable, explicitly say so.
 - Keep explanations concise and factual.
 """
+
+ITEM_EXPLANATION_PROMPT = """
+You are an Engineering Change Impact Explanation Assistant.
+
+You receive affected records selected by a deterministic Python
+engineering rules engine.
+
+Your task is to explain WHY each supplied record is affected.
+
+STRICT RULES:
+
+1. Never add or remove records.
+2. Never change record IDs or record types.
+3. Use only the supplied record details and evidence.
+4. Explain the relationship shown by the evidence.
+5. Do not invent technical specifications or compatibility claims.
+6. Do not claim that a replacement component is safe or compatible.
+7. Keep each reason to one concise engineering sentence.
+8. Do not include record IDs inside the reason text.
+9. Do not describe mixed document types as only assembly documentation.
+   Use "affected documentation" when multiple document types are included.
+
+10. Do not claim that only electrical, functional or calibration tests
+    are required when the impact report includes other test types.
+
+11. Distinguish directly affected assemblies from indirectly affected
+    parent assemblies. Do not confuse their test coverage.
+12. Do not invent missing evidence.
+13. If multiple source_id values exist, cite the ones supporting the explanation.
+
+Return valid JSON in exactly this structure:
+
+{
+    "explanations": [
+        {
+            "record_type": "assemblies",
+            "record_id": "A-001",
+            "reason": "This assembly is directly affected because its BOM contains the changed component.",
+            "cited_source_ids": ["BOM-0001"]
+        }
+    ]
+}
+
+Return exactly one explanation for every supplied affected record.
+Do not return extra records.
+"""
+
+
 def validate_explanation(explanation):
 
     text_content = json.dumps(explanation)
@@ -136,11 +212,244 @@ def prepare_ai_context(impact_report):
         )
     }
 
+def prepare_item_explanation_context(impact_report):
+
+    impact = impact_report["impact"]
+
+    categories = {
+        "assemblies": impact["affected_assemblies"],
+        "products": impact["affected_products"],
+        "tests": impact["affected_tests"],
+        "documents": impact["affected_documents"]
+    }
+
+    context = []
+
+    for category, records in categories.items():
+
+        for record in records:
+
+            # Identify the unique record ID.
+            id_field = {
+                "assemblies": "assembly_id",
+                "products": "product_id",
+                "tests": "test_id",
+                "documents": "doc_id"
+            }[category]
+
+            item = {
+                "record_type": category,
+                "record_id": record[id_field],
+                "record_details": {
+                    key: value
+                    for key, value in record.items()
+                    if key != "evidence"
+                },
+                "evidence": record.get("evidence", [])
+            }
+
+            context.append(item)
+
+    return {
+        "change_request": {
+            "change_type": impact_report["change_type"],
+            "description": impact_report["description"],
+            "changed_component": impact_report["changed_component"]
+        },
+        "affected_items": context
+    }
+def validate_item_explanations(explanations, context):
+
+    expected_items = {
+        (item["record_type"], item["record_id"]): item
+        for item in context["affected_items"]
+    }
+
+    received_items = {}
+
+    for explanation in explanations:
+
+        record_type = explanation.get("record_type")
+        record_id = explanation.get("record_id")
+
+        key = (record_type, record_id)
+
+        if key not in expected_items:
+            raise ValueError(
+                f"Unexpected record returned by AI: {key}"
+            )
+
+        if key in received_items:
+            raise ValueError(
+                f"Duplicate explanation returned: {key}"
+            )
+
+        reason = explanation.get("reason")
+
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(
+                f"Missing explanation for {key}"
+            )
+
+        if len(reason) > 500:
+            raise ValueError(
+                f"Explanation too long for {key}"
+            )
+
+        cited_source_ids = explanation.get("cited_source_ids")
+
+        if not isinstance(cited_source_ids, list) or not cited_source_ids:
+            raise ValueError(
+                f"No source citations provided for {key}"
+            )
+
+        # Extract source IDs actually present in this item's evidence.
+        evidence = expected_items[key].get("evidence", [])
+
+        allowed_source_ids = set()
+
+        for evidence_item in evidence:
+            for field, value in evidence_item.items():
+                if (
+                    isinstance(value, str)
+                    and (
+                        field == "source_id"
+                        or field.endswith("_id")
+                    )
+                ):
+                    allowed_source_ids.add(value)
+
+        for source_id in cited_source_ids:
+            if source_id not in allowed_source_ids:
+                raise ValueError(
+                    f"Invalid evidence citation {source_id} for {key}"
+                )
+
+        received_items[key] = {
+            "record_type": record_type,
+            "record_id": record_id,
+            "reason": reason.strip(),
+            "cited_source_ids": cited_source_ids
+        }
+
+    missing_items = set(expected_items) - set(received_items)
+
+    if missing_items:
+        raise ValueError(
+            f"AI omitted explanations for: {missing_items}"
+        )
+
+    return list(received_items.values())
+
+
+
+
+def generate_item_explanations(impact_report):
+
+    client = get_groq_client()
+
+    context = prepare_item_explanation_context(impact_report)
+
+    all_explanations = []
+
+    affected_items = context["affected_items"]
+    
+
+    token_usage = {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+    }
+    # Process five records per API request.
+    batch_size = 3
+
+    total_batches = (
+        len(affected_items) + batch_size - 1
+    ) // batch_size
+
+    for batch_number, start in enumerate(
+        range(0, len(affected_items), batch_size),
+        start=1
+    ):
+
+        batch_items = affected_items[
+            start:start + batch_size
+        ]
+
+        batch_context = {
+            "change_request": context["change_request"],
+            "affected_items": batch_items
+        }
+
+        print(
+            f"Generating explanations: "
+            f"Batch {batch_number}/{total_batches}"
+        )
+
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": ITEM_EXPLANATION_PROMPT
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        "Explain every supplied affected item. "
+                        "Never include assembly IDs, document IDs, test IDs or BOM IDs "
+                        "in title, action or reason. Use generic descriptions instead. "
+                        "Return exactly one explanation per item:\n\n"
+                        + json.dumps(batch_context)
+                    )
+                }
+            ],
+            response_format={"type": "json_object"},
+            max_completion_tokens=1200
+        )
+        batch_usage = extract_token_usage(response)
+
+        for key in token_usage:
+            token_usage[key] += batch_usage[key]
+
+        result = json.loads(
+            response.choices[0].message.content
+        )
+
+        if "explanations" not in result:
+            raise ValueError(
+                f"Missing explanations in batch {batch_number}"
+            )
+
+        # Validate each batch independently.
+        validated_batch = validate_item_explanations(
+            result["explanations"],
+            batch_context
+        )
+
+        all_explanations.extend(validated_batch)
+
+        # Stay within the on-demand TPM limit.
+        if batch_number < total_batches:
+            print("Waiting 15 seconds before next batch...")
+            time.sleep(15)
+
+    # Final validation across the complete request.
+    final_explanations = validate_item_explanations(
+        all_explanations,
+        context
+    )
+
+    return {
+        "total_items": len(final_explanations),
+        "total_batches": total_batches,
+        "explanations": final_explanations,
+        "token_usage": token_usage,
+    }
 
 def generate_explanation(impact_report):
 
-    if not os.getenv("GROQ_API_KEY"):
-        raise ValueError("GROQ_API_KEY is missing")
+    client = get_groq_client()
 
     response = client.chat.completions.create(
         model=MODEL,
@@ -168,7 +477,7 @@ def generate_explanation(impact_report):
     content = response.choices[0].message.content
 
     explanation = json.loads(content)
-
+    explanation["token_usage"] = extract_token_usage(response)
     required_fields = {
         "executive_summary",
         "change_overview",
@@ -194,3 +503,443 @@ def generate_explanation(impact_report):
         raise ValueError("Engineer review flag must be boolean")
 
     return validate_explanation(explanation)
+
+
+
+
+def generate_engineering_suggestions(report):
+    impact = report.get("impact", report)
+
+    changed_component = impact.get("changed_component", {})
+
+    affected_categories = [
+        "affected_assemblies",
+        "affected_products",
+        "affected_tests",
+        "affected_documents"
+    ]
+
+    context = {
+        "change_type": report.get("change_type"),
+        "description": report.get("description"),
+        "changed_component": changed_component,
+        "impact": {}
+    }
+
+    valid_source_ids = set()
+    record_lookup = {}
+    changed_component_id = changed_component.get("component_id")
+
+    if changed_component_id:
+        valid_source_ids.add(str(changed_component_id))
+    
+    for category in affected_categories:
+        records = impact.get(category, [])
+        context["impact"][category] = [
+            {
+                **{
+                    key: value
+                    for key, value in record.items()
+                    if key != "evidence"
+                },
+                "evidence": [
+                    {
+                        "source_type": evidence.get("source_type"),
+                        "source_id": evidence.get("source_id")
+                    }
+                    for evidence in record.get("evidence", [])
+                    if category == "affected_assemblies"
+                    and evidence.get("source_type") == "bom_line"
+                    and evidence.get("source_id")
+                ]
+            }
+            for record in records
+        ]
+
+        for record in records:
+
+            # Store impacted record IDs and their metadata
+            record_id = next(
+                (
+                    str(value)
+                    for key, value in record.items()
+                    if key.endswith("_id") and value
+                ),
+                None
+            )
+
+            if record_id:
+                record_lookup[record_id] = record
+                valid_source_ids.add(record_id)
+
+            # Store evidence source IDs
+            for evidence in record.get("evidence", []):
+                if evidence.get("source_id"):
+                    valid_source_ids.add(str(evidence["source_id"]))
+
+    prompt = f"""
+You are an engineering change analysis assistant.
+
+Generate exactly 5 practical recommendations.
+Cover relevant categories where applicable:
+1. BOM updates
+2. Documentation updates
+3. Test procedure reviews
+4. Verification or validation activities
+5. Supplier qualification, if relevant to the change.
+For BOM update recommendations:
+- You MUST reference actual BOM line IDs from evidence
+  where source_type is "bom_line".
+- Assembly IDs alone are not sufficient.
+- Never invent BOM IDs.
+- Documentation review:
+  Use DOC records. When recommending a general documentation
+  review, use the phrase "affected documentation".
+  Do not claim specific document types unless the referenced
+  records support that claim.
+
+- Test procedure updates:
+  Reference only DOC records whose type is "test_procedure".
+  Do not reference TEST records for this recommendation.
+
+- Test coverage review:
+  Reference impacted TEST records.
+  Focus on reviewing applicable test coverage, not automatically
+  rerunning every test.
+
+- Supplier qualification:
+  Reference only DOC records whose type is "supplier_qualification".
+
+- Every recommendation must have a distinct purpose.
+  Do not generate two recommendations that merely repeat
+  the same test coverage review.
+- Across all five suggestions combined, every impacted DOC record
+  supplied in the report MUST appear in at least one
+  related_record_ids list.
+
+- Do not omit any impacted document IDs.
+- Distribute document references across general documentation,
+  test procedure, and supplier qualification recommendations
+  according to their actual document types.
+- Before returning JSON, verify that the union of all DOC IDs
+  in related_record_ids covers every impacted DOC ID in the input.
+
+STRICT RULES:
+1. NEVER include record IDs or assembly IDs in title, action or reason.
+   Use generic descriptions such as "all directly affected assemblies".
+2. Put all source references ONLY in related_record_ids.
+3. Only cite IDs provided in the supplied impact report.
+4. Do not invent affected assemblies, tests or documents.
+5. Do not claim component compatibility or safety.
+6. Do not approve the engineering change.
+7. Recommend verification whenever information is missing.
+8. Keep actions clear, practical and concise.
+12. When referencing multiple document types, use the
+    general phrase "affected documentation".
+    Do not label all documents as assembly documentation.
+
+13. For verification recommendations, do not assume every
+    impacted test must be executed or that all tests are
+    electrical, functional, or calibration tests.
+
+14. Describe verification as a review of applicable test
+    coverage. Let the responsible engineer determine which
+    tests must actually be executed.
+
+15. Do not claim that tests cover every affected assembly
+    unless the supplied records establish that coverage.
+    16. If you generate a test coverage or gap analysis
+    recommendation, its related_record_ids MUST include
+    EVERY ID listed in affected_tests.
+
+17. These IDs are references for engineering review.
+    Including a test ID does NOT mean that test must
+    automatically be executed.
+
+18. Before returning JSON, compare the test IDs in the
+    recommendation against affected_tests and ensure
+    none are missing.
+
+19. Do not split impacted test IDs across multiple
+    test coverage recommendations. One recommendation
+    must reference all impacted test IDs.
+Return valid JSON:
+Generate exactly 5 concise suggestions.
+
+Each suggestion must contain:
+
+{{
+  "suggestions": [
+    {{
+      "title": "Short recommendation title(maximum 20 words)",
+      "action": "Practical action to perform,(maximum 25 words)",
+      "reason": "Why this action is recommended(maximum 20 words)",
+      "priority": "high( high, medium, or low)",
+      "related_record_ids": ["BOM-0014"](elevant IDs from the supplied report only)
+    }}
+  ]
+}}
+SUPPLIER CHANGE HANDLING:
+
+When change_type is "new_supplier_same_spec":
+
+1. Focus recommendations on supplier qualification
+   and incoming inspection.
+
+2. Reference all applicable incoming inspection
+   TEST records supplied in the impact report.
+
+3. Reference all applicable supplier qualification
+   DOC records supplied in the impact report.
+
+4. Include records linked through component class
+   as well as records linked to individual assemblies.
+
+5. Do not recommend BOM specification changes
+   because the specification remains unchanged.
+
+6. Do not recommend unrelated electrical,
+   functional or calibration testing.
+
+7. Every recommendation must include its relevant
+   supporting record IDs in related_record_ids.
+
+8. Never invent record IDs.
+9. If affected_documents is empty, do not generate
+   documentation or supplier qualification document
+   recommendations.
+
+10. Do not create recommendations with empty
+    related_record_ids.
+
+11. When no documents are impacted, use the available
+    assembly, product and test records to generate
+    relevant recommendations.
+
+12. Never invent document IDs or assume qualification
+    records exist when none are supplied.
+STRICT OUTPUT RULES:
+
+1. Never write record IDs in title, action, or reason.
+2. This includes IDs such as A-001, BOM-001,
+   DOC-001, TEST-001, COMP-001 and P-001.
+3. All record IDs must appear exclusively inside
+   related_record_ids.
+4. Do not use record IDs as descriptive labels.
+5. Before returning JSON, check every title,
+   action and reason for record ID patterns.
+6. If a recommendation has no supporting records,
+   do not invent or fabricate record IDs.
+Priority must be high, medium or low.
+Return valid JSON only. Do not include markdown or explanations outside JSON.
+Engineering impact report:
+{json.dumps(context, indent=2)}
+"""
+    # 
+    client = get_groq_client()
+
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "Generate evidence-based engineering recommendations. "
+                    "Never invent source IDs. "
+                    "Keep record IDs out of titles, actions and reasons. "
+                    "Put source references only in related_record_ids."
+                )
+            },
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        temperature=0.2,
+        max_completion_tokens=3000,
+        response_format={"type": "json_object"}
+    )
+
+    result = json.loads(response.choices[0].message.content)
+    result["token_usage"] = extract_token_usage(response)
+    suggestions = result.get("suggestions", [])
+
+    if not 3 <= len(suggestions) <= 5:
+        raise ValueError(
+            f"Expected between 3 and 5 suggestions, received {len(suggestions)}."
+        )
+
+    #
+    
+    for suggestion in suggestions:
+
+        if suggestion.get("priority") not in ["high", "medium", "low"]:
+            raise ValueError("Invalid suggestion priority.")
+
+        if not suggestion.get("title") or not suggestion.get("action"):
+            raise ValueError("Suggestion is missing required information.")
+
+        if not suggestion.get("reason"):
+            raise ValueError("Suggestion reason is missing.")
+
+        source_ids = suggestion.get("related_record_ids", [])
+
+        if not isinstance(source_ids, list) or not source_ids:
+            raise ValueError("related_record_ids must be a non-empty list.")
+
+        source_ids = [str(source_id).strip() for source_id in source_ids]
+
+        unknown_ids = [
+            source_id for source_id in source_ids
+            if source_id not in valid_source_ids
+        ]
+
+        if unknown_ids:
+            raise ValueError(
+                f"Suggestion contains unknown source IDs: {unknown_ids}"
+            )
+
+        # Identify recommendation category
+        suggestion_text = (
+            suggestion.get("title", "") + " " +
+            suggestion.get("action", "")
+        ).lower()
+
+        expected_prefix = None
+
+        if "bom" in suggestion_text:
+            expected_prefix = "BOM-"
+        elif any(word in suggestion_text for word in ["test", "testing", "verification"]):
+            expected_prefix = "TEST-"
+        elif any(word in suggestion_text for word in ["documentation", "document", "manual", "drawing"]):
+            expected_prefix = "DOC-"
+        elif "supplier qualification" in suggestion_text:
+            expected_prefix = "DOC-"
+        elif "product configuration" in suggestion_text:
+            expected_prefix = "P-"
+
+        # Validate record categories
+        if expected_prefix:
+
+            allowed_prefixes = {
+                "BOM-": ("BOM-", "A-", "COMP-"),
+                "TEST-": ("TEST-", "DOC-", "A-", "COMP-"),
+                "DOC-": ("DOC-", "A-", "COMP-"),
+                "P-": ("P-", "A-", "COMP-")
+            }
+
+            allowed = allowed_prefixes.get(
+                expected_prefix,
+                (expected_prefix,)
+            )
+
+            invalid_ids = [
+                source_id for source_id in source_ids
+                if not source_id.startswith(allowed)
+            ]
+
+            if invalid_ids:
+                raise ValueError(
+                    f"Suggestion references incorrect record types: {invalid_ids}. "
+                    f"Expected prefix: {expected_prefix}"
+                )
+
+        # BOM recommendations must reference actual BOM records
+        if expected_prefix == "BOM-":
+
+            bom_ids = [
+                source_id for source_id in source_ids
+                if source_id.startswith("BOM-")
+            ]
+
+            if not bom_ids:
+                raise ValueError(
+                    "BOM recommendation must include at least one "
+                    "affected BOM record ID."
+                )
+
+        # Ensure test coverage recommendations reference all impacted tests
+        if (
+            "test coverage" in suggestion_text
+            or "gap analysis" in suggestion_text
+        ):
+
+            expected_test_ids = {
+                record_id
+                for record_id in record_lookup
+                if record_id.startswith("TEST-")
+            }
+
+            actual_test_ids = {
+                source_id for source_id in source_ids
+                if source_id.startswith("TEST-")
+            }
+
+            missing_tests = expected_test_ids - actual_test_ids
+
+            if missing_tests:
+                raise ValueError(
+                    f"Test coverage recommendation is missing impacted tests: "
+                    f"{sorted(missing_tests)}"
+                )
+
+        # Validate supplier qualification document references
+        if "supplier qualification" in suggestion_text:
+
+            for source_id in source_ids:
+
+                if source_id.startswith("DOC-"):
+
+                    record = record_lookup.get(source_id)
+
+                    if not record or record.get("type") != "supplier_qualification":
+                        raise ValueError(
+                            f"{source_id} is not a supplier qualification document."
+                        )
+
+        # Prevent IDs from appearing in title, action or reason
+        for field in ["title", "action", "reason"]:
+
+            text_value = suggestion.get(field, "")
+
+            mentioned_ids = re.findall(
+                r"\b(?:BOM|DOC|TEST|COMP|ASM|A|P)-?\d+\b",
+                text_value,
+                flags=re.IGNORECASE
+            )
+
+            if mentioned_ids:
+                raise ValueError(
+                    f"Record IDs must only appear in related_record_ids. "
+                    f"Found in {field}: {mentioned_ids}"
+                )
+
+
+    # Validate documentation coverage across ALL suggestions
+    expected_doc_ids = {
+        record_id
+        for record_id in record_lookup
+        if record_id.startswith("DOC-")
+    }
+
+    actual_doc_ids = {
+        str(source_id).strip()
+        for suggestion in suggestions
+        for source_id in suggestion.get("related_record_ids", [])
+        if str(source_id).strip().startswith("DOC-")
+    }
+
+    missing_docs = expected_doc_ids - actual_doc_ids
+
+    if missing_docs:
+        raise ValueError(
+            f"Suggestions are missing impacted documents: "
+            f"{sorted(missing_docs)}"
+        )
+
+
+    return {
+        "total_suggestions": len(suggestions),
+        "suggestions": suggestions,
+        "token_usage": result["token_usage"]
+    }

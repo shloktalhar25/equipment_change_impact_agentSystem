@@ -1,0 +1,53 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM for resistor replacement",
+      "action": "Replace part number in the BOM line to the new resistor specification",
+      "reason": "Reflects component change in material list",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0101"
+      ]
+    },
+    {
+      "title": "Revise assembly instructions",
+      "action": "Update assembly instructions to show the new resistor part number",
+      "reason": "Ensures correct assembly steps",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-006",
+        "DOC-031"
+      ]
+    },
+    {
+      "title": "Amend service manuals and drawings",
+      "action": "Modify service manuals and drawings to reflect the resistor substitution",
+      "reason": "Supports maintenance and troubleshooting",
+      "priority": "low",
+      "related_record_ids": [
+        "DOC-004",
+        "DOC-005",
+        "DOC-013"
+      ]
+    },
+    {
+      "title": "Reassess supplier qualification for resistor",
+      "action": "Verify supplier qualification documentation for the new resistor part",
+      "reason": "New part may affect quality compliance",
+      "priority": "high",
+      "related_record_ids": [
+        "DOC-030"
+      ]
+    },
+    {
+      "title": "Review incoming inspection test coverage",
+      "action": "Assess whether the incoming inspection test addresses the new resistor",
+      "reason": "Validate inspection adequacy for part change",
+      "priority": "medium",
+      "related_record_ids": [
+        "TEST-007"
+      ]
+    }
+  ]
+}

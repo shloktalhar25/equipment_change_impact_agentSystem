@@ -1,0 +1,64 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM to remove L-0114",
+      "action": "Delete L-0114 entries from the listed BOM lines",
+      "reason": "Part is removed from all assemblies",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0042",
+        "BOM-0144"
+      ]
+    },
+    {
+      "title": "Review affected documentation for part removal",
+      "action": "Update drawings, assembly instructions, and service manual to reflect part removal",
+      "reason": "Documentation must match revised design",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-002",
+        "DOC-007",
+        "DOC-017",
+        "DOC-020",
+        "DOC-021",
+        "DOC-026"
+      ]
+    },
+    {
+      "title": "Revise test procedure for affected assembly",
+      "action": "Modify Test Procedure 14 to remove steps involving L-0114",
+      "reason": "Procedure references removed component",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-014"
+      ]
+    },
+    {
+      "title": "Review test coverage for impacted assemblies",
+      "action": "Assess environmental, functional, and incoming inspection tests for relevance after part removal",
+      "reason": "Ensure tests remain valid with design change",
+      "priority": "high",
+      "related_record_ids": [
+        "TEST-012",
+        "TEST-025",
+        "TEST-018",
+        "TEST-023",
+        "TEST-021",
+        "TEST-030",
+        "TEST-033",
+        "TEST-037",
+        "TEST-040"
+      ]
+    },
+    {
+      "title": "Confirm supplier qualification documentation",
+      "action": "Validate that Supplier Qualification 24 reflects removal of L-0114",
+      "reason": "Supplier data must be current",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-024"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM to remove L-0003",
+      "action": "Delete BOM line referencing the inductor from all assemblies",
+      "reason": "Part is removed from design",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0053"
+      ]
+    },
+    {
+      "title": "Revise test procedure to reflect part removal",
+      "action": "Modify test steps to exclude the removed inductor",
+      "reason": "Procedure still includes steps for the component",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-018"
+      ]
+    },
+    {
+      "title": "Review affected documentation for drawing updates",
+      "action": "Check drawing files for obsolete inductor references",
+      "reason": "Drawings may still show the part",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-022"
+      ]
+    },
+    {
+      "title": "Update service manuals for removed component",
+      "action": "Edit manuals to delete inductor references",
+      "reason": "Manuals could mislead service staff",
+      "priority": "low",
+      "related_record_ids": [
+        "DOC-013",
+        "DOC-026"
+      ]
+    },
+    {
+      "title": "Assess test coverage after part removal",
+      "action": "Evaluate calibration, electrical, environmental, and inspection tests for relevance",
+      "reason": "Removed part may affect test applicability",
+      "priority": "high",
+      "related_record_ids": [
+        "TEST-006",
+        "TEST-010",
+        "TEST-017",
+        "TEST-003",
+        "TEST-009",
+        "TEST-024",
+        "TEST-007",
+        "TEST-030",
+        "TEST-033",
+        "TEST-037",
+        "TEST-040"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "http://127.0.0.1:8001";
 
 const requestInput = document.getElementById("requestId");
 const generateBtn = document.getElementById("generateBtn");
@@ -11,12 +11,257 @@ const reportTitle = document.getElementById("reportTitle");
 const summaryCards = document.getElementById("summaryCards");
 const reportContent = document.getElementById("reportContent");
 let currentRequestId = null;
-
+let itemExplanationLookup = new Map();
+let lineageCy = null;
+let loadedLineageRequestId = null;
+let loadedSuggestionsRequestId = null;
 function setStatus(message, isError = false) {
     statusMessage.textContent = message;
     statusMessage.style.color = isError ? "#dc2626" : "#64748b";
 }
 
+function buildExplanationLookup(itemExplanations) {
+    itemExplanationLookup.clear();
+
+    const explanations = itemExplanations?.explanations || [];
+
+    explanations.forEach(item => {
+        const key = `${item.record_type}:${item.record_id}`;
+        itemExplanationLookup.set(key, item);
+    });
+}
+async function loadLineageGraph(requestId) {
+    if (loadedLineageRequestId === requestId) {
+        if (lineageCy) {
+            lineageCy.resize();
+            lineageCy.fit();
+        }
+        return;
+    }
+
+    const response = await fetch(
+        `${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/lineage`
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load lineage graph.");
+    }
+
+    const result = await response.json();
+
+    renderLineageSummary(result.summary);
+    renderLineageGraph(result.graph);
+
+    loadedLineageRequestId = requestId;
+}
+
+async function loadEngineeringSuggestions(requestId) {
+    if (loadedSuggestionsRequestId === requestId) {
+        return;
+    }
+
+    const container = document.getElementById("suggestionsContainer");
+
+    container.textContent = "Generating engineering suggestions...";
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/suggestions`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch engineering suggestions.");
+        }
+
+        const result = await response.json();
+        console.log("Suggestions API response:", result);
+        renderEngineeringSuggestions(result.suggestions || []);
+
+        loadedSuggestionsRequestId = requestId;
+
+    } catch (error) {
+        console.error(error);
+        container.textContent = "Unable to load engineering suggestions.";
+    }
+}
+
+function renderEngineeringSuggestions(suggestions) {
+    const container = document.getElementById("suggestionsContainer");
+
+    container.innerHTML = "";
+
+    suggestions.forEach((suggestion, index) => {
+        const card = document.createElement("div");
+        card.className = "suggestion-card";
+
+        const priority = document.createElement("span");
+        priority.className = `priority-badge ${suggestion.priority}`;
+        priority.textContent = suggestion.priority.toUpperCase();
+
+        const title = document.createElement("h3");
+        title.textContent = `${index + 1}. ${suggestion.title}`;
+
+        const action = document.createElement("p");
+        action.textContent = suggestion.action;
+
+        const reason = document.createElement("p");
+        reason.textContent = suggestion.reason;
+
+        const evidenceTitle = document.createElement("strong");
+        evidenceTitle.textContent = "Related source records";
+
+        const evidence = document.createElement("p");
+        evidence.textContent =
+            suggestion.related_record_ids.join(", ") || "No source records";
+
+        card.append(priority, title, action, reason, evidenceTitle, evidence);
+        container.appendChild(card);
+    });
+}
+
+function renderLineageSummary(summary) {
+    const container = document.getElementById("lineageSummary");
+
+    container.innerHTML = "";
+
+    container.appendChild(
+        createSummaryCard("Graph Nodes", summary.total_nodes)
+    );
+
+    container.appendChild(
+        createSummaryCard("Relationships", summary.total_edges)
+    );
+}
+function renderLineageGraph(graph) {
+    if (typeof cytoscape === "undefined") {
+        throw new Error("Cytoscape library is not loaded.");
+    }
+
+    if (lineageCy) {
+        lineageCy.destroy();
+    }
+
+    const elements = [
+        ...graph.nodes.map(node => ({
+            data: {
+                ...node,
+                id: node.id,
+                label: node.label
+            }
+        })),
+        ...graph.edges.map(edge => ({
+            data: {
+                ...edge,
+                id: edge.id,
+                source: edge.source,
+                target: edge.target
+            }
+        }))
+    ];
+    const graphContainer = document.getElementById("lineageGraph");
+
+    graphContainer.style.width = "100%";
+    graphContainer.style.height = "650px";
+    lineageCy = cytoscape({
+        container: document.getElementById("lineageGraph"),
+        elements,
+        layout: {
+            name: "breadthfirst",
+            directed: true,
+            padding: 40,
+            spacingFactor: 1.3
+        },
+        style: [
+            {
+                selector: "node",
+                style: {
+                    "label": "data(label)",
+                    "text-wrap": "wrap",
+                    "text-max-width": 110,
+                    "font-size": 11,
+                    "background-color": "#64748b",
+                    "color": "#1e293b",
+                    "text-valign": "bottom",
+                    "text-margin-y": 8,
+                    "width": 42,
+                    "height": 42
+                }
+            },
+            {
+                selector: 'node[type="component"]',
+                style: {
+                    "background-color": "#f59e0b",
+                    "shape": "diamond"
+                }
+            },
+            {
+                selector: 'node[type="assembly"]',
+                style: {
+                    "background-color": "#3b82f6",
+                    "shape": "round-rectangle"
+                }
+            },
+            {
+                selector: 'node[type="product"]',
+                style: {
+                    "background-color": "#16a34a",
+                    "shape": "hexagon"
+                }
+            },
+            {
+                selector: "edge",
+                style: {
+                    "width": 2,
+                    "line-color": "#94a3b8",
+                    "target-arrow-color": "#94a3b8",
+                    "target-arrow-shape": "triangle",
+                    "curve-style": "bezier",
+                    "label": "data(relationship)",
+                    "font-size": 8
+                }
+            }
+        ]
+    });
+
+    lineageCy.on("tap", "node", event => {
+        renderLineageNodeDetails(event.target.data(), graph.edges);
+    });
+}
+
+function renderLineageNodeDetails(node, edges) {
+    const container = document.getElementById("lineageNodeDetails");
+
+    const relatedEdges = edges.filter(
+        edge => edge.source === node.id || edge.target === node.id
+    );
+
+    container.innerHTML = `
+        <h3>${node.label}</h3>
+        <p><strong>Type:</strong> ${node.type}</p>
+        <p><strong>ID:</strong> ${node.id}</p>
+        <h4>Connected relationships</h4>
+        ${relatedEdges.length
+            ? relatedEdges.map(edge => `
+                    <p>
+                        ${edge.source} → ${edge.target}
+                        (${edge.relationship})
+                    </p>
+                    ${(edge.evidence || []).map(item =>
+                `<p>Source: ${item.source_id || "N/A"}</p>`
+            ).join("")
+                }
+                `).join("")
+            : "<p>No connected relationships.</p>"
+        }
+    `;
+}
+
+
+function getItemExplanation(recordType, recordId) {
+    return itemExplanationLookup.get(
+        `${recordType}:${recordId}`
+    );
+}
 
 function createSummaryCard(label, value) {
     const card = document.createElement("div");
@@ -54,16 +299,17 @@ function renderAssemblyTable(assemblies) {
     const countBadge = document.getElementById("assemblyCount");
 
     tableBody.replaceChildren();
-
     countBadge.textContent = assemblies.length;
 
     assemblies.forEach(assembly => {
 
         const row = document.createElement("tr");
 
+        // Assembly ID
         const idCell = document.createElement("td");
         idCell.textContent = assembly.assembly_id;
 
+        // Impact Type
         const typeCell = document.createElement("td");
 
         const badge = document.createElement("span");
@@ -72,13 +318,50 @@ function renderAssemblyTable(assemblies) {
 
         typeCell.appendChild(badge);
 
+        // AI Explanation
+        const explanationCell = document.createElement("td");
+
+        const explanation = getItemExplanation(
+            "assemblies",
+            assembly.assembly_id
+        );
+
+        explanationCell.textContent =
+            explanation?.reason || "Explanation unavailable";
+
+        // Source Evidence
         const evidenceCell = document.createElement("td");
 
-        evidenceCell.textContent = (
-            assembly.evidence || []
-        ).join(", ") || "No evidence available";
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
 
-        row.append(idCell, typeCell, evidenceCell);
+        summary.textContent =
+            `View evidence (${(assembly.evidence || []).length})`;
+
+        const evidenceList = document.createElement("ul");
+
+        (assembly.evidence || []).forEach(item => {
+
+            const listItem = document.createElement("li");
+
+            listItem.textContent = [
+                `Source: ${item.source_id}`,
+                `Relationship: ${item.relationship || "direct BOM usage"}`,
+                `Assembly: ${item.assembly_id || item.parent_assembly_id || "-"}`
+            ].join(" | ");
+
+            evidenceList.appendChild(listItem);
+        });
+
+        details.append(summary, evidenceList);
+        evidenceCell.appendChild(details);
+
+        row.append(
+            idCell,
+            typeCell,
+            explanationCell,
+            evidenceCell
+        );
 
         tableBody.appendChild(row);
     });
@@ -107,7 +390,46 @@ function renderProductTable(products) {
         assemblies.textContent =
             (product.affected_assemblies || []).join(", ");
 
-        row.append(id, name, assemblies);
+        const explanationCell = document.createElement("td");
+
+        const explanation = getItemExplanation(
+            "products",
+            product.product_id
+        );
+
+        explanationCell.textContent =
+            explanation?.reason || "Explanation unavailable";
+
+        const evidenceCell = document.createElement("td");
+
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+
+        summary.textContent =
+            `View evidence (${(product.evidence || []).length})`;
+
+        const list = document.createElement("ul");
+
+        (product.evidence || []).forEach(item => {
+            const li = document.createElement("li");
+
+            li.textContent =
+                `Source: ${item.source_id} | Product: ${item.product_id}`;
+
+            list.appendChild(li);
+        });
+
+        details.append(summary, list);
+        evidenceCell.appendChild(details);
+
+        row.append(
+            id,
+            name,
+            assemblies,
+            explanationCell,
+            evidenceCell
+        );
+
         tbody.appendChild(row);
     });
 }
@@ -135,7 +457,51 @@ function renderTestTable(tests) {
         const type = document.createElement("td");
         type.textContent = test.type;
 
-        row.append(id, name, type);
+        const explanationCell = document.createElement("td");
+
+        const explanation = getItemExplanation(
+            "tests",
+            test.test_id
+        );
+
+        explanationCell.textContent =
+            explanation?.reason || "Explanation unavailable";
+
+        const evidenceCell = document.createElement("td");
+
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+
+        summary.textContent =
+            `View evidence (${(test.evidence || []).length})`;
+
+        const list = document.createElement("ul");
+
+        (test.evidence || []).forEach(item => {
+
+            const li = document.createElement("li");
+
+            li.textContent = [
+                `Source: ${item.source_id}`,
+                `Relationship: ${item.relationship}`,
+                `Assembly: ${item.assembly_id || "-"}`,
+                `Component Class: ${item.component_class || "-"}`
+            ].join(" | ");
+
+            list.appendChild(li);
+        });
+
+        details.append(summary, list);
+        evidenceCell.appendChild(details);
+
+        row.append(
+            id,
+            name,
+            type,
+            explanationCell,
+            evidenceCell
+        );
+
         tbody.appendChild(row);
     });
 }
@@ -163,7 +529,51 @@ function renderDocumentTable(documents) {
         const type = document.createElement("td");
         type.textContent = doc.type;
 
-        row.append(id, title, type);
+        const explanationCell = document.createElement("td");
+
+        const explanation = getItemExplanation(
+            "documents",
+            doc.doc_id
+        );
+
+        explanationCell.textContent =
+            explanation?.reason || "Explanation unavailable";
+
+        const evidenceCell = document.createElement("td");
+
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+
+        summary.textContent =
+            `View evidence (${(doc.evidence || []).length})`;
+
+        const list = document.createElement("ul");
+
+        (doc.evidence || []).forEach(item => {
+
+            const li = document.createElement("li");
+
+            li.textContent = [
+                `Source: ${item.source_id}`,
+                `Relationship: ${item.relationship}`,
+                `Assembly: ${item.assembly_id || "-"}`,
+                `Component Class: ${item.component_class || "-"}`
+            ].join(" | ");
+
+            list.appendChild(li);
+        });
+
+        details.append(summary, list);
+        evidenceCell.appendChild(details);
+
+        row.append(
+            id,
+            title,
+            type,
+            explanationCell,
+            evidenceCell
+        );
+
         tbody.appendChild(row);
     });
 }
@@ -254,12 +664,14 @@ async function generateReport() {
             throw new Error(result.detail || "Report generation failed.");
         }
         currentRequestId = result.request_id;
+        loadedSuggestionsRequestId = null;
+        loadedLineageRequestId = null;
         downloadBtn.disabled = false;
         reportTitle.textContent = `Impact Report — ${result.request_id}`;
 
         renderSummary(result.impact);
         renderExplanation(result.explanation);
-
+        buildExplanationLookup(result.item_explanations);
         renderAssemblyTable(result.impact.affected_assemblies);
         renderProductTable(result.impact.affected_products);
         renderTestTable(result.impact.affected_tests);
@@ -277,6 +689,43 @@ async function generateReport() {
     }
 }
 
+function initializeReportTabs() {
+
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const targetPanelId = button.dataset.tab;
+
+            // Update active button.
+            tabButtons.forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            // 
+            if (targetPanelId === "suggestionsTabPanel" && currentRequestId) {
+                loadEngineeringSuggestions(currentRequestId);
+            }
+            // Show selected panel.
+            tabPanels.forEach(panel => {
+                panel.classList.add("hidden");
+            });
+            if (targetPanelId === "lineageTabPanel" && currentRequestId) {
+                loadLineageGraph(currentRequestId).catch(error => {
+                    console.error(error);
+                    setStatus("Unable to load lineage graph.", true);
+                });
+            }
+            document
+                .getElementById(targetPanelId)
+                .classList.remove("hidden");
+        });
+    });
+}
 
 generateBtn.addEventListener("click", generateReport);
 
@@ -298,3 +747,5 @@ downloadBtn.addEventListener("click", () => {
 
     window.location.href = pdfUrl;
 });
+
+initializeReportTabs();

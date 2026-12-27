@@ -1,0 +1,617 @@
+[
+    {
+        "request_id": "CR-001",
+        "categories": {
+            "assemblies": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 19,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 18,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-002",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-003",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-004",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-005",
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 15,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-006",
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-007",
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 10,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-008",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 11,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-009",
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-010",
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-011",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-012",
+        "categories": {
+            "assemblies": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-013",
+        "categories": {
+            "assemblies": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-014",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    },
+    {
+        "request_id": "CR-015",
+        "categories": {
+            "assemblies": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "tests": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true
+            }
+        }
+    }
+]

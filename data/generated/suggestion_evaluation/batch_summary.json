@@ -1,0 +1,82 @@
+{
+  "total_change_requests": 15,
+  "successful": 10,
+  "failed": 5,
+  "results": [
+    {
+      "request_id": "CR-001",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-002",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-003",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-004",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-005",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-006",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-007",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-008",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-009",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-010",
+      "status": "success",
+      "total_suggestions": 5
+    },
+    {
+      "request_id": "CR-011",
+      "status": "failed",
+      "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198084, Requested 4046. Please try again in 15m20.16s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "request_id": "CR-012",
+      "status": "failed",
+      "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197944, Requested 2624. Please try again in 4m5.376s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "request_id": "CR-013",
+      "status": "failed",
+      "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197804, Requested 4369. Please try again in 15m38.736s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "request_id": "CR-014",
+      "status": "failed",
+      "error": "related_record_ids must be a non-empty list."
+    },
+    {
+      "request_id": "CR-015",
+      "status": "failed",
+      "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199860, Requested 2681. Please try again in 18m17.712s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    }
+  ]
+}

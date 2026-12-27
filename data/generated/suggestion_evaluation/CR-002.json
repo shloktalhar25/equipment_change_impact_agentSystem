@@ -1,0 +1,58 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM to reflect new inductor part",
+      "action": "Replace L-0100 with L-0091 in the BOM entry.",
+      "reason": "Ensures correct component is ordered.",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0024"
+      ]
+    },
+    {
+      "title": "Revise assembly instructions for affected boards",
+      "action": "Update assembly instruction documents to reference new part number.",
+      "reason": "Prevents assembly errors.",
+      "priority": "high",
+      "related_record_ids": [
+        "DOC-007",
+        "DOC-017",
+        "DOC-020"
+      ]
+    },
+    {
+      "title": "Amend service manual sections on inductor replacement",
+      "action": "Edit service manual to note part change and handling.",
+      "reason": "Supports field service accuracy.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-026"
+      ]
+    },
+    {
+      "title": "Update test procedure for calibration test",
+      "action": "Modify test procedure document to include verification steps for new inductor.",
+      "reason": "Ensures test relevance after part change.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-009"
+      ]
+    },
+    {
+      "title": "Review test coverage for impacted assemblies",
+      "action": "Assess calibration, functional, and incoming inspection tests to confirm adequate coverage of the part change.",
+      "reason": "Identify any missing validation steps.",
+      "priority": "high",
+      "related_record_ids": [
+        "TEST-008",
+        "TEST-015",
+        "TEST-023",
+        "TEST-030",
+        "TEST-033",
+        "TEST-037",
+        "TEST-040"
+      ]
+    }
+  ]
+}

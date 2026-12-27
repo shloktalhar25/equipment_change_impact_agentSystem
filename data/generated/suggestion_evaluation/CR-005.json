@@ -1,0 +1,71 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM entries for replaced diode",
+      "action": "Replace component reference D-0017 with D-0145 in listed BOM lines.",
+      "reason": "Ensures parts list reflects new component.",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0045",
+        "BOM-0158"
+      ]
+    },
+    {
+      "title": "Revise affected documentation for diode change",
+      "action": "Update drawings and service manual sections referencing the diode.",
+      "reason": "Maintains accurate product documentation.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-022",
+        "DOC-002",
+        "DOC-021",
+        "DOC-013"
+      ]
+    },
+    {
+      "title": "Review test procedures linked to diode assemblies",
+      "action": "Verify and, if needed, amend test procedures for affected assemblies.",
+      "reason": "Ensures test steps match new component specifications.",
+      "priority": "high",
+      "related_record_ids": [
+        "DOC-018",
+        "DOC-014",
+        "DOC-032"
+      ]
+    },
+    {
+      "title": "Assess test coverage for impacted assemblies",
+      "action": "Conduct a coverage review of calibration, electrical, functional, and environmental tests.",
+      "reason": "Identify any gaps due to component substitution.",
+      "priority": "medium",
+      "related_record_ids": [
+        "TEST-006",
+        "TEST-010",
+        "TEST-017",
+        "TEST-001",
+        "TEST-013",
+        "TEST-020",
+        "TEST-022",
+        "TEST-003",
+        "TEST-009",
+        "TEST-024",
+        "TEST-018",
+        "TEST-007",
+        "TEST-021",
+        "TEST-027",
+        "TEST-032"
+      ]
+    },
+    {
+      "title": "Update supplier qualification records for new diode source",
+      "action": "Refresh supplier qualification files to reflect new part and supplier.",
+      "reason": "Ensures supplier compliance with updated component.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-011",
+        "DOC-039"
+      ]
+    }
+  ]
+}

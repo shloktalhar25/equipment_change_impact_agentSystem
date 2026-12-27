@@ -1,0 +1,88 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM entries for capacitor replacement",
+      "action": "Replace part number C-1001 with C-0018 in all listed BOM lines.",
+      "reason": "Ensures assembly lists reflect the new component.",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0014",
+        "BOM-0028",
+        "BOM-0060",
+        "BOM-0074",
+        "BOM-0115",
+        "BOM-0131"
+      ]
+    },
+    {
+      "title": "Review and revise affected documentation",
+      "action": "Update assembly instructions, drawings, and service manuals to reflect capacitor change.",
+      "reason": "Maintains accurate guidance for manufacturing and service.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-019",
+        "DOC-025",
+        "DOC-016",
+        "DOC-010",
+        "DOC-022",
+        "DOC-003",
+        "DOC-012",
+        "DOC-023",
+        "DOC-007",
+        "DOC-017",
+        "DOC-020",
+        "DOC-013",
+        "DOC-021"
+      ]
+    },
+    {
+      "title": "Update test procedures for affected assemblies",
+      "action": "Modify test procedure documents to incorporate the new capacitor specifications.",
+      "reason": "Ensures testing aligns with component change.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-009",
+        "DOC-018"
+      ]
+    },
+    {
+      "title": "Review test coverage for impacted assemblies",
+      "action": "Assess existing electrical, functional, calibration, and inspection tests for relevance after part swap.",
+      "reason": "Identify any gaps without unnecessary test execution.",
+      "priority": "high",
+      "related_record_ids": [
+        "TEST-005",
+        "TEST-011",
+        "TEST-008",
+        "TEST-015",
+        "TEST-006",
+        "TEST-010",
+        "TEST-017",
+        "TEST-002",
+        "TEST-004",
+        "TEST-014",
+        "TEST-016",
+        "TEST-003",
+        "TEST-009",
+        "TEST-024",
+        "TEST-019",
+        "TEST-023",
+        "TEST-007",
+        "TEST-021",
+        "TEST-034"
+      ]
+    },
+    {
+      "title": "Confirm supplier qualification for new capacitor",
+      "action": "Verify supplier qualification documents and perform incoming inspection for the replacement part.",
+      "reason": "Ensures new part meets quality and compliance standards.",
+      "priority": "high",
+      "related_record_ids": [
+        "DOC-001",
+        "DOC-015",
+        "DOC-008"
+      ]
+    }
+  ]
+}

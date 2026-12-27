@@ -1,0 +1,70 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM entries for L-0068 supplier change",
+      "action": "Replace Supplier-D with Supplier-C in the listed BOM lines",
+      "reason": "Reflect new supplier for accurate sourcing",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0036",
+        "BOM-0064",
+        "BOM-0105"
+      ]
+    },
+    {
+      "title": "Revise affected documentation to note supplier change",
+      "action": "Add Supplier-C information to all relevant documents",
+      "reason": "Maintain traceability of supplier data",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-001",
+        "DOC-015",
+        "DOC-008",
+        "DOC-024"
+      ]
+    },
+    {
+      "title": "Update supplier qualification records for new supplier",
+      "action": "Create or modify qualification files for Supplier-C for affected assemblies",
+      "reason": "Ensure new supplier meets qualification criteria",
+      "priority": "high",
+      "related_record_ids": [
+        "DOC-001",
+        "DOC-015",
+        "DOC-008",
+        "DOC-024"
+      ]
+    },
+    {
+      "title": "Review incoming inspection test coverage for affected assemblies",
+      "action": "Assess relevance of listed incoming inspection tests to the supplier change",
+      "reason": "Confirm tests address supplier change impact",
+      "priority": "medium",
+      "related_record_ids": [
+        "TEST-004",
+        "TEST-014",
+        "TEST-016",
+        "TEST-007",
+        "TEST-030",
+        "TEST-033",
+        "TEST-040"
+      ]
+    },
+    {
+      "title": "Perform risk assessment for parent assemblies impacted by supplier change",
+      "action": "Analyze potential downstream effects on parent assemblies",
+      "reason": "Identify hidden impacts beyond direct assemblies",
+      "priority": "low",
+      "related_record_ids": [
+        "BOM-0036",
+        "BOM-0064",
+        "BOM-0105",
+        "DOC-001",
+        "DOC-015",
+        "DOC-008",
+        "DOC-024"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "total_suggestions": 5,
+  "suggestions": [
+    {
+      "title": "Update BOM to remove IC-0111 entries",
+      "action": "Delete BOM lines referencing the removed IC from all affected assemblies.",
+      "reason": "Ensures BOM reflects current component configuration.",
+      "priority": "high",
+      "related_record_ids": [
+        "BOM-0030",
+        "BOM-0155"
+      ]
+    },
+    {
+      "title": "Revise affected documentation for part removal",
+      "action": "Update drawings, assembly instructions, and service manual to omit the removed IC.",
+      "reason": "Prevents use of outdated component references.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-002",
+        "DOC-007",
+        "DOC-017",
+        "DOC-020",
+        "DOC-021",
+        "DOC-035",
+        "DOC-036",
+        "DOC-037"
+      ]
+    },
+    {
+      "title": "Review test procedure linked to affected assembly",
+      "action": "Assess and modify Test Procedure 14 to align with the new assembly configuration.",
+      "reason": "Maintains test relevance after component removal.",
+      "priority": "medium",
+      "related_record_ids": [
+        "DOC-014"
+      ]
+    },
+    {
+      "title": "Conduct test coverage review for impacted assemblies",
+      "action": "Evaluate existing environmental, functional, calibration, and incoming inspection tests for adequacy after removal.",
+      "reason": "Identifies gaps without unnecessary test execution.",
+      "priority": "high",
+      "related_record_ids": [
+        "TEST-012",
+        "TEST-001",
+        "TEST-013",
+        "TEST-020",
+        "TEST-022",
+        "TEST-018",
+        "TEST-023",
+        "TEST-021",
+        "TEST-031",
+        "TEST-035",
+        "TEST-036",
+        "TEST-039"
+      ]
+    },
+    {
+      "title": "Update supplier qualification records for chip class",
+      "action": "Amend supplier qualification documents to reflect removal of the IC from the chip class.",
+      "reason": "Keeps supplier data consistent with current parts list.",
+      "priority": "low",
+      "related_record_ids": [
+        "DOC-011",
+        "DOC-024",
+        "DOC-034"
+      ]
+    }
+  ]
+}

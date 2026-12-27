@@ -1,0 +1,445 @@
+{
+    "nodes": [
+        {
+            "id": "COMP-001",
+            "type": "component",
+            "label": "C-1001",
+            "component_class": "capacitor",
+            "supplier": "Supplier-A"
+        },
+        {
+            "id": "A-003",
+            "type": "assembly",
+            "label": "Spectrometer PCB 1-1",
+            "impact_type": "direct"
+        },
+        {
+            "id": "A-004",
+            "type": "assembly",
+            "label": "Spectrometer PCB 1-2",
+            "impact_type": "direct"
+        },
+        {
+            "id": "A-009",
+            "type": "assembly",
+            "label": "Chromatography Analyzer PCB 1-1",
+            "impact_type": "direct"
+        },
+        {
+            "id": "A-010",
+            "type": "assembly",
+            "label": "Chromatography Analyzer PCB 1-2",
+            "impact_type": "direct"
+        },
+        {
+            "id": "A-016",
+            "type": "assembly",
+            "label": "Particle Size Analyzer PCB 1-1",
+            "impact_type": "direct"
+        },
+        {
+            "id": "A-017",
+            "type": "assembly",
+            "label": "Particle Size Analyzer PCB 1-2",
+            "impact_type": "direct"
+        },
+        {
+            "id": "A-008",
+            "type": "assembly",
+            "label": "Chromatography Analyzer Module 1",
+            "impact_type": "parent"
+        },
+        {
+            "id": "A-002",
+            "type": "assembly",
+            "label": "Spectrometer Module 1",
+            "impact_type": "parent"
+        },
+        {
+            "id": "A-015",
+            "type": "assembly",
+            "label": "Particle Size Analyzer Module 1",
+            "impact_type": "parent"
+        },
+        {
+            "id": "A-007",
+            "type": "assembly",
+            "label": "Chromatography Analyzer Main Assembly",
+            "impact_type": "parent"
+        },
+        {
+            "id": "A-001",
+            "type": "assembly",
+            "label": "Spectrometer Main Assembly",
+            "impact_type": "parent"
+        },
+        {
+            "id": "A-014",
+            "type": "assembly",
+            "label": "Particle Size Analyzer Main Assembly",
+            "impact_type": "parent"
+        },
+        {
+            "id": "P-001",
+            "type": "product",
+            "label": "Spectrometer"
+        },
+        {
+            "id": "P-002",
+            "type": "product",
+            "label": "Chromatography Analyzer"
+        },
+        {
+            "id": "P-003",
+            "type": "product",
+            "label": "Particle Size Analyzer"
+        }
+    ],
+    "edges": [
+        {
+            "id": "bom:BOM-0014",
+            "source": "COMP-001",
+            "target": "A-003",
+            "relationship": "component_to_assembly",
+            "evidence": {
+                "source_type": "bom_line",
+                "source_id": "BOM-0014",
+                "assembly_id": "A-003",
+                "component_id": "COMP-001",
+                "ref_designator": "C3",
+                "quantity": "2"
+            }
+        },
+        {
+            "id": "bom:BOM-0028",
+            "source": "COMP-001",
+            "target": "A-004",
+            "relationship": "component_to_assembly",
+            "evidence": {
+                "source_type": "bom_line",
+                "source_id": "BOM-0028",
+                "assembly_id": "A-004",
+                "component_id": "COMP-001",
+                "ref_designator": "C3",
+                "quantity": "4"
+            }
+        },
+        {
+            "id": "bom:BOM-0060",
+            "source": "COMP-001",
+            "target": "A-009",
+            "relationship": "component_to_assembly",
+            "evidence": {
+                "source_type": "bom_line",
+                "source_id": "BOM-0060",
+                "assembly_id": "A-009",
+                "component_id": "COMP-001",
+                "ref_designator": "C3",
+                "quantity": "4"
+            }
+        },
+        {
+            "id": "bom:BOM-0074",
+            "source": "COMP-001",
+            "target": "A-010",
+            "relationship": "component_to_assembly",
+            "evidence": {
+                "source_type": "bom_line",
+                "source_id": "BOM-0074",
+                "assembly_id": "A-010",
+                "component_id": "COMP-001",
+                "ref_designator": "C3",
+                "quantity": "2"
+            }
+        },
+        {
+            "id": "bom:BOM-0115",
+            "source": "COMP-001",
+            "target": "A-016",
+            "relationship": "component_to_assembly",
+            "evidence": {
+                "source_type": "bom_line",
+                "source_id": "BOM-0115",
+                "assembly_id": "A-016",
+                "component_id": "COMP-001",
+                "ref_designator": "C3",
+                "quantity": "3"
+            }
+        },
+        {
+            "id": "bom:BOM-0131",
+            "source": "COMP-001",
+            "target": "A-017",
+            "relationship": "component_to_assembly",
+            "evidence": {
+                "source_type": "bom_line",
+                "source_id": "BOM-0131",
+                "assembly_id": "A-017",
+                "component_id": "COMP-001",
+                "ref_designator": "C3",
+                "quantity": "2"
+            }
+        },
+        {
+            "id": "parent:A-010:A-008",
+            "source": "A-010",
+            "target": "A-008",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-010",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-010",
+                "parent_assembly_id": "A-008"
+            }
+        },
+        {
+            "id": "parent:A-009:A-008",
+            "source": "A-009",
+            "target": "A-008",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-009",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-009",
+                "parent_assembly_id": "A-008"
+            }
+        },
+        {
+            "id": "parent:A-003:A-002",
+            "source": "A-003",
+            "target": "A-002",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-003",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-003",
+                "parent_assembly_id": "A-002"
+            }
+        },
+        {
+            "id": "parent:A-004:A-002",
+            "source": "A-004",
+            "target": "A-002",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-004",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-004",
+                "parent_assembly_id": "A-002"
+            }
+        },
+        {
+            "id": "parent:A-016:A-015",
+            "source": "A-016",
+            "target": "A-015",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-016",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-016",
+                "parent_assembly_id": "A-015"
+            }
+        },
+        {
+            "id": "parent:A-017:A-015",
+            "source": "A-017",
+            "target": "A-015",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-017",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-017",
+                "parent_assembly_id": "A-015"
+            }
+        },
+        {
+            "id": "parent:A-008:A-007",
+            "source": "A-008",
+            "target": "A-007",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-008",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-008",
+                "parent_assembly_id": "A-007"
+            }
+        },
+        {
+            "id": "parent:A-002:A-001",
+            "source": "A-002",
+            "target": "A-001",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-002",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-002",
+                "parent_assembly_id": "A-001"
+            }
+        },
+        {
+            "id": "parent:A-015:A-014",
+            "source": "A-015",
+            "target": "A-014",
+            "relationship": "child_to_parent",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-015",
+                "relationship": "parent_child",
+                "child_assembly_id": "A-015",
+                "parent_assembly_id": "A-014"
+            }
+        },
+        {
+            "id": "product:A-003:P-001",
+            "source": "A-003",
+            "target": "P-001",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-003",
+                "relationship": "belongs_to_product",
+                "product_id": "P-001"
+            }
+        },
+        {
+            "id": "product:A-004:P-001",
+            "source": "A-004",
+            "target": "P-001",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-004",
+                "relationship": "belongs_to_product",
+                "product_id": "P-001"
+            }
+        },
+        {
+            "id": "product:A-002:P-001",
+            "source": "A-002",
+            "target": "P-001",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-002",
+                "relationship": "belongs_to_product",
+                "product_id": "P-001"
+            }
+        },
+        {
+            "id": "product:A-001:P-001",
+            "source": "A-001",
+            "target": "P-001",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-001",
+                "relationship": "belongs_to_product",
+                "product_id": "P-001"
+            }
+        },
+        {
+            "id": "product:A-009:P-002",
+            "source": "A-009",
+            "target": "P-002",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-009",
+                "relationship": "belongs_to_product",
+                "product_id": "P-002"
+            }
+        },
+        {
+            "id": "product:A-010:P-002",
+            "source": "A-010",
+            "target": "P-002",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-010",
+                "relationship": "belongs_to_product",
+                "product_id": "P-002"
+            }
+        },
+        {
+            "id": "product:A-008:P-002",
+            "source": "A-008",
+            "target": "P-002",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-008",
+                "relationship": "belongs_to_product",
+                "product_id": "P-002"
+            }
+        },
+        {
+            "id": "product:A-007:P-002",
+            "source": "A-007",
+            "target": "P-002",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-007",
+                "relationship": "belongs_to_product",
+                "product_id": "P-002"
+            }
+        },
+        {
+            "id": "product:A-016:P-003",
+            "source": "A-016",
+            "target": "P-003",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-016",
+                "relationship": "belongs_to_product",
+                "product_id": "P-003"
+            }
+        },
+        {
+            "id": "product:A-017:P-003",
+            "source": "A-017",
+            "target": "P-003",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-017",
+                "relationship": "belongs_to_product",
+                "product_id": "P-003"
+            }
+        },
+        {
+            "id": "product:A-015:P-003",
+            "source": "A-015",
+            "target": "P-003",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-015",
+                "relationship": "belongs_to_product",
+                "product_id": "P-003"
+            }
+        },
+        {
+            "id": "product:A-014:P-003",
+            "source": "A-014",
+            "target": "P-003",
+            "relationship": "assembly_to_product",
+            "evidence": {
+                "source_type": "assembly",
+                "source_id": "A-014",
+                "relationship": "belongs_to_product",
+                "product_id": "P-003"
+            }
+        }
+    ]
+}
