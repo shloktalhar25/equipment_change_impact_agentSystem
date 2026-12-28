@@ -1,66 +1,66 @@
 {
     "total_requests": 15,
-    "average_time_seconds": 2.71733336073036e-05,
+    "average_time_seconds": 2.2360000002663583e-05,
     "request_timings": [
         {
             "request_id": "CR-001",
-            "execution_time_seconds": 9.169999975711107e-05
+            "execution_time_seconds": 7.480000022042077e-05
         },
         {
             "request_id": "CR-002",
-            "execution_time_seconds": 2.9599999834317714e-05
+            "execution_time_seconds": 1.6600000890321098e-05
         },
         {
             "request_id": "CR-003",
-            "execution_time_seconds": 1.819999670260586e-05
+            "execution_time_seconds": 1.3099999705445953e-05
         },
         {
             "request_id": "CR-004",
-            "execution_time_seconds": 1.5199999324977398e-05
+            "execution_time_seconds": 1.4600000213249587e-05
         },
         {
             "request_id": "CR-005",
-            "execution_time_seconds": 3.2400002965005115e-05
+            "execution_time_seconds": 2.6599998818710446e-05
         },
         {
             "request_id": "CR-006",
-            "execution_time_seconds": 2.220000169472769e-05
+            "execution_time_seconds": 1.9699999029398896e-05
         },
         {
             "request_id": "CR-007",
-            "execution_time_seconds": 2.5400000595254824e-05
+            "execution_time_seconds": 1.8300001102034003e-05
         },
         {
             "request_id": "CR-008",
-            "execution_time_seconds": 1.720000000204891e-05
+            "execution_time_seconds": 1.5199999324977398e-05
         },
         {
             "request_id": "CR-009",
-            "execution_time_seconds": 2.6500001695239916e-05
-        },
-        {
-            "request_id": "CR-010",
-            "execution_time_seconds": 2.2799998987466097e-05
-        },
-        {
-            "request_id": "CR-011",
-            "execution_time_seconds": 3.139999898849055e-05
-        },
-        {
-            "request_id": "CR-012",
             "execution_time_seconds": 2.59000007645227e-05
         },
         {
+            "request_id": "CR-010",
+            "execution_time_seconds": 3.509999987727497e-05
+        },
+        {
+            "request_id": "CR-011",
+            "execution_time_seconds": 1.1899999663000926e-05
+        },
+        {
+            "request_id": "CR-012",
+            "execution_time_seconds": 2.2000000171829015e-05
+        },
+        {
             "request_id": "CR-013",
-            "execution_time_seconds": 1.2200001947348937e-05
+            "execution_time_seconds": 1.1099999028374441e-05
         },
         {
             "request_id": "CR-014",
-            "execution_time_seconds": 1.219999830937013e-05
+            "execution_time_seconds": 8.10000165074598e-06
         },
         {
             "request_id": "CR-015",
-            "execution_time_seconds": 2.470000254106708e-05
+            "execution_time_seconds": 2.2399999579647556e-05
         }
     ]
 }

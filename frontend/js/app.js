@@ -263,6 +263,29 @@ function getItemExplanation(recordType, recordId) {
     );
 }
 
+function createExplanationCell(recordType, recordId) {
+    const cell = document.createElement("td");
+    const explanation = getItemExplanation(recordType, recordId);
+
+    const reasonText = document.createElement("div");
+    reasonText.textContent = explanation?.reason || "Explanation unavailable";
+    cell.appendChild(reasonText);
+
+    if (explanation && Array.isArray(explanation.cited_source_ids)) {
+        const cited = document.createElement("div");
+        cited.className = "cited-sources";
+        cited.style.fontSize = "0.85em";
+        cited.style.color = "#475569";
+        cited.style.marginTop = "4px";
+        cited.textContent = explanation.cited_source_ids.length
+            ? `Cited Sources: ${explanation.cited_source_ids.join(", ")}`
+            : "Cited Sources: None";
+        cell.appendChild(cited);
+    }
+
+    return cell;
+}
+
 function createSummaryCard(label, value) {
     const card = document.createElement("div");
     card.className = "summary-card";
@@ -319,15 +342,10 @@ function renderAssemblyTable(assemblies) {
         typeCell.appendChild(badge);
 
         // AI Explanation
-        const explanationCell = document.createElement("td");
-
-        const explanation = getItemExplanation(
+        const explanationCell = createExplanationCell(
             "assemblies",
             assembly.assembly_id
         );
-
-        explanationCell.textContent =
-            explanation?.reason || "Explanation unavailable";
 
         // Source Evidence
         const evidenceCell = document.createElement("td");
@@ -390,15 +408,10 @@ function renderProductTable(products) {
         assemblies.textContent =
             (product.affected_assemblies || []).join(", ");
 
-        const explanationCell = document.createElement("td");
-
-        const explanation = getItemExplanation(
+        const explanationCell = createExplanationCell(
             "products",
             product.product_id
         );
-
-        explanationCell.textContent =
-            explanation?.reason || "Explanation unavailable";
 
         const evidenceCell = document.createElement("td");
 
@@ -457,15 +470,10 @@ function renderTestTable(tests) {
         const type = document.createElement("td");
         type.textContent = test.type;
 
-        const explanationCell = document.createElement("td");
-
-        const explanation = getItemExplanation(
+        const explanationCell = createExplanationCell(
             "tests",
             test.test_id
         );
-
-        explanationCell.textContent =
-            explanation?.reason || "Explanation unavailable";
 
         const evidenceCell = document.createElement("td");
 
@@ -529,15 +537,10 @@ function renderDocumentTable(documents) {
         const type = document.createElement("td");
         type.textContent = doc.type;
 
-        const explanationCell = document.createElement("td");
-
-        const explanation = getItemExplanation(
+        const explanationCell = createExplanationCell(
             "documents",
             doc.doc_id
         );
-
-        explanationCell.textContent =
-            explanation?.reason || "Explanation unavailable";
 
         const evidenceCell = document.createElement("td");
 
@@ -710,6 +713,9 @@ function initializeReportTabs() {
             if (targetPanelId === "suggestionsTabPanel" && currentRequestId) {
                 loadEngineeringSuggestions(currentRequestId);
             }
+            if (targetPanelId === "approvalsTabPanel" && currentRequestId) {
+                loadApprovals(currentRequestId);
+            }
             // Show selected panel.
             tabPanels.forEach(panel => {
                 panel.classList.add("hidden");
@@ -747,5 +753,178 @@ downloadBtn.addEventListener("click", () => {
 
     window.location.href = pdfUrl;
 });
+
+function setApprovalStatus(message, isError = false) {
+    const el = document.getElementById("approvalStatusMessage");
+    if (!el) return;
+    el.textContent = message;
+    el.style.color = isError ? "#b91c1c" : "#0f766e";
+}
+
+async function loadApprovals(requestId) {
+    try {
+        const [summaryRes, historyRes, eligibleRes] = await Promise.all([
+            fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/approvals`),
+            fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/approvals/history`),
+            fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/approvals/eligible`)
+        ]);
+
+        const summary = await summaryRes.json();
+        const history = await historyRes.json();
+        const eligible = await eligibleRes.json();
+
+        if (!summaryRes.ok) throw new Error(summary.detail || "Failed to load approvals.");
+        renderApprovalSummary(summary.counts, eligible.total_eligible);
+        renderApprovalTable(requestId, summary.items);
+        renderEligibleItems(eligible.eligible_items);
+        renderApprovalHistory(history.history);
+    } catch (error) {
+        setApprovalStatus(error.message, true);
+    }
+}
+
+function renderApprovalSummary(counts, eligibleCount) {
+    const container = document.getElementById("approvalSummaryCards");
+    container.replaceChildren(
+        createSummaryCard("Pending", counts.pending),
+        createSummaryCard("Approved", counts.approved),
+        createSummaryCard("Rejected", counts.rejected),
+        createSummaryCard("Eligible for Change Record", eligibleCount)
+    );
+}
+
+function renderApprovalTable(requestId, items) {
+    const tbody = document.getElementById("approvalTableBody");
+    tbody.replaceChildren();
+
+    items.forEach(item => {
+        const row = document.createElement("tr");
+
+        const itemCell = document.createElement("td");
+        itemCell.textContent = item.name && item.name !== item.record_id
+            ? `${item.record_id} (${item.name})`
+            : item.record_id;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = item.record_type;
+
+        const evidenceCell = document.createElement("td");
+        evidenceCell.textContent = (item.source_evidence_ids || []).join(", ") || "-";
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `approval-badge ${item.status.toLowerCase()}`;
+        badge.textContent = item.status;
+        statusCell.appendChild(badge);
+
+        const engineerCell = document.createElement("td");
+        engineerCell.textContent = item.engineer_name || "-";
+
+        const commentsCell = document.createElement("td");
+        commentsCell.textContent = item.comments || "-";
+
+        const actionCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "approval-actions";
+
+        const approveBtn = document.createElement("button");
+        approveBtn.className = "approve-btn";
+        approveBtn.textContent = "Approve";
+        approveBtn.addEventListener("click", () =>
+            submitApprovalDecision(requestId, item.record_type, item.record_id, "approve")
+        );
+
+        const rejectBtn = document.createElement("button");
+        rejectBtn.className = "reject-btn";
+        rejectBtn.textContent = "Reject";
+        rejectBtn.addEventListener("click", () =>
+            submitApprovalDecision(requestId, item.record_type, item.record_id, "reject")
+        );
+
+        actions.append(approveBtn, rejectBtn);
+        actionCell.appendChild(actions);
+
+        row.append(itemCell, categoryCell, evidenceCell, statusCell, engineerCell, commentsCell, actionCell);
+        tbody.appendChild(row);
+    });
+}
+
+function renderEligibleItems(eligibleItems) {
+    const container = document.getElementById("eligibleItemsContainer");
+    container.replaceChildren();
+
+    if (!eligibleItems.length) {
+        const p = document.createElement("p");
+        p.textContent = "No approved items eligible for the engineering change record yet.";
+        container.appendChild(p);
+        return;
+    }
+
+    const list = document.createElement("ul");
+    eligibleItems.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.record_type}: ${item.record_id} — Approved by ${item.engineer_name}`;
+        list.appendChild(li);
+    });
+    container.appendChild(list);
+}
+
+function renderApprovalHistory(history) {
+    const tbody = document.getElementById("approvalHistoryBody");
+    tbody.replaceChildren();
+
+    history.forEach(entry => {
+        const row = document.createElement("tr");
+        const cells = [
+            entry.history_id,
+            entry.timestamp,
+            entry.record_id,
+            entry.record_type,
+            `${entry.previous_status} → ${entry.decision}`,
+            entry.engineer_name,
+            entry.comments || "-"
+        ];
+        cells.forEach(val => {
+            const td = document.createElement("td");
+            td.textContent = val;
+            row.appendChild(td);
+        });
+        tbody.appendChild(row);
+    });
+}
+
+async function submitApprovalDecision(requestId, recordType, recordId, action) {
+    const engineerName = document.getElementById("approvalEngineerInput").value.trim();
+    const comments = document.getElementById("approvalCommentsInput").value.trim();
+
+    if (!engineerName) {
+        setApprovalStatus("Engineer name is mandatory before approving or rejecting.", true);
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/approvals/${encodeURIComponent(recordType)}/${encodeURIComponent(recordId)}/${action}`,
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    engineer_name: engineerName,
+                    comments: comments || null
+                })
+            }
+        );
+
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.detail || "Failed to record decision.");
+        }
+
+        setApprovalStatus(`Recorded ${result.item.status} for ${recordId} by ${result.item.engineer_name}.`);
+        await loadApprovals(requestId);
+    } catch (error) {
+        setApprovalStatus(error.message, true);
+    }
+}
 
 initializeReportTabs();

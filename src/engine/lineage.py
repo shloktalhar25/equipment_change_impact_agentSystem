@@ -1,5 +1,5 @@
 
-def find_affected_products(affected_assemblies, data):
+def find_affected_products(affected_assemblies, data, warnings=None):
     """
     Identify products containing affected assemblies.
 
@@ -11,12 +11,24 @@ def find_affected_products(affected_assemblies, data):
 
     for assembly_id in affected_assemblies:
 
-        assembly = data["assembly_lookup"][assembly_id]
+        assembly = data["assembly_lookup"].get(assembly_id)
+        if not assembly:
+            if warnings is not None:
+                warnings.append(
+                    f"Missing assembly '{assembly_id}' during product lineage lookup."
+                )
+            continue
+
         product_id = assembly["product_id"]
+        product = data["product_lookup"].get(product_id)
+        if not product:
+            if warnings is not None:
+                warnings.append(
+                    f"Missing product '{product_id}' referenced by assembly '{assembly_id}'."
+                )
+            continue
 
         if product_id not in affected_products:
-            product = data["product_lookup"][product_id]
-
             affected_products[product_id] = {
                 "product_id": product_id,
                 "product_name": product["name"],
@@ -95,7 +107,9 @@ def build_lineage_graph(
     # 2. Assembly nodes and their relationships
     for assembly_id, record in affected_assemblies.items():
 
-        assembly = data["assembly_lookup"][assembly_id]
+        assembly = data["assembly_lookup"].get(assembly_id)
+        if not assembly:
+            continue
 
         add_node(
             assembly_id,

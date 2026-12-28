@@ -1,0 +1,1320 @@
+[
+    {
+        "request_id": "CR-101",
+        "change_type": "remove_part",
+        "component_id": "COMP-151",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Unused component (relay, 0 BOM lines, 0 class-linked tests/docs): zero impacts across all 4 categories.",
+        "categories": {
+            "assemblies": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 0,
+                    "matches": 0,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-102",
+        "change_type": "remove_part",
+        "component_id": "COMP-152",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Unused component (capacitor, 0 BOM lines): 0 assemblies/products, but capacitor class-linked tests/docs still apply.",
+        "categories": {
+            "assemblies": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 0,
+                    "matches": 0,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-103",
+        "change_type": "replace_part",
+        "component_id": "COMP-153",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Duplicate BOM refs (R10, R11 on A-024): A-024 deduplicated to 1 direct assembly with 2 BOM evidence entries; 4-level upward traversal.",
+        "categories": {
+            "assemblies": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 4,
+                    "matches": 4,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-104",
+        "change_type": "replace_part",
+        "component_id": "COMP-154",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Multi-child parent aggregation (A-024 and A-025 under A-023): A-023 must record both child-to-parent relationships in evidence.",
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 5,
+                    "matches": 5,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 5,
+                    "exact_matches": 5,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-105",
+        "change_type": "replace_part",
+        "component_id": "COMP-155",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Mixed direct+parent (COMP-155 on A-022 and child A-023): A-022 remains direct and includes both BOM and child-to-parent evidence.",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 5,
+                    "exact_matches": 5,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-106",
+        "change_type": "replace_part",
+        "component_id": "COMP-156",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Shared component across 3 products (P-001, P-004, P-005): all direct, parent, and product impacts captured.",
+        "categories": {
+            "assemblies": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 8,
+                    "matches": 8,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 8,
+                    "exact_matches": 8,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 8,
+                    "exact_matches": 8,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 7,
+                    "exact_matches": 7,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-107",
+        "change_type": "remove_part",
+        "component_id": "COMP-157",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "remove_part on 4-level leaf (A-025): full upward traversal through A-023, A-022, A-021, and P-004.",
+        "categories": {
+            "assemblies": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 4,
+                    "matches": 4,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-108",
+        "change_type": "new_supplier_same_spec",
+        "component_id": "COMP-158",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "new_supplier_same_spec (sensor): restricted to incoming_inspection tests and supplier_qualification docs (assembly + class).",
+        "categories": {
+            "assemblies": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 1,
+                    "matches": 1,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-109",
+        "change_type": "new_supplier_same_spec",
+        "component_id": "COMP-159",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "new_supplier_same_spec (inductor): 0 incoming_inspection tests and 0 supplier_qualification docs exist; only assemblies/products affected.",
+        "categories": {
+            "assemblies": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 2,
+                    "matches": 2,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-110",
+        "change_type": "new_supplier_same_spec",
+        "component_id": "COMP-160",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "new_supplier_same_spec (connector): class-linked supplier_qualification doc DOC-045 included; non-qualification docs excluded.",
+        "categories": {
+            "assemblies": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 2,
+                    "matches": 2,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-111",
+        "change_type": "replace_part",
+        "component_id": "COMP-161",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Orphaned test/doc (TEST-046, DOC-047 pointing to A-999): orphaned records ignored; valid A-028/A-026/P-005 impacts returned.",
+        "categories": {
+            "assemblies": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 2,
+                    "matches": 2,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-112",
+        "change_type": "replace_part",
+        "component_id": "COMP-162",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Dangling parent_assembly_id (A-029 -> A-999): valid A-029 and P-005 should be returned without crashing on missing A-999.",
+        "categories": {
+            "assemblies": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 1,
+                    "matches": 1,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-113",
+        "change_type": "replace_part",
+        "component_id": "COMP-163",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Dangling product_id (A-030 -> P-999): valid A-030 should be returned with 0 products without crashing on missing P-999.",
+        "categories": {
+            "assemblies": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 1,
+                    "matches": 1,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-114",
+        "change_type": "replace_part",
+        "component_id": "COMP-164",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Dangling BOM assembly_id (BOM-0175 -> A-998): missing assembly A-998 should not crash; 0 valid assemblies/products.",
+        "categories": {
+            "assemblies": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 0,
+                    "matches": 0,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-115",
+        "change_type": "replace_part",
+        "component_id": "COMP-165",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Cyclic parent_assembly_id (A-031 <-> A-032): traversal must terminate; A-031 is direct, A-032 is parent, P-005 affected.",
+        "categories": {
+            "assemblies": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 2,
+                    "matches": 2,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-116",
+        "change_type": "replace_part",
+        "component_id": "COMP-999",
+        "expected_status": "validation_error",
+        "actual_status": "validation_error",
+        "status_match": true,
+        "error": "ValueError: Unknown component: COMP-999",
+        "rule_note": "Unknown component_id (COMP-999): engine should reject with ValueError.",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-117",
+        "change_type": "obsolete_part",
+        "component_id": "COMP-153",
+        "expected_status": "validation_error",
+        "actual_status": "validation_error",
+        "status_match": true,
+        "error": "ValueError: Unsupported change type: obsolete_part",
+        "rule_note": "Unsupported change_type (obsolete_part): engine should reject with ValueError.",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-118",
+        "change_type": "replace_part",
+        "component_id": "COMP-166",
+        "expected_status": "ok",
+        "actual_status": "ok",
+        "status_match": true,
+        "error": null,
+        "rule_note": "Obsolete component (COMP-166, replace_part): processed normally across A-026, A-028, and P-005.",
+        "categories": {
+            "assemblies": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 2,
+                    "matches": 2,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            }
+        }
+    }
+]

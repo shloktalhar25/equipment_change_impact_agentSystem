@@ -1,0 +1,49 @@
+doc_id,title,type,linked_assembly_id,linked_component_class
+DOC-001,Supplier Qualification 1,supplier_qualification,A-010,
+DOC-002,Drawing 2,drawing,A-018,
+DOC-003,Drawing 3,drawing,A-015,
+DOC-004,Service Manual 4,service_manual,A-011,
+DOC-005,Drawing 5,drawing,A-011,
+DOC-006,Assembly Instruction 6,assembly_instruction,A-013,
+DOC-007,Assembly Instruction 7,assembly_instruction,A-001,
+DOC-008,Supplier Qualification 8,supplier_qualification,A-015,
+DOC-009,Test Procedure 9,test_procedure,A-002,
+DOC-010,Service Manual 10,service_manual,A-017,
+DOC-011,Supplier Qualification 11,supplier_qualification,A-020,
+DOC-012,Drawing 12,drawing,A-015,
+DOC-013,Service Manual 13,service_manual,A-007,
+DOC-014,Test Procedure 14,test_procedure,A-018,
+DOC-015,Supplier Qualification 15,supplier_qualification,A-010,
+DOC-016,Drawing 16,drawing,A-016,
+DOC-017,Assembly Instruction 17,assembly_instruction,A-001,
+DOC-018,Test Procedure 18,test_procedure,A-008,
+DOC-019,Assembly Instruction 19,assembly_instruction,A-010,
+DOC-020,Assembly Instruction 20,assembly_instruction,A-001,
+DOC-021,Drawing 21,drawing,A-014,
+DOC-022,Drawing 22,drawing,A-008,
+DOC-023,Drawing 23,drawing,A-015,
+DOC-024,Supplier Qualification 24,supplier_qualification,A-005,
+DOC-025,Assembly Instruction 25,assembly_instruction,A-010,
+DOC-026,Service Manual 26,service_manual,,inductor
+DOC-027,Supplier Qualification 27,supplier_qualification,,connector
+DOC-028,Test Procedure 28,test_procedure,,connector
+DOC-029,Assembly Instruction 29,assembly_instruction,,connector
+DOC-030,Supplier Qualification 30,supplier_qualification,,resistor
+DOC-031,Assembly Instruction 31,assembly_instruction,,resistor
+DOC-032,Test Procedure 32,test_procedure,,diode
+DOC-033,Drawing 33,drawing,,transistor
+DOC-034,Supplier Qualification 34,supplier_qualification,,chip
+DOC-035,Assembly Instruction 35,assembly_instruction,,chip
+DOC-036,Drawing 36,drawing,,chip
+DOC-037,Service Manual 37,service_manual,,chip
+DOC-038,Assembly Instruction 38,assembly_instruction,,transistor
+DOC-039,Supplier Qualification 39,supplier_qualification,,diode
+DOC-040,Test Procedure 40,test_procedure,,transistor
+DOC-041,TMS Main Assembly Drawing,drawing,A-021,
+DOC-042,TMS PCB A Instruction,assembly_instruction,A-024,
+DOC-043,Sensor Supplier Qualification,supplier_qualification,,sensor
+DOC-044,OEA Main Drawing,drawing,A-026,
+DOC-045,Connector Supplier Qualification,supplier_qualification,,connector
+DOC-046,OEA Power Instruction,assembly_instruction,A-027,
+DOC-047,Orphaned Assembly Manual,service_manual,A-999,
+DOC-048,OEA Control Test Procedure,test_procedure,A-028,

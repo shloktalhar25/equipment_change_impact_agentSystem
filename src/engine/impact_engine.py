@@ -27,19 +27,21 @@ def analyze_change(component_id, change_type, data):
     component = data["component_lookup"][component_id]
     component_class = component["class"]
 
+    warnings = []
+
     # 2. Find direct BOM impact
     direct_impact = find_directly_affected_assemblies(
-        component_id, data
+        component_id, data, warnings=warnings
     )
 
     # 3. Traverse parent assemblies
     affected_assemblies = find_parent_assemblies(
-        direct_impact, data
+        direct_impact, data, warnings=warnings
     )
 
     # 4. Find affected products
     affected_products = find_affected_products(
-        affected_assemblies, data
+        affected_assemblies, data, warnings=warnings
     )
 
     # 5. Find affected tests
@@ -64,5 +66,6 @@ def analyze_change(component_id, change_type, data):
         "affected_assemblies": list(affected_assemblies.values()),
         "affected_products": list(affected_products.values()),
         "affected_tests": affected_tests,
-        "affected_documents": affected_documents
+        "affected_documents": affected_documents,
+        "data_quality_warnings": warnings
     }

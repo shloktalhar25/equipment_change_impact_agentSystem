@@ -1,0 +1,1043 @@
+[
+    {
+        "request_id": "CR-101",
+        "change_type": "remove_part",
+        "component_id": "COMP-151",
+        "expected_status": "ok",
+        "rule_note": "Unused component (relay, 0 BOM lines, 0 class-linked tests/docs): zero impacts across all 4 categories.",
+        "affected_assemblies": {},
+        "affected_products": {},
+        "affected_tests": {},
+        "affected_documents": {}
+    },
+    {
+        "request_id": "CR-102",
+        "change_type": "remove_part",
+        "component_id": "COMP-152",
+        "expected_status": "ok",
+        "rule_note": "Unused component (capacitor, 0 BOM lines): 0 assemblies/products, but capacitor class-linked tests/docs still apply.",
+        "affected_assemblies": {},
+        "affected_products": {},
+        "affected_tests": {
+            "TEST-034": {
+                "test_id": "TEST-034",
+                "source_record_ids": [
+                    "TEST-034"
+                ]
+            }
+        },
+        "affected_documents": {}
+    },
+    {
+        "request_id": "CR-103",
+        "change_type": "replace_part",
+        "component_id": "COMP-153",
+        "expected_status": "ok",
+        "rule_note": "Duplicate BOM refs (R10, R11 on A-024): A-024 deduplicated to 1 direct assembly with 2 BOM evidence entries; 4-level upward traversal.",
+        "affected_assemblies": {
+            "A-024": {
+                "assembly_id": "A-024",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-024:COMP-153:R10",
+                    "BOM:A-024:COMP-153:R11"
+                ]
+            },
+            "A-023": {
+                "assembly_id": "A-023",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-024"
+                ]
+            },
+            "A-022": {
+                "assembly_id": "A-022",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023"
+                ]
+            },
+            "A-021": {
+                "assembly_id": "A-021",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-004": {
+                "product_id": "P-004",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-024"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-041": {
+                "test_id": "TEST-041",
+                "source_record_ids": [
+                    "TEST-041"
+                ]
+            },
+            "TEST-042": {
+                "test_id": "TEST-042",
+                "source_record_ids": [
+                    "TEST-042"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            },
+            "DOC-041": {
+                "doc_id": "DOC-041",
+                "source_record_ids": [
+                    "DOC-041"
+                ]
+            },
+            "DOC-042": {
+                "doc_id": "DOC-042",
+                "source_record_ids": [
+                    "DOC-042"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-104",
+        "change_type": "replace_part",
+        "component_id": "COMP-154",
+        "expected_status": "ok",
+        "rule_note": "Multi-child parent aggregation (A-024 and A-025 under A-023): A-023 must record both child-to-parent relationships in evidence.",
+        "affected_assemblies": {
+            "A-024": {
+                "assembly_id": "A-024",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-024:COMP-154:U1"
+                ]
+            },
+            "A-025": {
+                "assembly_id": "A-025",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-025:COMP-154:U2"
+                ]
+            },
+            "A-023": {
+                "assembly_id": "A-023",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-024",
+                    "ASSEMBLY:A-025"
+                ]
+            },
+            "A-022": {
+                "assembly_id": "A-022",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023"
+                ]
+            },
+            "A-021": {
+                "assembly_id": "A-021",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-004": {
+                "product_id": "P-004",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-024",
+                    "ASSEMBLY:A-025"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-041": {
+                "test_id": "TEST-041",
+                "source_record_ids": [
+                    "TEST-041"
+                ]
+            },
+            "TEST-042": {
+                "test_id": "TEST-042",
+                "source_record_ids": [
+                    "TEST-042"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-041": {
+                "doc_id": "DOC-041",
+                "source_record_ids": [
+                    "DOC-041"
+                ]
+            },
+            "DOC-042": {
+                "doc_id": "DOC-042",
+                "source_record_ids": [
+                    "DOC-042"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-105",
+        "change_type": "replace_part",
+        "component_id": "COMP-155",
+        "expected_status": "ok",
+        "rule_note": "Mixed direct+parent (COMP-155 on A-022 and child A-023): A-022 remains direct and includes both BOM and child-to-parent evidence.",
+        "affected_assemblies": {
+            "A-022": {
+                "assembly_id": "A-022",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023",
+                    "BOM:A-022:COMP-155:J1"
+                ]
+            },
+            "A-023": {
+                "assembly_id": "A-023",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-023:COMP-155:J2"
+                ]
+            },
+            "A-021": {
+                "assembly_id": "A-021",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-004": {
+                "product_id": "P-004",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-029": {
+                "test_id": "TEST-029",
+                "source_record_ids": [
+                    "TEST-029"
+                ]
+            },
+            "TEST-041": {
+                "test_id": "TEST-041",
+                "source_record_ids": [
+                    "TEST-041"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-027": {
+                "doc_id": "DOC-027",
+                "source_record_ids": [
+                    "DOC-027"
+                ]
+            },
+            "DOC-028": {
+                "doc_id": "DOC-028",
+                "source_record_ids": [
+                    "DOC-028"
+                ]
+            },
+            "DOC-029": {
+                "doc_id": "DOC-029",
+                "source_record_ids": [
+                    "DOC-029"
+                ]
+            },
+            "DOC-041": {
+                "doc_id": "DOC-041",
+                "source_record_ids": [
+                    "DOC-041"
+                ]
+            },
+            "DOC-045": {
+                "doc_id": "DOC-045",
+                "source_record_ids": [
+                    "DOC-045"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-106",
+        "change_type": "replace_part",
+        "component_id": "COMP-156",
+        "expected_status": "ok",
+        "rule_note": "Shared component across 3 products (P-001, P-004, P-005): all direct, parent, and product impacts captured.",
+        "affected_assemblies": {
+            "A-003": {
+                "assembly_id": "A-003",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-003:COMP-156:C99"
+                ]
+            },
+            "A-024": {
+                "assembly_id": "A-024",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-024:COMP-156:C98"
+                ]
+            },
+            "A-026": {
+                "assembly_id": "A-026",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-026:COMP-156:C97"
+                ]
+            },
+            "A-002": {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-003"
+                ]
+            },
+            "A-023": {
+                "assembly_id": "A-023",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-024"
+                ]
+            },
+            "A-001": {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002"
+                ]
+            },
+            "A-022": {
+                "assembly_id": "A-022",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023"
+                ]
+            },
+            "A-021": {
+                "assembly_id": "A-021",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-003"
+                ]
+            },
+            "P-004": {
+                "product_id": "P-004",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-024"
+                ]
+            },
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-005": {
+                "test_id": "TEST-005",
+                "source_record_ids": [
+                    "TEST-005"
+                ]
+            },
+            "TEST-011": {
+                "test_id": "TEST-011",
+                "source_record_ids": [
+                    "TEST-011"
+                ]
+            },
+            "TEST-023": {
+                "test_id": "TEST-023",
+                "source_record_ids": [
+                    "TEST-023"
+                ]
+            },
+            "TEST-034": {
+                "test_id": "TEST-034",
+                "source_record_ids": [
+                    "TEST-034"
+                ]
+            },
+            "TEST-041": {
+                "test_id": "TEST-041",
+                "source_record_ids": [
+                    "TEST-041"
+                ]
+            },
+            "TEST-042": {
+                "test_id": "TEST-042",
+                "source_record_ids": [
+                    "TEST-042"
+                ]
+            },
+            "TEST-044": {
+                "test_id": "TEST-044",
+                "source_record_ids": [
+                    "TEST-044"
+                ]
+            },
+            "TEST-045": {
+                "test_id": "TEST-045",
+                "source_record_ids": [
+                    "TEST-045"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-007": {
+                "doc_id": "DOC-007",
+                "source_record_ids": [
+                    "DOC-007"
+                ]
+            },
+            "DOC-009": {
+                "doc_id": "DOC-009",
+                "source_record_ids": [
+                    "DOC-009"
+                ]
+            },
+            "DOC-017": {
+                "doc_id": "DOC-017",
+                "source_record_ids": [
+                    "DOC-017"
+                ]
+            },
+            "DOC-020": {
+                "doc_id": "DOC-020",
+                "source_record_ids": [
+                    "DOC-020"
+                ]
+            },
+            "DOC-041": {
+                "doc_id": "DOC-041",
+                "source_record_ids": [
+                    "DOC-041"
+                ]
+            },
+            "DOC-042": {
+                "doc_id": "DOC-042",
+                "source_record_ids": [
+                    "DOC-042"
+                ]
+            },
+            "DOC-044": {
+                "doc_id": "DOC-044",
+                "source_record_ids": [
+                    "DOC-044"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-107",
+        "change_type": "remove_part",
+        "component_id": "COMP-157",
+        "expected_status": "ok",
+        "rule_note": "remove_part on 4-level leaf (A-025): full upward traversal through A-023, A-022, A-021, and P-004.",
+        "affected_assemblies": {
+            "A-025": {
+                "assembly_id": "A-025",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-025:COMP-157:R50"
+                ]
+            },
+            "A-023": {
+                "assembly_id": "A-023",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-025"
+                ]
+            },
+            "A-022": {
+                "assembly_id": "A-022",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023"
+                ]
+            },
+            "A-021": {
+                "assembly_id": "A-021",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-004": {
+                "product_id": "P-004",
+                "source_record_ids": [
+                    "ASSEMBLY:A-021",
+                    "ASSEMBLY:A-022",
+                    "ASSEMBLY:A-023",
+                    "ASSEMBLY:A-025"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-041": {
+                "test_id": "TEST-041",
+                "source_record_ids": [
+                    "TEST-041"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            },
+            "DOC-041": {
+                "doc_id": "DOC-041",
+                "source_record_ids": [
+                    "DOC-041"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-108",
+        "change_type": "new_supplier_same_spec",
+        "component_id": "COMP-158",
+        "expected_status": "ok",
+        "rule_note": "new_supplier_same_spec (sensor): restricted to incoming_inspection tests and supplier_qualification docs (assembly + class).",
+        "affected_assemblies": {
+            "A-026": {
+                "assembly_id": "A-026",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-026:COMP-158:S1"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-043": {
+                "test_id": "TEST-043",
+                "source_record_ids": [
+                    "TEST-043"
+                ]
+            },
+            "TEST-045": {
+                "test_id": "TEST-045",
+                "source_record_ids": [
+                    "TEST-045"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-043": {
+                "doc_id": "DOC-043",
+                "source_record_ids": [
+                    "DOC-043"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-109",
+        "change_type": "new_supplier_same_spec",
+        "component_id": "COMP-159",
+        "expected_status": "ok",
+        "rule_note": "new_supplier_same_spec (inductor): 0 incoming_inspection tests and 0 supplier_qualification docs exist; only assemblies/products affected.",
+        "affected_assemblies": {
+            "A-027": {
+                "assembly_id": "A-027",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-027:COMP-159:L1"
+                ]
+            },
+            "A-026": {
+                "assembly_id": "A-026",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-027"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-027"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-030": {
+                "test_id": "TEST-030",
+                "source_record_ids": [
+                    "TEST-030"
+                ]
+            },
+            "TEST-033": {
+                "test_id": "TEST-033",
+                "source_record_ids": [
+                    "TEST-033"
+                ]
+            },
+            "TEST-040": {
+                "test_id": "TEST-040",
+                "source_record_ids": [
+                    "TEST-040"
+                ]
+            },
+            "TEST-045": {
+                "test_id": "TEST-045",
+                "source_record_ids": [
+                    "TEST-045"
+                ]
+            }
+        },
+        "affected_documents": {}
+    },
+    {
+        "request_id": "CR-110",
+        "change_type": "new_supplier_same_spec",
+        "component_id": "COMP-160",
+        "expected_status": "ok",
+        "rule_note": "new_supplier_same_spec (connector): class-linked supplier_qualification doc DOC-045 included; non-qualification docs excluded.",
+        "affected_assemblies": {
+            "A-027": {
+                "assembly_id": "A-027",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-027:COMP-160:J9"
+                ]
+            },
+            "A-026": {
+                "assembly_id": "A-026",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-027"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-027"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-045": {
+                "test_id": "TEST-045",
+                "source_record_ids": [
+                    "TEST-045"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-027": {
+                "doc_id": "DOC-027",
+                "source_record_ids": [
+                    "DOC-027"
+                ]
+            },
+            "DOC-045": {
+                "doc_id": "DOC-045",
+                "source_record_ids": [
+                    "DOC-045"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-111",
+        "change_type": "replace_part",
+        "component_id": "COMP-161",
+        "expected_status": "ok",
+        "rule_note": "Orphaned test/doc (TEST-046, DOC-047 pointing to A-999): orphaned records ignored; valid A-028/A-026/P-005 impacts returned.",
+        "affected_assemblies": {
+            "A-028": {
+                "assembly_id": "A-028",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-028:COMP-161:Y1"
+                ]
+            },
+            "A-026": {
+                "assembly_id": "A-026",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-028"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-028"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-044": {
+                "test_id": "TEST-044",
+                "source_record_ids": [
+                    "TEST-044"
+                ]
+            },
+            "TEST-045": {
+                "test_id": "TEST-045",
+                "source_record_ids": [
+                    "TEST-045"
+                ]
+            },
+            "TEST-047": {
+                "test_id": "TEST-047",
+                "source_record_ids": [
+                    "TEST-047"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-044": {
+                "doc_id": "DOC-044",
+                "source_record_ids": [
+                    "DOC-044"
+                ]
+            },
+            "DOC-048": {
+                "doc_id": "DOC-048",
+                "source_record_ids": [
+                    "DOC-048"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-112",
+        "change_type": "replace_part",
+        "component_id": "COMP-162",
+        "expected_status": "ok",
+        "rule_note": "Dangling parent_assembly_id (A-029 -> A-999): valid A-029 and P-005 should be returned without crashing on missing A-999.",
+        "affected_assemblies": {
+            "A-029": {
+                "assembly_id": "A-029",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-029:COMP-162:R80"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-029"
+                ]
+            }
+        },
+        "affected_tests": {},
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-113",
+        "change_type": "replace_part",
+        "component_id": "COMP-163",
+        "expected_status": "ok",
+        "rule_note": "Dangling product_id (A-030 -> P-999): valid A-030 should be returned with 0 products without crashing on missing P-999.",
+        "affected_assemblies": {
+            "A-030": {
+                "assembly_id": "A-030",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-030:COMP-163:R81"
+                ]
+            }
+        },
+        "affected_products": {},
+        "affected_tests": {},
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-114",
+        "change_type": "replace_part",
+        "component_id": "COMP-164",
+        "expected_status": "ok",
+        "rule_note": "Dangling BOM assembly_id (BOM-0175 -> A-998): missing assembly A-998 should not crash; 0 valid assemblies/products.",
+        "affected_assemblies": {},
+        "affected_products": {},
+        "affected_tests": {},
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-115",
+        "change_type": "replace_part",
+        "component_id": "COMP-165",
+        "expected_status": "ok",
+        "rule_note": "Cyclic parent_assembly_id (A-031 <-> A-032): traversal must terminate; A-031 is direct, A-032 is parent, P-005 affected.",
+        "affected_assemblies": {
+            "A-031": {
+                "assembly_id": "A-031",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "ASSEMBLY:A-031",
+                    "ASSEMBLY:A-032",
+                    "BOM:A-031:COMP-165:R83"
+                ]
+            },
+            "A-032": {
+                "assembly_id": "A-032",
+                "impact_type": "parent",
+                "source_record_ids": [
+                    "ASSEMBLY:A-031",
+                    "ASSEMBLY:A-032"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-031",
+                    "ASSEMBLY:A-032"
+                ]
+            }
+        },
+        "affected_tests": {},
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-116",
+        "change_type": "replace_part",
+        "component_id": "COMP-999",
+        "expected_status": "validation_error",
+        "rule_note": "Unknown component_id (COMP-999): engine should reject with ValueError.",
+        "affected_assemblies": {},
+        "affected_products": {},
+        "affected_tests": {},
+        "affected_documents": {}
+    },
+    {
+        "request_id": "CR-117",
+        "change_type": "obsolete_part",
+        "component_id": "COMP-153",
+        "expected_status": "validation_error",
+        "rule_note": "Unsupported change_type (obsolete_part): engine should reject with ValueError.",
+        "affected_assemblies": {},
+        "affected_products": {},
+        "affected_tests": {},
+        "affected_documents": {}
+    },
+    {
+        "request_id": "CR-118",
+        "change_type": "replace_part",
+        "component_id": "COMP-166",
+        "expected_status": "ok",
+        "rule_note": "Obsolete component (COMP-166, replace_part): processed normally across A-026, A-028, and P-005.",
+        "affected_assemblies": {
+            "A-026": {
+                "assembly_id": "A-026",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-028",
+                    "BOM:A-026:COMP-166:R84"
+                ]
+            },
+            "A-028": {
+                "assembly_id": "A-028",
+                "impact_type": "direct",
+                "source_record_ids": [
+                    "BOM:A-028:COMP-166:R85"
+                ]
+            }
+        },
+        "affected_products": {
+            "P-005": {
+                "product_id": "P-005",
+                "source_record_ids": [
+                    "ASSEMBLY:A-026",
+                    "ASSEMBLY:A-028"
+                ]
+            }
+        },
+        "affected_tests": {
+            "TEST-044": {
+                "test_id": "TEST-044",
+                "source_record_ids": [
+                    "TEST-044"
+                ]
+            },
+            "TEST-045": {
+                "test_id": "TEST-045",
+                "source_record_ids": [
+                    "TEST-045"
+                ]
+            },
+            "TEST-047": {
+                "test_id": "TEST-047",
+                "source_record_ids": [
+                    "TEST-047"
+                ]
+            }
+        },
+        "affected_documents": {
+            "DOC-030": {
+                "doc_id": "DOC-030",
+                "source_record_ids": [
+                    "DOC-030"
+                ]
+            },
+            "DOC-031": {
+                "doc_id": "DOC-031",
+                "source_record_ids": [
+                    "DOC-031"
+                ]
+            },
+            "DOC-044": {
+                "doc_id": "DOC-044",
+                "source_record_ids": [
+                    "DOC-044"
+                ]
+            },
+            "DOC-048": {
+                "doc_id": "DOC-048",
+                "source_record_ids": [
+                    "DOC-048"
+                ]
+            }
+        }
+    }
+]

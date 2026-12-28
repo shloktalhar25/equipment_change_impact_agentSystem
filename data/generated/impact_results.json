@@ -108,26 +108,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-008",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-010",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-010",
-                            "parent_assembly_id": "A-008"
-                        },
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-009",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-009",
-                            "parent_assembly_id": "A-008"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-002",
                     "impact_type": "parent",
                     "evidence": [
@@ -144,6 +124,26 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-004",
                             "parent_assembly_id": "A-002"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-008",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-010",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-010",
+                            "parent_assembly_id": "A-008"
+                        },
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-009",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-009",
+                            "parent_assembly_id": "A-008"
                         }
                     ]
                 },
@@ -168,15 +168,15 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-007",
+                    "assembly_id": "A-001",
                     "impact_type": "parent",
                     "evidence": [
                         {
                             "source_type": "assembly",
-                            "source_id": "A-008",
+                            "source_id": "A-002",
                             "relationship": "parent_child",
-                            "child_assembly_id": "A-008",
-                            "parent_assembly_id": "A-007"
+                            "child_assembly_id": "A-002",
+                            "parent_assembly_id": "A-001"
                         }
                     ]
                 },
@@ -194,15 +194,15 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-001",
+                    "assembly_id": "A-007",
                     "impact_type": "parent",
                     "evidence": [
                         {
                             "source_type": "assembly",
-                            "source_id": "A-002",
+                            "source_id": "A-008",
                             "relationship": "parent_child",
-                            "child_assembly_id": "A-002",
-                            "parent_assembly_id": "A-001"
+                            "child_assembly_id": "A-008",
+                            "parent_assembly_id": "A-007"
                         }
                     ]
                 }
@@ -544,17 +544,17 @@
                     ]
                 },
                 {
-                    "test_id": "TEST-007",
-                    "name": "Incoming Inspection Test 7",
-                    "type": "incoming_inspection",
-                    "applies_to_assembly_id": "A-007",
+                    "test_id": "TEST-023",
+                    "name": "Functional Test 23",
+                    "type": "functional",
+                    "applies_to_assembly_id": "A-001",
                     "applies_to_component_class": "",
                     "evidence": [
                         {
                             "source_type": "test",
-                            "source_id": "TEST-007",
+                            "source_id": "TEST-023",
                             "relationship": "applies_to_assembly",
-                            "assembly_id": "A-007"
+                            "assembly_id": "A-001"
                         }
                     ]
                 },
@@ -574,17 +574,17 @@
                     ]
                 },
                 {
-                    "test_id": "TEST-023",
-                    "name": "Functional Test 23",
-                    "type": "functional",
-                    "applies_to_assembly_id": "A-001",
+                    "test_id": "TEST-007",
+                    "name": "Incoming Inspection Test 7",
+                    "type": "incoming_inspection",
+                    "applies_to_assembly_id": "A-007",
                     "applies_to_component_class": "",
                     "evidence": [
                         {
                             "source_type": "test",
-                            "source_id": "TEST-023",
+                            "source_id": "TEST-007",
                             "relationship": "applies_to_assembly",
-                            "assembly_id": "A-001"
+                            "assembly_id": "A-007"
                         }
                     ]
                 },
@@ -696,6 +696,21 @@
                     ]
                 },
                 {
+                    "doc_id": "DOC-009",
+                    "title": "Test Procedure 9",
+                    "type": "test_procedure",
+                    "linked_assembly_id": "A-002",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-009",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-002"
+                        }
+                    ]
+                },
+                {
                     "doc_id": "DOC-018",
                     "title": "Test Procedure 18",
                     "type": "test_procedure",
@@ -722,21 +737,6 @@
                             "source_id": "DOC-022",
                             "relationship": "linked_to_assembly",
                             "assembly_id": "A-008"
-                        }
-                    ]
-                },
-                {
-                    "doc_id": "DOC-009",
-                    "title": "Test Procedure 9",
-                    "type": "test_procedure",
-                    "linked_assembly_id": "A-002",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-009",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-002"
                         }
                     ]
                 },
@@ -801,36 +801,6 @@
                     ]
                 },
                 {
-                    "doc_id": "DOC-013",
-                    "title": "Service Manual 13",
-                    "type": "service_manual",
-                    "linked_assembly_id": "A-007",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-013",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-007"
-                        }
-                    ]
-                },
-                {
-                    "doc_id": "DOC-021",
-                    "title": "Drawing 21",
-                    "type": "drawing",
-                    "linked_assembly_id": "A-014",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-021",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-014"
-                        }
-                    ]
-                },
-                {
                     "doc_id": "DOC-007",
                     "title": "Assembly Instruction 7",
                     "type": "assembly_instruction",
@@ -874,8 +844,39 @@
                             "assembly_id": "A-001"
                         }
                     ]
+                },
+                {
+                    "doc_id": "DOC-021",
+                    "title": "Drawing 21",
+                    "type": "drawing",
+                    "linked_assembly_id": "A-014",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-021",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "doc_id": "DOC-013",
+                    "title": "Service Manual 13",
+                    "type": "service_manual",
+                    "linked_assembly_id": "A-007",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-013",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-007"
+                        }
+                    ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -1157,7 +1158,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -1364,7 +1366,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -1616,7 +1619,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -1698,19 +1702,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-007",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-008",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-008",
-                            "parent_assembly_id": "A-007"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-014",
                     "impact_type": "parent",
                     "evidence": [
@@ -1720,6 +1711,19 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-018",
                             "parent_assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-007",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-008",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-008",
+                            "parent_assembly_id": "A-007"
                         }
                     ]
                 }
@@ -1951,21 +1955,6 @@
                     ]
                 },
                 {
-                    "test_id": "TEST-007",
-                    "name": "Incoming Inspection Test 7",
-                    "type": "incoming_inspection",
-                    "applies_to_assembly_id": "A-007",
-                    "applies_to_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "test",
-                            "source_id": "TEST-007",
-                            "relationship": "applies_to_assembly",
-                            "assembly_id": "A-007"
-                        }
-                    ]
-                },
-                {
                     "test_id": "TEST-021",
                     "name": "Environmental Test 21",
                     "type": "environmental",
@@ -1977,6 +1966,21 @@
                             "source_id": "TEST-021",
                             "relationship": "applies_to_assembly",
                             "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "test_id": "TEST-007",
+                    "name": "Incoming Inspection Test 7",
+                    "type": "incoming_inspection",
+                    "applies_to_assembly_id": "A-007",
+                    "applies_to_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "test",
+                            "source_id": "TEST-007",
+                            "relationship": "applies_to_assembly",
+                            "assembly_id": "A-007"
                         }
                     ]
                 },
@@ -2088,21 +2092,6 @@
                     ]
                 },
                 {
-                    "doc_id": "DOC-013",
-                    "title": "Service Manual 13",
-                    "type": "service_manual",
-                    "linked_assembly_id": "A-007",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-013",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-007"
-                        }
-                    ]
-                },
-                {
                     "doc_id": "DOC-021",
                     "title": "Drawing 21",
                     "type": "drawing",
@@ -2114,6 +2103,21 @@
                             "source_id": "DOC-021",
                             "relationship": "linked_to_assembly",
                             "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "doc_id": "DOC-013",
+                    "title": "Service Manual 13",
+                    "type": "service_manual",
+                    "linked_assembly_id": "A-007",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-013",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-007"
                         }
                     ]
                 },
@@ -2147,7 +2151,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -2552,7 +2557,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -2608,19 +2614,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-018",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-019",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-019",
-                            "parent_assembly_id": "A-018"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-015",
                     "impact_type": "parent",
                     "evidence": [
@@ -2630,6 +2623,19 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-016",
                             "parent_assembly_id": "A-015"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-018",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-019",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-019",
+                            "parent_assembly_id": "A-018"
                         }
                     ]
                 },
@@ -2661,8 +2667,8 @@
                     "affected_assemblies": [
                         "A-016",
                         "A-019",
-                        "A-018",
                         "A-015",
+                        "A-018",
                         "A-014"
                     ],
                     "evidence": [
@@ -2680,13 +2686,13 @@
                         },
                         {
                             "source_type": "assembly",
-                            "source_id": "A-018",
+                            "source_id": "A-015",
                             "relationship": "belongs_to_product",
                             "product_id": "P-003"
                         },
                         {
                             "source_type": "assembly",
-                            "source_id": "A-015",
+                            "source_id": "A-018",
                             "relationship": "belongs_to_product",
                             "product_id": "P-003"
                         },
@@ -2716,21 +2722,6 @@
                     ]
                 },
                 {
-                    "test_id": "TEST-018",
-                    "name": "Incoming Inspection Test 18",
-                    "type": "incoming_inspection",
-                    "applies_to_assembly_id": "A-018",
-                    "applies_to_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "test",
-                            "source_id": "TEST-018",
-                            "relationship": "applies_to_assembly",
-                            "assembly_id": "A-018"
-                        }
-                    ]
-                },
-                {
                     "test_id": "TEST-019",
                     "name": "Functional Test 19",
                     "type": "functional",
@@ -2742,6 +2733,21 @@
                             "source_id": "TEST-019",
                             "relationship": "applies_to_assembly",
                             "assembly_id": "A-015"
+                        }
+                    ]
+                },
+                {
+                    "test_id": "TEST-018",
+                    "name": "Incoming Inspection Test 18",
+                    "type": "incoming_inspection",
+                    "applies_to_assembly_id": "A-018",
+                    "applies_to_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "test",
+                            "source_id": "TEST-018",
+                            "relationship": "applies_to_assembly",
+                            "assembly_id": "A-018"
                         }
                     ]
                 },
@@ -2774,36 +2780,6 @@
                             "source_id": "DOC-016",
                             "relationship": "linked_to_assembly",
                             "assembly_id": "A-016"
-                        }
-                    ]
-                },
-                {
-                    "doc_id": "DOC-002",
-                    "title": "Drawing 2",
-                    "type": "drawing",
-                    "linked_assembly_id": "A-018",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-002",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-018"
-                        }
-                    ]
-                },
-                {
-                    "doc_id": "DOC-014",
-                    "title": "Test Procedure 14",
-                    "type": "test_procedure",
-                    "linked_assembly_id": "A-018",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-014",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-018"
                         }
                     ]
                 },
@@ -2868,6 +2844,36 @@
                     ]
                 },
                 {
+                    "doc_id": "DOC-002",
+                    "title": "Drawing 2",
+                    "type": "drawing",
+                    "linked_assembly_id": "A-018",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-002",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-018"
+                        }
+                    ]
+                },
+                {
+                    "doc_id": "DOC-014",
+                    "title": "Test Procedure 14",
+                    "type": "test_procedure",
+                    "linked_assembly_id": "A-018",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-014",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-018"
+                        }
+                    ]
+                },
+                {
                     "doc_id": "DOC-021",
                     "title": "Drawing 21",
                     "type": "drawing",
@@ -2912,7 +2918,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -3239,7 +3246,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -3321,19 +3329,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-001",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-005",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-005",
-                            "parent_assembly_id": "A-001"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-014",
                     "impact_type": "parent",
                     "evidence": [
@@ -3343,6 +3338,19 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-018",
                             "parent_assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-001",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-005",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-005",
+                            "parent_assembly_id": "A-001"
                         }
                     ]
                 }
@@ -3499,21 +3507,6 @@
                     ]
                 },
                 {
-                    "test_id": "TEST-023",
-                    "name": "Functional Test 23",
-                    "type": "functional",
-                    "applies_to_assembly_id": "A-001",
-                    "applies_to_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "test",
-                            "source_id": "TEST-023",
-                            "relationship": "applies_to_assembly",
-                            "assembly_id": "A-001"
-                        }
-                    ]
-                },
-                {
                     "test_id": "TEST-021",
                     "name": "Environmental Test 21",
                     "type": "environmental",
@@ -3525,6 +3518,21 @@
                             "source_id": "TEST-021",
                             "relationship": "applies_to_assembly",
                             "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "test_id": "TEST-023",
+                    "name": "Functional Test 23",
+                    "type": "functional",
+                    "applies_to_assembly_id": "A-001",
+                    "applies_to_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "test",
+                            "source_id": "TEST-023",
+                            "relationship": "applies_to_assembly",
+                            "assembly_id": "A-001"
                         }
                     ]
                 },
@@ -3651,6 +3659,21 @@
                     ]
                 },
                 {
+                    "doc_id": "DOC-021",
+                    "title": "Drawing 21",
+                    "type": "drawing",
+                    "linked_assembly_id": "A-014",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-021",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
                     "doc_id": "DOC-007",
                     "title": "Assembly Instruction 7",
                     "type": "assembly_instruction",
@@ -3692,21 +3715,6 @@
                             "source_id": "DOC-020",
                             "relationship": "linked_to_assembly",
                             "assembly_id": "A-001"
-                        }
-                    ]
-                },
-                {
-                    "doc_id": "DOC-021",
-                    "title": "Drawing 21",
-                    "type": "drawing",
-                    "linked_assembly_id": "A-014",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-021",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-014"
                         }
                     ]
                 },
@@ -3770,7 +3778,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -3852,19 +3861,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-001",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-005",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-005",
-                            "parent_assembly_id": "A-001"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-014",
                     "impact_type": "parent",
                     "evidence": [
@@ -3874,6 +3870,19 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-018",
                             "parent_assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-001",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-005",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-005",
+                            "parent_assembly_id": "A-001"
                         }
                     ]
                 }
@@ -3985,21 +3994,6 @@
                     ]
                 },
                 {
-                    "test_id": "TEST-023",
-                    "name": "Functional Test 23",
-                    "type": "functional",
-                    "applies_to_assembly_id": "A-001",
-                    "applies_to_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "test",
-                            "source_id": "TEST-023",
-                            "relationship": "applies_to_assembly",
-                            "assembly_id": "A-001"
-                        }
-                    ]
-                },
-                {
                     "test_id": "TEST-021",
                     "name": "Environmental Test 21",
                     "type": "environmental",
@@ -4011,6 +4005,21 @@
                             "source_id": "TEST-021",
                             "relationship": "applies_to_assembly",
                             "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
+                    "test_id": "TEST-023",
+                    "name": "Functional Test 23",
+                    "type": "functional",
+                    "applies_to_assembly_id": "A-001",
+                    "applies_to_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "test",
+                            "source_id": "TEST-023",
+                            "relationship": "applies_to_assembly",
+                            "assembly_id": "A-001"
                         }
                     ]
                 },
@@ -4122,6 +4131,21 @@
                     ]
                 },
                 {
+                    "doc_id": "DOC-021",
+                    "title": "Drawing 21",
+                    "type": "drawing",
+                    "linked_assembly_id": "A-014",
+                    "linked_component_class": "",
+                    "evidence": [
+                        {
+                            "source_type": "document",
+                            "source_id": "DOC-021",
+                            "relationship": "linked_to_assembly",
+                            "assembly_id": "A-014"
+                        }
+                    ]
+                },
+                {
                     "doc_id": "DOC-007",
                     "title": "Assembly Instruction 7",
                     "type": "assembly_instruction",
@@ -4167,21 +4191,6 @@
                     ]
                 },
                 {
-                    "doc_id": "DOC-021",
-                    "title": "Drawing 21",
-                    "type": "drawing",
-                    "linked_assembly_id": "A-014",
-                    "linked_component_class": "",
-                    "evidence": [
-                        {
-                            "source_type": "document",
-                            "source_id": "DOC-021",
-                            "relationship": "linked_to_assembly",
-                            "assembly_id": "A-014"
-                        }
-                    ]
-                },
-                {
                     "doc_id": "DOC-026",
                     "title": "Service Manual 26",
                     "type": "service_manual",
@@ -4196,7 +4205,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -4388,7 +4398,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -4458,6 +4469,19 @@
                     ]
                 },
                 {
+                    "assembly_id": "A-015",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-017",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-017",
+                            "parent_assembly_id": "A-015"
+                        }
+                    ]
+                },
+                {
                     "assembly_id": "A-008",
                     "impact_type": "parent",
                     "evidence": [
@@ -4484,19 +4508,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-015",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-017",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-017",
-                            "parent_assembly_id": "A-015"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-007",
                     "impact_type": "parent",
                     "evidence": [
@@ -4510,19 +4521,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-014",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-015",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-015",
-                            "parent_assembly_id": "A-014"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-001",
                     "impact_type": "parent",
                     "evidence": [
@@ -4532,6 +4530,19 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-002",
                             "parent_assembly_id": "A-001"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-014",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-015",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-015",
+                            "parent_assembly_id": "A-014"
                         }
                     ]
                 }
@@ -4778,7 +4789,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -4839,16 +4851,16 @@
                     "evidence": [
                         {
                             "source_type": "assembly",
-                            "source_id": "A-013",
+                            "source_id": "A-012",
                             "relationship": "parent_child",
-                            "child_assembly_id": "A-013",
+                            "child_assembly_id": "A-012",
                             "parent_assembly_id": "A-011"
                         },
                         {
                             "source_type": "assembly",
-                            "source_id": "A-012",
+                            "source_id": "A-013",
                             "relationship": "parent_child",
-                            "child_assembly_id": "A-012",
+                            "child_assembly_id": "A-013",
                             "parent_assembly_id": "A-011"
                         }
                     ]
@@ -4938,7 +4950,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     },
     {
@@ -5069,7 +5082,8 @@
                     ]
                 }
             ],
-            "affected_documents": []
+            "affected_documents": [],
+            "data_quality_warnings": []
         }
     },
     {
@@ -5139,19 +5153,6 @@
                     ]
                 },
                 {
-                    "assembly_id": "A-008",
-                    "impact_type": "parent",
-                    "evidence": [
-                        {
-                            "source_type": "assembly",
-                            "source_id": "A-010",
-                            "relationship": "parent_child",
-                            "child_assembly_id": "A-010",
-                            "parent_assembly_id": "A-008"
-                        }
-                    ]
-                },
-                {
                     "assembly_id": "A-015",
                     "impact_type": "parent",
                     "evidence": [
@@ -5161,6 +5162,19 @@
                             "relationship": "parent_child",
                             "child_assembly_id": "A-016",
                             "parent_assembly_id": "A-015"
+                        }
+                    ]
+                },
+                {
+                    "assembly_id": "A-008",
+                    "impact_type": "parent",
+                    "evidence": [
+                        {
+                            "source_type": "assembly",
+                            "source_id": "A-010",
+                            "relationship": "parent_child",
+                            "child_assembly_id": "A-010",
+                            "parent_assembly_id": "A-008"
                         }
                     ]
                 },
@@ -5474,7 +5488,8 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "data_quality_warnings": []
         }
     }
 ]

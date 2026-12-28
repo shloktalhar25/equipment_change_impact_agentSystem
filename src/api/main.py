@@ -5,11 +5,19 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
 
 from src.agent.explanation_agent import (
     generate_explanation,
     generate_item_explanations,
     generate_engineering_suggestions
+)
+from src.api.approvals import (
+    build_approval_summary,
+    ensure_approvals_initialized,
+    get_approval_history,
+    get_eligible_change_items,
+    record_item_decision,
 )
 from src.api.pdf_generator import generate_pdf
 
@@ -99,10 +107,42 @@ def get_or_generate_report(request_id: str):
     }
 
     # Persist the complete report.
+    ensure_approvals_initialized(report)
     with open(report_path, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4, ensure_ascii=False)
 
     return report
+
+
+class ApprovalDecisionRequest(BaseModel):
+    engineer_name: str = Field(..., min_length=1, description="Mandatory engineer name")
+    comments: str | None = Field(default=None, description="Optional review comments")
+
+
+def _save_report(request_id: str, report: dict):
+    report_path = REPORTS_DIR / f"{request_id}.json"
+    with open(report_path, "w", encoding="utf-8") as file:
+        json.dump(report, file, indent=4, ensure_ascii=False)
+
+
+def _apply_decision(request_id: str, record_type: str, record_id: str, decision: str, payload: ApprovalDecisionRequest):
+    report = get_or_generate_report(request_id)
+    try:
+        result = record_item_decision(
+            report=report,
+            record_type=record_type,
+            record_id=record_id,
+            decision=decision,
+            engineer_name=payload.engineer_name,
+            comments=payload.comments,
+        )
+    except ValueError as err:
+        raise HTTPException(status_code=422, detail=str(err))
+    except KeyError as err:
+        raise HTTPException(status_code=404, detail=str(err))
+
+    _save_report(request_id, report)
+    return result
 
 
 @app.get("/api/health")
@@ -245,3 +285,41 @@ def get_report_lineage(request_id: str):
             status_code=500,
             detail=f"Lineage generation failed: {str(error)}"
         )
+
+
+@app.get("/api/reports/{request_id}/approvals")
+def get_report_approvals(request_id: str):
+    report = get_or_generate_report(request_id)
+    return build_approval_summary(report)
+
+
+@app.post("/api/reports/{request_id}/approvals/{record_type}/{record_id}/approve")
+def approve_impact_item(
+    request_id: str,
+    record_type: str,
+    record_id: str,
+    payload: ApprovalDecisionRequest,
+):
+    return _apply_decision(request_id, record_type, record_id, "Approved", payload)
+
+
+@app.post("/api/reports/{request_id}/approvals/{record_type}/{record_id}/reject")
+def reject_impact_item(
+    request_id: str,
+    record_type: str,
+    record_id: str,
+    payload: ApprovalDecisionRequest,
+):
+    return _apply_decision(request_id, record_type, record_id, "Rejected", payload)
+
+
+@app.get("/api/reports/{request_id}/approvals/history")
+def get_report_approval_history(request_id: str):
+    report = get_or_generate_report(request_id)
+    return get_approval_history(report)
+
+
+@app.get("/api/reports/{request_id}/approvals/eligible")
+def get_report_eligible_items(request_id: str):
+    report = get_or_generate_report(request_id)
+    return get_eligible_change_items(report)

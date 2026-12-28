@@ -430,3 +430,71 @@ td {
     background: #dcfce7;
     color: #166534;
 }
+
+
+/* Engineer Approvals & Audit Trail */
+.approval-controls {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+}
+
+.approval-controls input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.approval-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.approval-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.approval-badge.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.approval-badge.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.approval-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.approve-btn {
+    background: #16a34a;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+}
+
+.approve-btn:hover {
+    background: #15803d;
+}
+
+.reject-btn {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+}
+
+.reject-btn:hover {
+    background: #b91c1c;
+}

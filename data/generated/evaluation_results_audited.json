@@ -1,0 +1,1112 @@
+[
+    {
+        "request_id": "CR-001",
+        "categories": {
+            "assemblies": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 12,
+                    "matches": 12,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 12,
+                    "exact_matches": 12,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 19,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 19,
+                    "exact_matches": 19,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 18,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 18,
+                    "exact_matches": 18,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-002",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 7,
+                    "exact_matches": 7,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 5,
+                    "exact_matches": 5,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-003",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 6,
+                    "exact_matches": 6,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-004",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 6,
+                    "exact_matches": 6,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-005",
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 6,
+                    "matches": 6,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 6,
+                    "exact_matches": 6,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 15,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 15,
+                    "exact_matches": 15,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 9,
+                    "exact_matches": 9,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-006",
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 5,
+                    "matches": 5,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 5,
+                    "exact_matches": 5,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 8,
+                    "exact_matches": 8,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 9,
+                    "exact_matches": 9,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-007",
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 5,
+                    "matches": 5,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 5,
+                    "exact_matches": 5,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 10,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 10,
+                    "exact_matches": 10,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-008",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 11,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 11,
+                    "exact_matches": 11,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-009",
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 6,
+                    "matches": 6,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 6,
+                    "exact_matches": 6,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 12,
+                    "exact_matches": 12,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 12,
+                    "exact_matches": 12,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-010",
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 6,
+                    "matches": 6,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 6,
+                    "exact_matches": 6,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 9,
+                    "exact_matches": 9,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 8,
+                    "exact_matches": 8,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-011",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-012",
+        "categories": {
+            "assemblies": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 9,
+                    "matches": 9,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 9,
+                    "exact_matches": 9,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 6,
+                    "exact_matches": 6,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-013",
+        "categories": {
+            "assemblies": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 4,
+                    "matches": 4,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-014",
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 3,
+                    "matches": 3,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 1,
+                    "exact_matches": 1,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 2,
+                    "exact_matches": 2,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 0,
+                    "exact_matches": 0,
+                    "mismatches": []
+                }
+            }
+        }
+    },
+    {
+        "request_id": "CR-015",
+        "categories": {
+            "assemblies": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "impact_type_audit": {
+                    "checked": 9,
+                    "matches": 9,
+                    "mismatches": []
+                },
+                "evidence_audit": {
+                    "checked": 9,
+                    "exact_matches": 9,
+                    "mismatches": []
+                }
+            },
+            "products": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 3,
+                    "exact_matches": 3,
+                    "mismatches": []
+                }
+            },
+            "tests": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 7,
+                    "exact_matches": 7,
+                    "mismatches": []
+                }
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": [],
+                "evidence_audit": {
+                    "checked": 4,
+                    "exact_matches": 4,
+                    "mismatches": []
+                }
+            }
+        }
+    }
+]

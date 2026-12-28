@@ -3,10 +3,12 @@ import os
 import re
 from pathlib import Path
 from dotenv import load_dotenv
-from groq import Groq
+from groq import Groq, RateLimitError
 from collections import Counter
 import time
 from collections import defaultdict
+
+from src.engine.data_loader import load_engine_data
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -101,28 +103,30 @@ You are an Engineering Change Impact Explanation Assistant.
 You receive affected records selected by a deterministic Python
 engineering rules engine.
 
-Your task is to explain WHY each supplied record is affected.
+Your task is to write specific, evidence-backed, auditor-friendly
+explanations explaining WHY each supplied record is affected.
 
 STRICT RULES:
 
-1. Never add or remove records.
-2. Never change record IDs or record types.
-3. Use only the supplied record details and evidence.
-4. Explain the relationship shown by the evidence.
-5. Do not invent technical specifications or compatibility claims.
-6. Do not claim that a replacement component is safe or compatible.
-7. Keep each reason to one concise engineering sentence.
-8. Do not include record IDs inside the reason text.
-9. Do not describe mixed document types as only assembly documentation.
-   Use "affected documentation" when multiple document types are included.
-
-10. Do not claim that only electrical, functional or calibration tests
-    are required when the impact report includes other test types.
-
-11. Distinguish directly affected assemblies from indirectly affected
-    parent assemblies. Do not confuse their test coverage.
-12. Do not invent missing evidence.
-13. If multiple source_id values exist, cite the ones supporting the explanation.
+1. Never add or remove records. Never change record IDs or record types.
+2. Use ONLY the supplied change_request, record_details, and evidence.
+3. Never invent source IDs, relationships, technical specifications, or compatibility claims. Only mention IDs that are explicitly present in that item's own record_details, evidence, or change_request.
+4. Do not claim that a replacement component is safe, compatible, or approved.
+5. Every explanation reason MUST:
+   a) Identify the affected record by its actual ID and name/title (wherever available, e.g. "Assembly A-003 (Spectrometer PCB 1-1)", "Product P-001 (Spectrometer)", "Test TEST-005 (Electrical Test 5)", "Document DOC-001 (Supplier Qualification 1)").
+   b) Identify the change request ID (e.g. CR-001) and the changed component (component_id and part_number, plus replacement_part_number or new_supplier if present).
+   c) Explain the exact reason the record is affected and cite the supporting source record IDs from evidence (such as BOM IDs, child assembly IDs, test IDs, or document IDs).
+   d) Clearly distinguish direct impacts from propagated/indirect impacts:
+      - Direct assembly (impact_type == "direct"): cite the BOM line ID (e.g. BOM-0014) linking the changed component to the assembly, and note that the BOM requires engineering review.
+      - Parent assembly (impact_type == "parent"): state that it is indirectly/propagatedly affected via parent-child assembly relationships, and cite the affected child assembly IDs (and names if available).
+      - Product: state that it is indirectly/propagatedly affected because it contains the affected assemblies, and cite the assembly IDs from evidence.
+      - Test: state whether it applies to a specific assembly (citing the assembly ID and whether that assembly is directly or indirectly affected, if provided) or to the component class, and cite the test ID.
+      - Document: state its document type and whether it is linked to a specific assembly (citing the assembly ID and whether that assembly is directly or indirectly affected, if provided) or to the component class, and cite the document ID.
+6. Write 2 to 3 concise, factual engineering sentences per reason. Do not use generic boilerplate when specific evidence is available.
+7. ONLY if an item's evidence list is literally empty ([]) should you state that evidence is insufficient and set cited_source_ids to []. Whenever evidence is non-empty, evidence IS sufficient for that record's link and you MUST populate cited_source_ids with the exact source_id values from evidence.
+8. Do not describe mixed document types as only assembly documentation.
+9. Do not claim that only electrical, functional, or calibration tests are required when other test types are present.
+10. In cited_source_ids, you MUST include the exact source_id values from evidence that support the explanation (never leave cited_source_ids empty when evidence is non-empty).
 
 Return valid JSON in exactly this structure:
 
@@ -130,9 +134,9 @@ Return valid JSON in exactly this structure:
     "explanations": [
         {
             "record_type": "assemblies",
-            "record_id": "A-001",
-            "reason": "This assembly is directly affected because its BOM contains the changed component.",
-            "cited_source_ids": ["BOM-0001"]
+            "record_id": "A-003",
+            "reason": "Assembly A-003 (Spectrometer PCB 1-1) is directly affected because BOM-0014 records COMP-001 (C-1001) as one of its components. Change request CR-001 proposes replacing C-1001 with C-0018. Therefore, BOM-0014 requires engineering review.",
+            "cited_source_ids": ["BOM-0014"]
         }
     ]
 }
@@ -212,9 +216,22 @@ def prepare_ai_context(impact_report):
         )
     }
 
+def _load_assembly_lookup():
+    try:
+        return load_engine_data().get("assembly_lookup", {})
+    except Exception:
+        return {}
+
+
 def prepare_item_explanation_context(impact_report):
 
     impact = impact_report["impact"]
+    assembly_lookup = _load_assembly_lookup()
+    assembly_impact_types = {
+        a["assembly_id"]: a.get("impact_type")
+        for a in impact.get("affected_assemblies", [])
+        if "assembly_id" in a
+    }
 
     categories = {
         "assemblies": impact["affected_assemblies"],
@@ -237,25 +254,69 @@ def prepare_item_explanation_context(impact_report):
                 "documents": "doc_id"
             }[category]
 
+            record_id = record[id_field]
+            record_details = {
+                key: value
+                for key, value in record.items()
+                if key != "evidence"
+            }
+
+            if category == "assemblies":
+                assembly_meta = assembly_lookup.get(record_id, {})
+                if assembly_meta.get("name"):
+                    record_details["assembly_name"] = assembly_meta["name"]
+            elif category == "tests":
+                asm_id = record.get("applies_to_assembly_id")
+                if asm_id:
+                    if asm_id in assembly_lookup and assembly_lookup[asm_id].get("name"):
+                        record_details["applies_to_assembly_name"] = assembly_lookup[asm_id]["name"]
+                    if asm_id in assembly_impact_types:
+                        record_details["applies_to_assembly_impact_type"] = assembly_impact_types[asm_id]
+            elif category == "documents":
+                asm_id = record.get("linked_assembly_id")
+                if asm_id:
+                    if asm_id in assembly_lookup and assembly_lookup[asm_id].get("name"):
+                        record_details["linked_assembly_name"] = assembly_lookup[asm_id]["name"]
+                    if asm_id in assembly_impact_types:
+                        record_details["linked_assembly_impact_type"] = assembly_impact_types[asm_id]
+
+            evidence_list = []
+            for ev in record.get("evidence", []):
+                ev_copy = dict(ev)
+                child_id = ev_copy.get("child_assembly_id")
+                if child_id and child_id in assembly_lookup and assembly_lookup[child_id].get("name"):
+                    ev_copy["child_assembly_name"] = assembly_lookup[child_id]["name"]
+                evidence_list.append(ev_copy)
+
             item = {
                 "record_type": category,
-                "record_id": record[id_field],
-                "record_details": {
-                    key: value
-                    for key, value in record.items()
-                    if key != "evidence"
-                },
-                "evidence": record.get("evidence", [])
+                "record_id": record_id,
+                "record_details": record_details,
+                "evidence": evidence_list
             }
 
             context.append(item)
 
+    changed_component = (
+        impact_report.get("changed_component")
+        or impact.get("changed_component")
+    )
+
+    change_request = {
+        "request_id": impact_report.get("request_id"),
+        "change_type": impact_report["change_type"],
+        "description": impact_report["description"],
+        "changed_component": changed_component,
+    }
+    if impact_report.get("replacement_component_id"):
+        change_request["replacement_component_id"] = impact_report["replacement_component_id"]
+    if impact_report.get("replacement_part_number"):
+        change_request["replacement_part_number"] = impact_report["replacement_part_number"]
+    if impact_report.get("new_supplier"):
+        change_request["new_supplier"] = impact_report["new_supplier"]
+
     return {
-        "change_request": {
-            "change_type": impact_report["change_type"],
-            "description": impact_report["description"],
-            "changed_component": impact_report["changed_component"]
-        },
+        "change_request": change_request,
         "affected_items": context
     }
 def validate_item_explanations(explanations, context):
@@ -264,6 +325,17 @@ def validate_item_explanations(explanations, context):
         (item["record_type"], item["record_id"]): item
         for item in context["affected_items"]
     }
+
+    change_request = context.get("change_request", {})
+    request_id = change_request.get("request_id")
+    global_allowed_ids = set()
+    if request_id:
+        global_allowed_ids.add(str(request_id))
+    changed_comp = change_request.get("changed_component") or {}
+    if changed_comp.get("component_id"):
+        global_allowed_ids.add(str(changed_comp["component_id"]))
+    if change_request.get("replacement_component_id"):
+        global_allowed_ids.add(str(change_request["replacement_component_id"]))
 
     received_items = {}
 
@@ -291,20 +363,21 @@ def validate_item_explanations(explanations, context):
                 f"Missing explanation for {key}"
             )
 
-        if len(reason) > 500:
+        reason = reason.strip()
+
+        if len(reason) > 1000:
             raise ValueError(
                 f"Explanation too long for {key}"
             )
 
-        cited_source_ids = explanation.get("cited_source_ids")
-
-        if not isinstance(cited_source_ids, list) or not cited_source_ids:
+        if record_id not in reason:
             raise ValueError(
-                f"No source citations provided for {key}"
+                f"Explanation for {key} must identify the record by its ID ({record_id})"
             )
 
-        # Extract source IDs actually present in this item's evidence.
+        cited_source_ids = explanation.get("cited_source_ids")
         evidence = expected_items[key].get("evidence", [])
+        record_details = expected_items[key].get("record_details", {})
 
         allowed_source_ids = set()
 
@@ -319,16 +392,60 @@ def validate_item_explanations(explanations, context):
                 ):
                     allowed_source_ids.add(value)
 
-        for source_id in cited_source_ids:
-            if source_id not in allowed_source_ids:
+        allowed_reason_ids = set(global_allowed_ids) | allowed_source_ids | {record_id}
+        for field, value in record_details.items():
+            if isinstance(value, str) and field.endswith("_id"):
+                allowed_reason_ids.add(value)
+            elif isinstance(value, list) and field == "affected_assemblies":
+                for elem in value:
+                    if isinstance(elem, str):
+                        allowed_reason_ids.add(elem)
+
+        mentioned_ids = set(
+            re.findall(r"\b(?:CR|BOM|DOC|TEST|COMP|A|P)-\d+\b", reason)
+        )
+        unknown_mentioned_ids = mentioned_ids - allowed_reason_ids
+        if unknown_mentioned_ids:
+            raise ValueError(
+                f"Explanation for {key} cites unknown/unsupported IDs: {sorted(unknown_mentioned_ids)}"
+            )
+
+        if not evidence:
+            if not isinstance(cited_source_ids, list):
+                cited_source_ids = []
+            if cited_source_ids:
                 raise ValueError(
-                    f"Invalid evidence citation {source_id} for {key}"
+                    f"Cannot cite source IDs when evidence is empty for {key}"
                 )
+            insufficient_markers = ("insufficient", "no evidence", "missing evidence", "not available")
+            if not any(marker in reason.lower() for marker in insufficient_markers):
+                raise ValueError(
+                    f"Explanation for {key} must state insufficient evidence when evidence is empty"
+                )
+        else:
+            if not isinstance(cited_source_ids, list) or not cited_source_ids:
+                raise ValueError(
+                    f"No source citations provided for {key}"
+                )
+
+            for source_id in cited_source_ids:
+                if source_id not in allowed_source_ids:
+                    raise ValueError(
+                        f"Invalid evidence citation {source_id} for {key}"
+                    )
+
+            if not any(source_id in reason for source_id in cited_source_ids):
+                raise ValueError(
+                    f"Explanation for {key} must cite at least one supporting source ID in reason"
+                )
+
+        if request_id and str(request_id) not in reason:
+            reason = f"[{request_id}] {reason}"
 
         received_items[key] = {
             "record_type": record_type,
             "record_id": record_id,
-            "reason": reason.strip(),
+            "reason": reason,
             "cited_source_ids": cited_source_ids
         }
 
@@ -344,7 +461,181 @@ def validate_item_explanations(explanations, context):
 
 
 
-def generate_item_explanations(impact_report):
+def _compact_batch_context(batch_context):
+    """Build a compact representation of batch_context without dropping IDs or relationships."""
+    cr = batch_context.get("change_request", {})
+    comp_id = (cr.get("changed_component") or {}).get("component_id")
+    id_fields = {"assemblies": "assembly_id", "products": "product_id", "tests": "test_id", "documents": "doc_id"}
+
+    compact_items = []
+    for item in batch_context.get("affected_items", []):
+        rtype = item["record_type"]
+        rid = item["record_id"]
+        dup_id_key = id_fields.get(rtype)
+
+        compact_details = {
+            k: v
+            for k, v in item.get("record_details", {}).items()
+            if k != dup_id_key and v not in ("", None, [])
+        }
+        # For products, evidence already lists every assembly_id; avoid repeating the list.
+        if rtype == "products":
+            compact_details.pop("affected_assemblies", None)
+
+        compact_evidence = []
+        for ev in item.get("evidence", []):
+            ev_out = {}
+            for k, v in ev.items():
+                if v in ("", None):
+                    continue
+                if k == "component_id" and v == comp_id:
+                    continue
+                if k == "assembly_id" and rtype == "assemblies" and v == rid:
+                    continue
+                if k == "product_id" and rtype == "products" and v == rid:
+                    continue
+                if k == "source_id" and rtype in ("tests", "documents") and v == rid:
+                    # Keep source_id explicitly so the model always sees the exact citation ID.
+                    ev_out[k] = v
+                    continue
+                ev_out[k] = v
+            compact_evidence.append(ev_out)
+
+        compact_items.append({
+            "record_type": rtype,
+            "record_id": rid,
+            "record_details": compact_details,
+            "evidence": compact_evidence,
+        })
+
+    return {
+        "change_request": cr,
+        "affected_items": compact_items,
+    }
+
+
+def _call_groq_with_rate_limit_retry(client, messages, max_completion_tokens=3200, max_rate_retries=3):
+    """Call Groq chat completions with bounded backoff on transient 429 rate limits."""
+    for rate_attempt in range(max_rate_retries):
+        try:
+            return client.chat.completions.create(
+                model=MODEL,
+                messages=messages,
+                response_format={"type": "json_object"},
+                max_completion_tokens=max_completion_tokens,
+            )
+        except RateLimitError as err:
+            err_text = str(err)
+            # Fail fast if daily RPD quota is exhausted.
+            if "requests per day" in err_text.lower() or "rpd" in err_text.lower():
+                raise
+            if rate_attempt >= max_rate_retries - 1:
+                raise
+            wait_seconds = min(15 * (rate_attempt + 1), 45)
+            response_obj = getattr(err, "response", None)
+            if response_obj is not None:
+                retry_after = response_obj.headers.get("retry-after")
+                if retry_after and retry_after.isdigit():
+                    wait_seconds = min(int(retry_after), 45)
+            time.sleep(wait_seconds)
+
+
+def _explain_batch_with_recovery(client, batch_context, token_usage, batch_number):
+    """Generate and validate explanations for a batch, retrying only failed/missing items."""
+    compact_payload = _compact_batch_context(batch_context)
+    messages = [
+        {"role": "system", "content": ITEM_EXPLANATION_PROMPT},
+        {
+            "role": "user",
+            "content": (
+                "Explain every supplied affected item using its actual record ID, "
+                "name/title (where available), change request ID, changed component, "
+                "and supporting source record IDs from evidence. "
+                "Distinguish direct impacts from propagated/indirect impacts. "
+                "Always populate cited_source_ids with exact source_id values when evidence is non-empty. "
+                "Return exactly one explanation per item:\n\n"
+                + json.dumps(compact_payload, separators=(",", ":"))
+            ),
+        },
+    ]
+
+    expected_by_key = {
+        (item["record_type"], item["record_id"]): item
+        for item in batch_context["affected_items"]
+    }
+    accepted = {}
+    last_error = None
+
+    for attempt in range(3):
+        response = _call_groq_with_rate_limit_retry(client, messages, max_completion_tokens=3200)
+        batch_usage = extract_token_usage(response)
+        for key in token_usage:
+            token_usage[key] += batch_usage[key]
+
+        raw_content = response.choices[0].message.content
+        try:
+            result = json.loads(raw_content)
+        except json.JSONDecodeError as err:
+            last_error = ValueError(f"Invalid JSON in batch {batch_number}: {err}")
+            if attempt < 2:
+                messages.append({"role": "assistant", "content": raw_content})
+                messages.append({"role": "user", "content": "Return valid JSON matching the required schema."})
+                continue
+            raise last_error
+
+        explanations = result.get("explanations")
+        if not isinstance(explanations, list):
+            last_error = ValueError(f"Missing explanations in batch {batch_number}")
+            if attempt < 2:
+                messages.append({"role": "assistant", "content": raw_content})
+                messages.append({"role": "user", "content": "Return a JSON object with an 'explanations' list."})
+                continue
+            raise last_error
+
+        # Validate item-by-item so valid explanations are kept without regeneration.
+        errors = []
+        for exp in explanations:
+            key = (exp.get("record_type"), exp.get("record_id"))
+            if key not in expected_by_key or key in accepted:
+                continue
+            single_ctx = {
+                "change_request": batch_context["change_request"],
+                "affected_items": [expected_by_key[key]],
+            }
+            try:
+                validated_single = validate_item_explanations([exp], single_ctx)
+                accepted[key] = validated_single[0]
+            except ValueError as err:
+                errors.append(str(err))
+
+        missing_keys = [k for k in expected_by_key if k not in accepted]
+        if not missing_keys:
+            return [accepted[k] for k in expected_by_key]
+
+        last_error = ValueError("; ".join(errors) if errors else f"Missing explanations for {missing_keys}")
+        if attempt < 2:
+            retry_items = [expected_by_key[k] for k in missing_keys]
+            retry_payload = _compact_batch_context({
+                "change_request": batch_context["change_request"],
+                "affected_items": retry_items,
+            })
+            messages = [
+                {"role": "system", "content": ITEM_EXPLANATION_PROMPT},
+                {
+                    "role": "user",
+                    "content": (
+                        f"Previous attempt had validation errors ({last_error}). "
+                        "Explain ONLY the remaining items below. Only mention IDs explicitly present in each item's own "
+                        "record_details, evidence, or change_request, and populate cited_source_ids with exact source_id values:\n\n"
+                        + json.dumps(retry_payload, separators=(",", ":"))
+                    ),
+                },
+            ]
+
+    raise last_error
+
+
+def generate_item_explanations(impact_report, batch_size=8, inter_batch_delay=8):
 
     client = get_groq_client()
 
@@ -353,15 +644,12 @@ def generate_item_explanations(impact_report):
     all_explanations = []
 
     affected_items = context["affected_items"]
-    
 
     token_usage = {
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0
     }
-    # Process five records per API request.
-    batch_size = 3
 
     total_batches = (
         len(affected_items) + batch_size - 1
@@ -386,53 +674,19 @@ def generate_item_explanations(impact_report):
             f"Batch {batch_number}/{total_batches}"
         )
 
-        response = client.chat.completions.create(
-            model=MODEL,
-            messages=[
-                {
-                    "role": "system",
-                    "content": ITEM_EXPLANATION_PROMPT
-                },
-                {
-                    "role": "user",
-                    "content": (
-                        "Explain every supplied affected item. "
-                        "Never include assembly IDs, document IDs, test IDs or BOM IDs "
-                        "in title, action or reason. Use generic descriptions instead. "
-                        "Return exactly one explanation per item:\n\n"
-                        + json.dumps(batch_context)
-                    )
-                }
-            ],
-            response_format={"type": "json_object"},
-            max_completion_tokens=1200
-        )
-        batch_usage = extract_token_usage(response)
-
-        for key in token_usage:
-            token_usage[key] += batch_usage[key]
-
-        result = json.loads(
-            response.choices[0].message.content
-        )
-
-        if "explanations" not in result:
-            raise ValueError(
-                f"Missing explanations in batch {batch_number}"
-            )
-
-        # Validate each batch independently.
-        validated_batch = validate_item_explanations(
-            result["explanations"],
-            batch_context
+        validated_batch = _explain_batch_with_recovery(
+            client,
+            batch_context,
+            token_usage,
+            batch_number,
         )
 
         all_explanations.extend(validated_batch)
 
         # Stay within the on-demand TPM limit.
-        if batch_number < total_batches:
-            print("Waiting 15 seconds before next batch...")
-            time.sleep(15)
+        if batch_number < total_batches and inter_batch_delay > 0:
+            print(f"Waiting {inter_batch_delay} seconds before next batch...")
+            time.sleep(inter_batch_delay)
 
     # Final validation across the complete request.
     final_explanations = validate_item_explanations(

@@ -867,23 +867,24 @@
     ]
   },
   "explanation": {
-    "executive_summary": "Replacing capacitor C-1001 with C-0018 on every board will affect 12 assemblies (6 direct, 6 parent), 3 products, 19 test records across five categories, and 18 document records across five categories.",
-    "change_overview": "The proposed change substitutes part number C-1001 (capacitor, Supplier-A) with part number C-0018 on all applicable boards. The substitution is a one\u00e2\u20ac\u2018to\u00e2\u20ac\u2018one replacement and is intended to be applied universally across the design.",
-    "assembly_analysis": "A total of 12 assemblies are impacted. Six assemblies contain the part directly and will require the part swap. Six additional parent assemblies reference those direct assemblies and will be indirectly affected by the change.",
-    "product_analysis": "Three distinct products incorporate the affected assemblies; each will inherit the assembly changes and may require downstream verification.",
-    "test_analysis": "Nineteen test records are linked to the change. Breakdown by category: electrical (3), functional (4), calibration (4), incoming inspection (6), and environmental (2). All listed tests will need to be reviewed to confirm that the new capacitor meets the original test criteria.",
-    "document_analysis": "Eighteen documents reference the component. They are distributed as follows: supplier qualification (3), assembly instruction (5), drawing (6), service manual (2), and test procedure (2). Each document should be examined to update part numbers, specifications, and any procedural steps that involve the capacitor.",
+    "executive_summary": "Replacing part C-1001 with C-0018 will affect 12 assemblies (6 direct, 6 parent), 3 end\u2011products, 19 test procedures, and 18 documentation items.",
+    "change_overview": "The proposed change replaces the capacitor identified as C-1001 (Supplier\u2011A) with a new capacitor part number C-0018 on every board where the original part is currently used.",
+    "assembly_analysis": "A total of 12 assemblies are impacted. Six assemblies contain C-1001 directly and will require the part substitution. The other six assemblies are parent assemblies that incorporate the directly affected boards, so they are indirectly impacted and may need revised bills of materials or updated build instructions.",
+    "product_analysis": "Three finished products that incorporate the affected assemblies will be impacted. These products will inherit the changes made to both the direct and parent assemblies.",
+    "test_analysis": "Nineteen test procedures are linked to the changed assemblies. The distribution by category is: electrical (3), functional (4), calibration (4), incoming inspection (6), and environmental (2). Each of these test sets may need re\u2011execution or revision to validate the new capacitor.",
+    "document_analysis": "Eighteen documents reference the affected parts. The affected document types are: supplier qualification (3), assembly instruction (5), drawing (6), service manual (2), and test procedure (2). These documents will likely require updates to reflect the new part number and any associated specification changes.",
     "limitations": [
-      "Analysis is based solely on the provided summary counts; no detailed bill\u00e2\u20ac\u2018of\u00e2\u20ac\u2018materials, schematic, or performance data were considered.",
-      "Compatibility of C-0018 with existing circuit requirements (voltage, tolerance, temperature) is not verified.",
-      "Potential downstream effects on manufacturing lead times, supplier logistics, or regulatory compliance are unknown.",
-      "No assessment of cost impact or supply chain risk was performed."
+      "No specific assembly, product, test, or document identifiers are provided.",
+      "The engineering rules engine does not assess electrical or mechanical compatibility of C-0018 with existing circuitry.",
+      "No information on performance differences, reliability data, or supplier qualification status for C-0018 is included.",
+      "Impact on downstream logistics, inventory, or cost is not evaluated.",
+      "The analysis does not include any risk assessment or failure mode impact."
     ],
     "engineer_review_required": true,
     "token_usage": {
       "prompt_tokens": 712,
-      "completion_tokens": 693,
-      "total_tokens": 1405
+      "completion_tokens": 614,
+      "total_tokens": 1326
     }
   },
   "item_explanations": {
@@ -893,7 +894,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-003",
-        "reason": "This assembly is directly affected because its bill of materials includes the component being replaced.",
+        "reason": "Assembly A-003 (Spectrometer PCB 1-1) is directly affected because BOM-0014 lists component COMP-001 (C-1001) as a part of the assembly. Change request CR-001 calls for replacing C-1001 with part number C-0018, so BOM-0014 must be reviewed and updated.",
         "cited_source_ids": [
           "BOM-0014"
         ]
@@ -901,7 +902,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-004",
-        "reason": "This assembly is directly affected because its bill of materials includes the component being replaced.",
+        "reason": "Assembly A-004 (Spectrometer PCB 1-2) is directly affected because BOM-0028 records component COMP-001 (C-1001) in that assembly. The replacement specified in CR-001 (C-0018) requires the BOM line to be revised and engineering approval obtained.",
         "cited_source_ids": [
           "BOM-0028"
         ]
@@ -909,7 +910,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-009",
-        "reason": "This assembly is directly affected because its bill of materials includes the component being replaced.",
+        "reason": "Assembly A-009 (Chromatography Analyzer PCB 1-1) is directly affected because BOM-0060 includes component COMP-001 (C-1001). Under CR-001 the part must be swapped to C-0018, triggering a review of BOM-0060.",
         "cited_source_ids": [
           "BOM-0060"
         ]
@@ -917,7 +918,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-010",
-        "reason": "This assembly is directly affected because its bill of materials references the component being replaced.",
+        "reason": "Assembly A-010 (Chromatography Analyzer PCB 1-2) is directly affected because BOM-0074 lists COMP-001 (C-1001) as a component (ref designator C3, quantity 2). Change request CR-001 replaces C-1001 with C-0018, therefore BOM-0074 requires engineering review.",
         "cited_source_ids": [
           "BOM-0074"
         ]
@@ -925,7 +926,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-016",
-        "reason": "This assembly is directly affected because its bill of materials references the component being replaced.",
+        "reason": "Assembly A-016 (Particle Size Analyzer PCB 1-1) is directly affected because BOM-0115 records COMP-001 (C-1001) as a component (ref designator C3, quantity 3). Change request CR-001 replaces C-1001 with C-0018, so BOM-0115 must be reviewed for compliance.",
         "cited_source_ids": [
           "BOM-0115"
         ]
@@ -933,7 +934,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-017",
-        "reason": "This assembly is directly affected because its bill of materials references the component being replaced.",
+        "reason": "Assembly A-017 (Particle Size Analyzer PCB 1-2) is directly affected because BOM-0131 includes COMP-001 (C-1001) as a component (ref designator C3, quantity 2). Change request CR-001 proposes replacing C-1001 with C-0018, making BOM-0131 subject to engineering review.",
         "cited_source_ids": [
           "BOM-0131"
         ]
@@ -941,7 +942,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-008",
-        "reason": "This parent assembly is indirectly affected because its child assemblies incorporate the component that is being replaced.",
+        "reason": "Assembly A-008 (Chromatography Analyzer Module 1) is indirectly impacted by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. The assembly contains child assemblies A-010 (Chromatography Analyzer PCB 1-2) and A-009 (Chromatography Analyzer PCB 1-1) that directly include the replaced component, as shown by the parent_child relationships in the evidence. Consequently, the parent assembly requires engineering review of the propagated change.",
         "cited_source_ids": [
           "A-010",
           "A-009"
@@ -950,7 +951,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-002",
-        "reason": "This parent assembly is indirectly affected because its child assemblies incorporate the component that is being replaced.",
+        "reason": "Assembly A-002 (Spectrometer Module 1) is indirectly affected by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. Its child assemblies A-003 (Spectrometer PCB 1-1) and A-004 (Spectrometer PCB 1-2) are the direct locations of the replaced component, as indicated by the parent_child links in the evidence. The parent assembly therefore requires an engineering impact assessment.",
         "cited_source_ids": [
           "A-003",
           "A-004"
@@ -959,7 +960,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-015",
-        "reason": "This parent assembly is indirectly affected because its child assemblies incorporate the component that is being replaced.",
+        "reason": "Assembly A-015 (Particle Size Analyzer Module 1) is indirectly impacted by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. Its child assemblies A-017 (Particle Size Analyzer PCB 1-2) and A-016 (Particle Size Analyzer PCB 1-1) host the component being replaced, as documented by the parent_child relationships in the evidence. As a result, the parent assembly must be reviewed for the propagated change.",
         "cited_source_ids": [
           "A-017",
           "A-016"
@@ -968,7 +969,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-007",
-        "reason": "This assembly is indirectly affected because it is a parent of an assembly that contains the replaced component.",
+        "reason": "Assembly A-007 (Chromatography Analyzer Main Assembly) is indirectly affected because its child assembly A-008 (Chromatography Analyzer Module 1) contains component COMP-001 (C-1001) that change request CR-001 proposes to replace with part number C-0018. The parent\u2011child link is recorded in source A-008, so the main assembly requires engineering impact assessment.",
         "cited_source_ids": [
           "A-008"
         ]
@@ -976,7 +977,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-014",
-        "reason": "This assembly is indirectly affected because it is a parent of an assembly that contains the replaced component.",
+        "reason": "Assembly A-014 (Particle Size Analyzer Main Assembly) is indirectly affected because its child assembly A-015 (Particle Size Analyzer Module 1) includes component COMP-001 (C-1001) targeted for replacement by change request CR-001 with part number C-0018. The relationship is documented in source A-015, triggering a review of the parent assembly.",
         "cited_source_ids": [
           "A-015"
         ]
@@ -984,7 +985,7 @@
       {
         "record_type": "assemblies",
         "record_id": "A-001",
-        "reason": "This assembly is indirectly affected because it is a parent of an assembly that contains the replaced component.",
+        "reason": "Assembly A-001 (Spectrometer Main Assembly) is indirectly affected because its child assembly A-002 (Spectrometer Module 1) houses component COMP-001 (C-1001) slated for replacement under change request CR-001 with part number C-0018. Evidence A-002 confirms the hierarchy, requiring impact analysis of the main assembly.",
         "cited_source_ids": [
           "A-002"
         ]
@@ -992,7 +993,7 @@
       {
         "record_type": "products",
         "record_id": "P-001",
-        "reason": "The product is affected because its constituent assemblies include the component being replaced.",
+        "reason": "Product P-001 (Spectrometer) is indirectly affected because it contains assemblies A-003, A-004, A-002, and A-001, each of which includes the component targeted by change request CR-001 (COMP-001, part number C-1001). The request to replace C-1001 with C-0018 therefore propagates to these assemblies and requires product\u2011level engineering review.",
         "cited_source_ids": [
           "A-003",
           "A-004",
@@ -1003,7 +1004,7 @@
       {
         "record_type": "products",
         "record_id": "P-002",
-        "reason": "The product is affected because its constituent assemblies include the component being replaced.",
+        "reason": "Product P-002 (Chromatography Analyzer) is indirectly affected because it comprises assemblies A-009, A-010, A-008, and A-007, which are linked to the component specified in change request CR-001 (COMP-001, part number C-1001). Replacing C-1001 with C-0018 propagates through these assemblies, so the product configuration must be reviewed.",
         "cited_source_ids": [
           "A-009",
           "A-010",
@@ -1014,7 +1015,7 @@
       {
         "record_type": "products",
         "record_id": "P-003",
-        "reason": "The product is affected because its constituent assemblies include the component being replaced.",
+        "reason": "Product P-003 (Particle Size Analyzer) is indirectly affected because it includes assemblies A-016, A-017, A-015, and A-014, each of which references the component addressed by change request CR-001 (COMP-001, part number C-1001). The proposed substitution of C-1001 with C-0018 therefore impacts these assemblies and the overall product, requiring engineering assessment.",
         "cited_source_ids": [
           "A-016",
           "A-017",
@@ -1025,7 +1026,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-005",
-        "reason": "The test is directly affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-005 (Electrical Test 5) is directly affected because it applies to Assembly A-003 (Spectrometer PCB 1-1), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018. The test must be reviewed to ensure it remains valid after the component replacement.",
         "cited_source_ids": [
           "TEST-005"
         ]
@@ -1033,7 +1034,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-011",
-        "reason": "The test is directly affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-011 (Functional Test 11) is directly affected because it applies to Assembly A-003 (Spectrometer PCB 1-1), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018. Consequently, the functional test requires engineering review for any impact of the new component.",
         "cited_source_ids": [
           "TEST-011"
         ]
@@ -1041,7 +1042,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-008",
-        "reason": "The test is directly affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-008 (Calibration Test 8) is directly affected because it applies to Assembly A-004 (Spectrometer PCB 1-2), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018 on every board. The calibration test therefore needs review to verify suitability after the component change.",
         "cited_source_ids": [
           "TEST-008"
         ]
@@ -1049,7 +1050,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-015",
-        "reason": "The incoming inspection test is directly affected because it applies to an assembly that contains the component being replaced.",
+        "reason": "Test TEST-015 (Incoming Inspection Test 15) is directly affected because it applies to Assembly A-004 (Spectrometer PCB 1-2), which contains component COMP-001 (C-1001) that change request CR-001 proposes to replace with part number C-0018. The test validates that assembly, so its procedure and acceptance criteria must be reviewed for the component substitution.",
         "cited_source_ids": [
           "TEST-015"
         ]
@@ -1057,7 +1058,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-006",
-        "reason": "The calibration test is directly affected because it applies to an assembly that contains the component being replaced.",
+        "reason": "Test TEST-006 (Calibration Test 6) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1), which includes component COMP-001 (C-1001) slated for replacement under change request CR-001 with part number C-0018. Calibration of the assembly may be impacted by the new component, requiring reassessment of test parameters.",
         "cited_source_ids": [
           "TEST-006"
         ]
@@ -1065,7 +1066,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-010",
-        "reason": "The electrical test is directly affected because it applies to an assembly that contains the component being replaced.",
+        "reason": "Test TEST-010 (Electrical Test 10) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1), which contains component COMP-001 (C-1001) that CR-001 intends to replace with part number C-0018. Electrical validation must be revisited to confirm the replacement part meets the required performance.",
         "cited_source_ids": [
           "TEST-010"
         ]
@@ -1073,7 +1074,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-017",
-        "reason": "The calibration test is affected because it validates an assembly that includes the replaced capacitor.",
+        "reason": "Test TEST-017 (Calibration Test 17) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1) that contains component COMP-001 (C-1001) slated for replacement by C-0018 under change request CR-001. The test must be reviewed or re\u2011executed to verify performance with the new component.",
         "cited_source_ids": [
           "TEST-017"
         ]
@@ -1081,7 +1082,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-002",
-        "reason": "The functional test is affected because it validates an assembly that includes the replaced capacitor.",
+        "reason": "Test TEST-002 (Functional Test 2) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2) that includes component COMP-001 (C-1001) which CR-001 proposes to replace with C-0018. The functional verification must be reassessed for the revised part.",
         "cited_source_ids": [
           "TEST-002"
         ]
@@ -1089,7 +1090,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-004",
-        "reason": "The incoming inspection test is affected because it validates an assembly that includes the replaced capacitor.",
+        "reason": "Test TEST-004 (Incoming Inspection Test 4) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains the soon\u2011to\u2011be\u2011replaced component COMP-001 (C-1001) per change request CR-001. Incoming inspection criteria should be updated to reflect the new component C-0018.",
         "cited_source_ids": [
           "TEST-004"
         ]
@@ -1097,7 +1098,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-014",
-        "reason": "The incoming inspection test is affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-014 (Incoming Inspection Test 14) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2), which includes component COMP-001 (C-1001) that Change Request CR-001 intends to replace with part number C-0018. The incoming inspection specifications may need to be updated to reflect the new component.",
         "cited_source_ids": [
           "TEST-014"
         ]
@@ -1105,7 +1106,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-016",
-        "reason": "The incoming inspection test is affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-016 (Incoming Inspection Test 16) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2), which contains component COMP-001 (C-1001) targeted for replacement by Change Request CR-001 with part number C-0018. Accordingly, the inspection criteria should be reviewed for compatibility with the replacement part.",
         "cited_source_ids": [
           "TEST-016"
         ]
@@ -1113,7 +1114,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-003",
-        "reason": "The environmental test is affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-003 (Environmental Test 3) is indirectly affected (parent impact) because it applies to Assembly A-008 (Chromatography Analyzer Module 1), which is a parent of the PCB that directly contains component COMP-001 (C-1001) slated for replacement under Change Request CR-001. The component substitution may influence the environmental performance of the parent module, requiring a review of the test requirements.",
         "cited_source_ids": [
           "TEST-003"
         ]
@@ -1121,7 +1122,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-009",
-        "reason": "The test is affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-009 (Electrical Test 9) is indirectly affected because it applies to Assembly A-008 (Chromatography Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-008 contains that component downstream, so the electrical test may require re\u2011evaluation.",
         "cited_source_ids": [
           "TEST-009"
         ]
@@ -1129,7 +1130,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-024",
-        "reason": "The test is affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-024 (Calibration Test 24) is indirectly affected because it applies to Assembly A-008 (Chromatography Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-008 includes the replaced component, thus the calibration test may need review.",
         "cited_source_ids": [
           "TEST-024"
         ]
@@ -1137,7 +1138,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-019",
-        "reason": "The test is affected because it applies to an assembly that includes the component being replaced.",
+        "reason": "Test TEST-019 (Functional Test 19) is indirectly affected because it applies to Assembly A-015 (Particle Size Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-015 contains the affected component in its hierarchy, so the functional test may need re\u2011assessment.",
         "cited_source_ids": [
           "TEST-019"
         ]
@@ -1145,7 +1146,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-007",
-        "reason": "This test is affected because it applies to an assembly that will receive the component replacement.",
+        "reason": "Test TEST-007 (Incoming Inspection Test 7) is indirectly affected because it applies to Assembly A-007 (Chromatography Analyzer Main Assembly) which is a parent assembly of the component being replaced. Change request CR-001 proposes replacing component COMP-001 (C-1001) with C-0018, so the inspection criteria may need revision for the new part. The test record therefore requires engineering review.",
         "cited_source_ids": [
           "TEST-007"
         ]
@@ -1153,7 +1154,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-021",
-        "reason": "This test is affected because it applies to an assembly that will receive the component replacement.",
+        "reason": "Test TEST-021 (Environmental Test 21) is indirectly affected because it applies to Assembly A-014 (Particle Size Analyzer Main Assembly) that is a parent of the component targeted by change request CR-001. The request replaces component COMP-001 (C-1001) with C-0018, potentially altering environmental performance limits. Consequently, the environmental test scope should be re\u2011evaluated.",
         "cited_source_ids": [
           "TEST-021"
         ]
@@ -1161,7 +1162,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-023",
-        "reason": "This test is affected because it applies to an assembly that will receive the component replacement.",
+        "reason": "Test TEST-023 (Functional Test 23) is indirectly affected because it applies to Assembly A-001 (Spectrometer Main Assembly) which is a parent assembly of the component slated for replacement. Change request CR-001 replaces COMP-001 (C-1001) with part number C-0018, which may impact functional behavior of the spectrometer. The functional test therefore needs review to ensure compliance with the new component.",
         "cited_source_ids": [
           "TEST-023"
         ]
@@ -1169,7 +1170,7 @@
       {
         "record_type": "tests",
         "record_id": "TEST-034",
-        "reason": "This test is directly affected because it applies to the class of component that is being replaced.",
+        "reason": "Test TEST-034 (Incoming Inspection Test 34) is affected because it applies to the capacitor component class, and change request CR-001 replaces component COMP-001 part C-1001 with part C-0018. Since the class of the replaced part is capacitor, the test must be reviewed for continued applicability.",
         "cited_source_ids": [
           "TEST-034"
         ]
@@ -1177,7 +1178,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-001",
-        "reason": "This documentation is indirectly affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-001 (Supplier Qualification 1) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2). Assembly A-010 contains the component C-1001 that is being replaced under CR-001, so the qualification document requires engineering review.",
         "cited_source_ids": [
           "DOC-001"
         ]
@@ -1185,7 +1186,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-015",
-        "reason": "This documentation is indirectly affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-015 (Supplier Qualification 15) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2). Assembly A-010 includes the component C-1001 targeted for replacement by CR-001, thus the document must be reviewed for relevance.",
         "cited_source_ids": [
           "DOC-015"
         ]
@@ -1193,7 +1194,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-019",
-        "reason": "This documentation is directly affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-019 (Assembly Instruction 19) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains component COMP-001 (C-1001) scheduled for replacement under Change Request CR-001. The assembly's bill of materials will change from C-1001 to C-0018, so the instruction must be reviewed for updated part references.",
         "cited_source_ids": [
           "DOC-019"
         ]
@@ -1201,7 +1202,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-025",
-        "reason": "This documentation is directly affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-025 (Assembly Instruction 25) is directly affected because it references Assembly A-010 (Chromatography Analyzer PCB 1-2) which includes the changed component COMP-001 (C-1001) per Change Request CR-001. The pending part substitution to C-0018 requires the instruction to be revised to reflect the new component.",
         "cited_source_ids": [
           "DOC-025"
         ]
@@ -1209,7 +1210,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-016",
-        "reason": "This documentation is directly affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-016 (Drawing 16) is directly affected because it is linked to Assembly A-016 (Particle Size Analyzer PCB 1-1) that uses component COMP-001 (C-1001) targeted for replacement in Change Request CR-001. The drawing must be examined to incorporate the replacement part number C-0018.",
         "cited_source_ids": [
           "DOC-016"
         ]
@@ -1217,7 +1218,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-010",
-        "reason": "This document is affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-010 (Service Manual 10) is directly affected because it is linked to Assembly A-017 (Particle Size Analyzer PCB 1-2) which directly uses component COMP-001 (C-1001) that is to be replaced under change request CR-001. The direct link requires the service manual to be reviewed for the part substitution.",
         "cited_source_ids": [
           "DOC-010"
         ]
@@ -1225,7 +1226,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-018",
-        "reason": "This document is affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-018 (Test Procedure 18) is indirectly affected (parent impact) because it is linked to Assembly A-008 (Chromatography Analyzer Module 1), which is a parent assembly containing a child assembly that directly incorporates component COMP-001 (C-1001) slated for replacement in CR-001. The parent\u2011level linkage mandates a review of the test procedure.",
         "cited_source_ids": [
           "DOC-018"
         ]
@@ -1233,7 +1234,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-022",
-        "reason": "This document is affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-022 (Drawing 22) is indirectly affected (parent impact) as it is linked to Assembly A-008 (Chromatography Analyzer Module 1). Since A-008 contains a child assembly that directly uses component COMP-001 (C-1001) being replaced per CR-001, the drawing must be examined for potential revisions.",
         "cited_source_ids": [
           "DOC-022"
         ]
@@ -1241,7 +1242,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-009",
-        "reason": "This test procedure is affected documentation because it is linked to an assembly that includes the replaced capacitor.",
+        "reason": "Document DOC-009 (Test Procedure 9) is indirectly affected by change request CR-001 because it is linked to Assembly A-002 (Spectrometer Module 1). Assembly A-002 contains the board that includes component COMP-001 (C-1001) which is slated for replacement with C-0018, so the test procedure may need engineering review. The link between the document and the assembly is documented in source DOC-009.",
         "cited_source_ids": [
           "DOC-009"
         ]
@@ -1249,7 +1250,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-003",
-        "reason": "This drawing is affected documentation because it is linked to an assembly that includes the replaced capacitor.",
+        "reason": "Document DOC-003 (Drawing 3) is indirectly affected by change request CR-001 because it is linked to Assembly A-015 (Particle Size Analyzer Module 1). Assembly A-015 includes a board that uses component COMP-001 (C-1001) which will be replaced by C-0018, thus the drawing may require revision. The relationship is evidenced by source DOC-003.",
         "cited_source_ids": [
           "DOC-003"
         ]
@@ -1257,7 +1258,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-008",
-        "reason": "This supplier qualification document is affected documentation because it is linked to an assembly that includes the replaced capacitor.",
+        "reason": "Document DOC-008 (Supplier Qualification 8) is indirectly affected by change request CR-001 because it is linked to Assembly A-015 (Particle Size Analyzer Module 1). The assembly contains the component COMP-001 (C-1001) being replaced with C-0018, so the supplier qualification may need to be reassessed. This linkage is recorded in source DOC-008.",
         "cited_source_ids": [
           "DOC-008"
         ]
@@ -1265,7 +1266,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-012",
-        "reason": "This document is affected documentation because it references an assembly that will have the capacitor replaced.",
+        "reason": "Document DOC-012 (Drawing 12) is indirectly affected because it is linked to Assembly A-015 (Particle Size Analyzer Module 1) as a parent assembly. Assembly A-015 contains component COMP-001 (C-1001) that is being replaced under Change Request CR-001 with part number C-0018, so the drawing must be reviewed for any required updates.",
         "cited_source_ids": [
           "DOC-012"
         ]
@@ -1273,7 +1274,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-023",
-        "reason": "This document is affected documentation because it references an assembly that will have the capacitor replaced.",
+        "reason": "Document DOC-023 (Drawing 23) is indirectly affected because it is linked to Assembly A-015 (Particle Size Analyzer Module 1) as a parent assembly. Since Assembly A-015 includes the component COMP-001 (C-1001) slated for replacement by part number C-0018 in Change Request CR-001, the drawing requires engineering review.",
         "cited_source_ids": [
           "DOC-023"
         ]
@@ -1281,7 +1282,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-013",
-        "reason": "This document is affected documentation because it references an assembly that will have the capacitor replaced.",
+        "reason": "Document DOC-013 (Service Manual 13) is indirectly affected because it is linked to Assembly A-007 (Chromatography Analyzer Main Assembly) as a parent assembly. Assembly A-007 incorporates component COMP-001 (C-1001) that will be replaced with part number C-0018 under Change Request CR-001, so the service manual should be examined for necessary revisions.",
         "cited_source_ids": [
           "DOC-013"
         ]
@@ -1289,7 +1290,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-021",
-        "reason": "This document is affected documentation because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-021 (Drawing 21) is indirectly affected because it is linked to Assembly A-014 (Particle Size Analyzer Main Assembly) with impact type 'parent'. Assembly A-014 contains child assemblies that include component COMP-001 (C-1001), which is being replaced by C-0018 under change request CR-001, so the drawing may need revision. The linkage is recorded in evidence source DOC-021.",
         "cited_source_ids": [
           "DOC-021"
         ]
@@ -1297,7 +1298,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-007",
-        "reason": "This document is affected documentation because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-007 (Assembly Instruction 7) is indirectly affected as it is linked to Assembly A-001 (Spectrometer Main Assembly) with impact type 'parent'. Assembly A-001 includes sub\u2011assemblies that use component COMP-001 (C-1001) slated for replacement by C-0018 in change request CR-001, thus the instruction set may require update. The relationship is documented in evidence source DOC-007.",
         "cited_source_ids": [
           "DOC-007"
         ]
@@ -1305,7 +1306,7 @@
       {
         "record_type": "documents",
         "record_id": "DOC-017",
-        "reason": "This document is affected documentation because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-017 (Assembly Instruction 17) is indirectly affected because it is linked to Assembly A-001 (Spectrometer Main Assembly) with impact type 'parent'. The parent assembly contains child assemblies that house component COMP-001 (C-1001), which will be replaced with C-0018 per change request CR-001, so this instruction document should be reviewed. The linkage is captured in evidence source DOC-017.",
         "cited_source_ids": [
           "DOC-017"
         ]
@@ -1313,43 +1314,43 @@
       {
         "record_type": "documents",
         "record_id": "DOC-020",
-        "reason": "The document is directly affected because it is linked to an assembly that includes the component being replaced.",
+        "reason": "Document DOC-020 (Assembly Instruction 20) is indirectly affected because it is linked to Assembly A-001 (Spectrometer Main Assembly), which is a parent assembly that contains the component being replaced under change request CR-001 (COMP-001, part number C-1001, to be replaced by C-0018). The assembly instruction may need revision to reflect the part substitution, so engineering review is required.",
         "cited_source_ids": [
           "DOC-020"
         ]
       }
     ],
     "token_usage": {
-      "prompt_tokens": 15342,
-      "completion_tokens": 9635,
-      "total_tokens": 24977
+      "prompt_tokens": 26342,
+      "completion_tokens": 14989,
+      "total_tokens": 41331
     }
   },
   "review_status": "pending",
   "token_usage": {
     "overall_explanation": {
       "prompt_tokens": 712,
-      "completion_tokens": 693,
-      "total_tokens": 1405
+      "completion_tokens": 614,
+      "total_tokens": 1326
     },
     "item_explanations": {
-      "prompt_tokens": 15342,
-      "completion_tokens": 9635,
-      "total_tokens": 24977
+      "prompt_tokens": 26342,
+      "completion_tokens": 14989,
+      "total_tokens": 41331
     },
     "engineering_suggestions": {
       "prompt_tokens": 4261,
-      "completion_tokens": 2091,
-      "total_tokens": 6352
+      "completion_tokens": 2456,
+      "total_tokens": 6717
     }
   },
   "engineering_suggestions": {
     "total_suggestions": 5,
     "suggestions": [
       {
-        "title": "Update BOM for capacitor replacement",
-        "action": "Replace C-1001 with C-0018 in all listed BOM lines",
-        "reason": "Ensures correct part is procured",
+        "title": "Update BOM entries for replaced capacitor",
+        "action": "Replace part number C-1001 with C-0018 in all listed BOM lines",
+        "reason": "Ensures BOM reflects the component substitution",
         "priority": "high",
         "related_record_ids": [
           "BOM-0014",
@@ -1361,30 +1362,9 @@
         ]
       },
       {
-        "title": "Review test procedures for affected assemblies",
-        "action": "Verify and update test procedures linked to changed assemblies",
-        "reason": "Maintain test relevance after component change",
-        "priority": "low",
-        "related_record_ids": [
-          "DOC-018",
-          "DOC-009"
-        ]
-      },
-      {
-        "title": "Reassess supplier qualification for capacitor source",
-        "action": "Confirm supplier qualification records for the new part",
-        "reason": "Validate supplier capability for replacement component",
-        "priority": "high",
-        "related_record_ids": [
-          "DOC-001",
-          "DOC-015",
-          "DOC-008"
-        ]
-      },
-      {
-        "title": "Update affected documentation",
-        "action": "Revise assembly instructions, drawings, and manuals referencing the capacitor",
-        "reason": "Reflect part number change in all product documents",
+        "title": "Revise affected documentation for component change",
+        "action": "Update affected documentation to reflect the new capacitor",
+        "reason": "Maintains documentation accuracy after part change",
         "priority": "medium",
         "related_record_ids": [
           "DOC-019",
@@ -1403,9 +1383,19 @@
         ]
       },
       {
-        "title": "Review test coverage for impacted assemblies",
-        "action": "Assess applicability of all related tests and update coverage as needed",
-        "reason": "Ensure validation of replacement across functional areas",
+        "title": "Review test procedures linked to impacted assemblies",
+        "action": "Confirm test procedures accurately describe steps for assemblies using the new capacitor",
+        "reason": "Ensures procedures match the revised component",
+        "priority": "medium",
+        "related_record_ids": [
+          "DOC-018",
+          "DOC-009"
+        ]
+      },
+      {
+        "title": "Assess test coverage for all affected assemblies",
+        "action": "Perform a coverage review of electrical, functional, calibration, and inspection tests for impacted assemblies",
+        "reason": "Identifies any gaps in testing after the change",
         "priority": "high",
         "related_record_ids": [
           "TEST-005",
@@ -1428,12 +1418,23 @@
           "TEST-023",
           "TEST-034"
         ]
+      },
+      {
+        "title": "Validate supplier qualification records for new part",
+        "action": "Verify supplier qualification files are current and complete for the capacitor supplier",
+        "reason": "Confirms supplier meets qualification requirements for the part",
+        "priority": "medium",
+        "related_record_ids": [
+          "DOC-001",
+          "DOC-015",
+          "DOC-008"
+        ]
       }
     ],
     "token_usage": {
       "prompt_tokens": 4261,
-      "completion_tokens": 2091,
-      "total_tokens": 6352
+      "completion_tokens": 2456,
+      "total_tokens": 6717
     }
   }
 }

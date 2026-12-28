@@ -1,5 +1,5 @@
 
-def find_directly_affected_assemblies(component_id, data):
+def find_directly_affected_assemblies(component_id, data, warnings=None):
     """
     Find assemblies that directly contain the changed component.
 
@@ -12,6 +12,13 @@ def find_directly_affected_assemblies(component_id, data):
 
     for line in bom_lines:
         assembly_id = line["assembly_id"]
+
+        if assembly_id not in data["assembly_lookup"]:
+            if warnings is not None:
+                warnings.append(
+                    f"Missing assembly '{assembly_id}' referenced by BOM line '{line['bom_line_id']}'."
+                )
+            continue
 
         evidence = {
             "source_type": "bom_line",
@@ -35,7 +42,7 @@ def find_directly_affected_assemblies(component_id, data):
 
 
 
-def find_parent_assemblies(affected_assemblies, data):
+def find_parent_assemblies(affected_assemblies, data, warnings=None):
     """
     Traverse upward through the assembly hierarchy.
 
@@ -70,6 +77,13 @@ def find_parent_assemblies(affected_assemblies, data):
             parent_id = assembly["parent_assembly_id"]
 
             if not parent_id:
+                continue
+
+            if parent_id not in data["assembly_lookup"]:
+                if warnings is not None:
+                    warnings.append(
+                        f"Missing parent assembly '{parent_id}' referenced by assembly '{assembly_id}'."
+                    )
                 continue
 
             if parent_id not in all_affected:

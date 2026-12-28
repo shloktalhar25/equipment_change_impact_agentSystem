@@ -1,0 +1,19 @@
+request_id,change_type,component_id,part_number,replacement_component_id,replacement_part_number,new_supplier,description
+CR-101,remove_part,COMP-151,RLY-9001,,,,Remove unused relay RLY-9001.
+CR-102,remove_part,COMP-152,C-9002,,,,Remove unused capacitor C-9002.
+CR-103,replace_part,COMP-153,R-9003,COMP-157,R-9007,,Replace R-9003 with R-9007 (duplicate BOM refs on A-024).
+CR-104,replace_part,COMP-154,IC-9004,COMP-018,C-0018,,Replace IC-9004 across sibling PCBs A-024 and A-025.
+CR-105,replace_part,COMP-155,CON-9005,COMP-160,CON-9010,,Replace CON-9005 used in both parent A-022 and child A-023.
+CR-106,replace_part,COMP-156,C-9006,COMP-018,C-0018,,Replace shared capacitor C-9006 across 3 products.
+CR-107,remove_part,COMP-157,R-9007,,,,Remove R-9007 from 4-level leaf A-025.
+CR-108,new_supplier_same_spec,COMP-158,SNS-9008,,,Supplier-X,New supplier for sensor SNS-9008 with qualification doc and incoming test.
+CR-109,new_supplier_same_spec,COMP-159,IND-9009,,,Supplier-X,New supplier for inductor IND-9009 with no qualification docs.
+CR-110,new_supplier_same_spec,COMP-160,CON-9010,,,Supplier-Y,New supplier for connector CON-9010 with class-level qualification doc.
+CR-111,replace_part,COMP-161,OSC-9011,COMP-018,C-0018,,Replace OSC-9011 on A-028 while orphaned test/doc point to A-999.
+CR-112,replace_part,COMP-162,R-9012,COMP-157,R-9007,,Replace R-9012 on A-029 which has dangling parent_assembly_id A-999.
+CR-113,replace_part,COMP-163,R-9013,COMP-157,R-9007,,Replace R-9013 on A-030 which has dangling product_id P-999.
+CR-114,replace_part,COMP-164,R-9014,COMP-157,R-9007,,Replace R-9014 whose BOM line points to missing assembly A-998.
+CR-115,replace_part,COMP-165,R-9015,COMP-157,R-9007,,Replace R-9015 on cyclic assembly A-031 <-> A-032.
+CR-116,replace_part,COMP-999,UNK-9999,COMP-157,R-9007,,Invalid unknown component COMP-999.
+CR-117,obsolete_part,COMP-153,R-9003,,,,Unsupported change_type obsolete_part.
+CR-118,replace_part,COMP-166,R-9016,COMP-157,R-9007,,Replace obsolete component COMP-166 on A-026 and A-028.

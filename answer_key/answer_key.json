@@ -20,16 +20,17 @@
                 "assembly_id": "A-002",
                 "impact_type": "parent",
                 "source_record_ids": [
+                    "ASSEMBLY:A-002",
                     "ASSEMBLY:A-003",
-                    "ASSEMBLY:A-002"
+                    "ASSEMBLY:A-004"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-002",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002"
                 ]
             },
             "A-004": {
@@ -50,16 +51,17 @@
                 "assembly_id": "A-008",
                 "impact_type": "parent",
                 "source_record_ids": [
+                    "ASSEMBLY:A-008",
                     "ASSEMBLY:A-009",
-                    "ASSEMBLY:A-008"
+                    "ASSEMBLY:A-010"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-008",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
                 ]
             },
             "A-010": {
@@ -80,16 +82,17 @@
                 "assembly_id": "A-015",
                 "impact_type": "parent",
                 "source_record_ids": [
+                    "ASSEMBLY:A-015",
                     "ASSEMBLY:A-016",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-017"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-015",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-015"
                 ]
             },
             "A-017": {
@@ -101,11 +104,20 @@
             }
         },
         "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-003",
+                    "ASSEMBLY:A-004"
+                ]
+            },
             "P-002": {
                 "product_id": "P-002",
                 "source_record_ids": [
-                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-010",
                     "ASSEMBLY:A-008"
                 ]
@@ -113,19 +125,10 @@
             "P-003": {
                 "product_id": "P-003",
                 "source_record_ids": [
-                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-017",
+                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-016",
                     "ASSEMBLY:A-015"
-                ]
-            },
-            "P-001": {
-                "product_id": "P-001",
-                "source_record_ids": [
-                    "ASSEMBLY:A-001",
-                    "ASSEMBLY:A-004",
-                    "ASSEMBLY:A-003",
-                    "ASSEMBLY:A-002"
                 ]
             }
         },
@@ -488,16 +491,16 @@
                 "assembly_id": "A-002",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-004",
-                    "ASSEMBLY:A-002"
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-004"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-002",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002"
                 ]
             }
         },
@@ -505,9 +508,9 @@
             "P-001": {
                 "product_id": "P-001",
                 "source_record_ids": [
-                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-004",
                     "ASSEMBLY:A-002",
-                    "ASSEMBLY:A-004"
+                    "ASSEMBLY:A-001"
                 ]
             }
         },
@@ -645,16 +648,16 @@
                 "assembly_id": "A-011",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-013",
-                    "ASSEMBLY:A-011"
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-013"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-011",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-011"
                 ]
             }
         },
@@ -757,16 +760,16 @@
                 "assembly_id": "A-011",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-012",
-                    "ASSEMBLY:A-011"
+                    "ASSEMBLY:A-011",
+                    "ASSEMBLY:A-012"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-011",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-011"
                 ]
             }
         },
@@ -775,8 +778,8 @@
                 "product_id": "P-002",
                 "source_record_ids": [
                     "ASSEMBLY:A-012",
-                    "ASSEMBLY:A-011",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-011"
                 ]
             }
         },
@@ -896,16 +899,16 @@
                 "assembly_id": "A-008",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-009",
-                    "ASSEMBLY:A-008"
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-009"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-008",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
                 ]
             },
             "A-020": {
@@ -919,16 +922,16 @@
                 "assembly_id": "A-018",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-020",
-                    "ASSEMBLY:A-018"
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-020"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-018",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-018"
                 ]
             }
         },
@@ -936,8 +939,8 @@
             "P-002": {
                 "product_id": "P-002",
                 "source_record_ids": [
-                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-008"
                 ]
             },
@@ -1192,16 +1195,17 @@
                 "assembly_id": "A-015",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-016",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-016"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
+                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-015",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-018"
                 ]
             },
             "A-020": {
@@ -1215,8 +1219,8 @@
                 "assembly_id": "A-018",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-020",
-                    "ASSEMBLY:A-018"
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-020"
                 ]
             }
         },
@@ -1226,9 +1230,9 @@
                 "source_record_ids": [
                     "ASSEMBLY:A-020",
                     "ASSEMBLY:A-014",
-                    "ASSEMBLY:A-018",
                     "ASSEMBLY:A-016",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-018"
                 ]
             }
         },
@@ -1411,16 +1415,17 @@
                 "assembly_id": "A-015",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-016",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-016"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
+                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-015",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-018"
                 ]
             },
             "A-019": {
@@ -1434,8 +1439,8 @@
                 "assembly_id": "A-018",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-019",
-                    "ASSEMBLY:A-018"
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-019"
                 ]
             }
         },
@@ -1443,11 +1448,11 @@
             "P-003": {
                 "product_id": "P-003",
                 "source_record_ids": [
-                    "ASSEMBLY:A-014",
-                    "ASSEMBLY:A-018",
                     "ASSEMBLY:A-019",
+                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-016",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-018"
                 ]
             }
         },
@@ -1603,16 +1608,16 @@
                 "assembly_id": "A-008",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-009",
-                    "ASSEMBLY:A-008"
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-009"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-008",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
                 ]
             }
         },
@@ -1620,8 +1625,8 @@
             "P-002": {
                 "product_id": "P-002",
                 "source_record_ids": [
-                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-009",
+                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-008"
                 ]
             }
@@ -1787,16 +1792,16 @@
                 "assembly_id": "A-005",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-006",
-                    "ASSEMBLY:A-005"
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-005",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005"
                 ]
             },
             "A-020": {
@@ -1810,34 +1815,34 @@
                 "assembly_id": "A-018",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-020",
-                    "ASSEMBLY:A-018"
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-020"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-018",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-018"
                 ]
             }
         },
         "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
+                ]
+            },
             "P-003": {
                 "product_id": "P-003",
                 "source_record_ids": [
                     "ASSEMBLY:A-020",
                     "ASSEMBLY:A-014",
                     "ASSEMBLY:A-018"
-                ]
-            },
-            "P-001": {
-                "product_id": "P-001",
-                "source_record_ids": [
-                    "ASSEMBLY:A-001",
-                    "ASSEMBLY:A-006",
-                    "ASSEMBLY:A-005"
                 ]
             }
         },
@@ -2083,16 +2088,16 @@
                 "assembly_id": "A-005",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-006",
-                    "ASSEMBLY:A-005"
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-005",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005"
                 ]
             },
             "A-019": {
@@ -2106,34 +2111,34 @@
                 "assembly_id": "A-018",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-019",
-                    "ASSEMBLY:A-018"
+                    "ASSEMBLY:A-018",
+                    "ASSEMBLY:A-019"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-018",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-018"
                 ]
             }
         },
         "affected_products": {
-            "P-003": {
-                "product_id": "P-003",
-                "source_record_ids": [
-                    "ASSEMBLY:A-014",
-                    "ASSEMBLY:A-018",
-                    "ASSEMBLY:A-019"
-                ]
-            },
             "P-001": {
                 "product_id": "P-001",
                 "source_record_ids": [
                     "ASSEMBLY:A-001",
-                    "ASSEMBLY:A-006",
-                    "ASSEMBLY:A-005"
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
+                ]
+            },
+            "P-003": {
+                "product_id": "P-003",
+                "source_record_ids": [
+                    "ASSEMBLY:A-019",
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-018"
                 ]
             }
         },
@@ -2316,16 +2321,16 @@
                 "assembly_id": "A-008",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-010",
-                    "ASSEMBLY:A-008"
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-010"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-008",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
                 ]
             }
         },
@@ -2419,16 +2424,16 @@
                 "assembly_id": "A-002",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-004",
-                    "ASSEMBLY:A-002"
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-004"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-002",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002"
                 ]
             },
             "A-010": {
@@ -2442,16 +2447,16 @@
                 "assembly_id": "A-008",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-010",
-                    "ASSEMBLY:A-008"
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-010"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-008",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
                 ]
             },
             "A-017": {
@@ -2465,20 +2470,28 @@
                 "assembly_id": "A-015",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-017",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-017"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-015",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-015"
                 ]
             }
         },
         "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-004"
+                ]
+            },
             "P-002": {
                 "product_id": "P-002",
                 "source_record_ids": [
@@ -2490,17 +2503,9 @@
             "P-003": {
                 "product_id": "P-003",
                 "source_record_ids": [
-                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-017",
+                    "ASSEMBLY:A-014",
                     "ASSEMBLY:A-015"
-                ]
-            },
-            "P-001": {
-                "product_id": "P-001",
-                "source_record_ids": [
-                    "ASSEMBLY:A-001",
-                    "ASSEMBLY:A-004",
-                    "ASSEMBLY:A-002"
                 ]
             }
         },
@@ -2620,16 +2625,17 @@
                 "assembly_id": "A-011",
                 "impact_type": "parent",
                 "source_record_ids": [
+                    "ASSEMBLY:A-011",
                     "ASSEMBLY:A-012",
-                    "ASSEMBLY:A-011"
+                    "ASSEMBLY:A-013"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-011",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-011"
                 ]
             },
             "A-013": {
@@ -2645,9 +2651,9 @@
                 "product_id": "P-002",
                 "source_record_ids": [
                     "ASSEMBLY:A-012",
+                    "ASSEMBLY:A-007",
                     "ASSEMBLY:A-013",
-                    "ASSEMBLY:A-011",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-011"
                 ]
             }
         },
@@ -2695,16 +2701,16 @@
                 "assembly_id": "A-002",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-004",
-                    "ASSEMBLY:A-002"
+                    "ASSEMBLY:A-002",
+                    "ASSEMBLY:A-004"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-002",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-002"
                 ]
             }
         },
@@ -2712,9 +2718,9 @@
             "P-001": {
                 "product_id": "P-001",
                 "source_record_ids": [
-                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-004",
                     "ASSEMBLY:A-002",
-                    "ASSEMBLY:A-004"
+                    "ASSEMBLY:A-001"
                 ]
             }
         },
@@ -2761,16 +2767,16 @@
                 "assembly_id": "A-005",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-006",
-                    "ASSEMBLY:A-005"
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
                 ]
             },
             "A-001": {
                 "assembly_id": "A-001",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-005",
-                    "ASSEMBLY:A-001"
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005"
                 ]
             },
             "A-010": {
@@ -2784,16 +2790,16 @@
                 "assembly_id": "A-008",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-010",
-                    "ASSEMBLY:A-008"
+                    "ASSEMBLY:A-008",
+                    "ASSEMBLY:A-010"
                 ]
             },
             "A-007": {
                 "assembly_id": "A-007",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-008",
-                    "ASSEMBLY:A-007"
+                    "ASSEMBLY:A-007",
+                    "ASSEMBLY:A-008"
                 ]
             },
             "A-016": {
@@ -2807,20 +2813,28 @@
                 "assembly_id": "A-015",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-016",
-                    "ASSEMBLY:A-015"
+                    "ASSEMBLY:A-015",
+                    "ASSEMBLY:A-016"
                 ]
             },
             "A-014": {
                 "assembly_id": "A-014",
                 "impact_type": "parent",
                 "source_record_ids": [
-                    "ASSEMBLY:A-015",
-                    "ASSEMBLY:A-014"
+                    "ASSEMBLY:A-014",
+                    "ASSEMBLY:A-015"
                 ]
             }
         },
         "affected_products": {
+            "P-001": {
+                "product_id": "P-001",
+                "source_record_ids": [
+                    "ASSEMBLY:A-001",
+                    "ASSEMBLY:A-005",
+                    "ASSEMBLY:A-006"
+                ]
+            },
             "P-002": {
                 "product_id": "P-002",
                 "source_record_ids": [
@@ -2835,14 +2849,6 @@
                     "ASSEMBLY:A-014",
                     "ASSEMBLY:A-016",
                     "ASSEMBLY:A-015"
-                ]
-            },
-            "P-001": {
-                "product_id": "P-001",
-                "source_record_ids": [
-                    "ASSEMBLY:A-001",
-                    "ASSEMBLY:A-006",
-                    "ASSEMBLY:A-005"
                 ]
             }
         },

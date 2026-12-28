@@ -87,6 +87,10 @@
                     Suggestions
                 </button>
 
+                <button class="tab-button" data-tab="approvalsTabPanel">
+                    Approvals
+                </button>
+
             </div>
 
             <!-- Impact Analysis Tab -->
@@ -267,6 +271,89 @@
             <div id="suggestionsContainer">
                 <p>Generate a report to view engineering suggestions.</p>
             </div>
+
+        </section>
+
+        <!-- Approvals Tab -->
+        <section id="approvalsTabPanel" class="tab-panel hidden">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ENGINEER SIGN-OFF &amp; AUDIT TRAIL</p>
+                    <h2>Impact Item Approvals</h2>
+                </div>
+            </div>
+
+            <div class="approval-controls">
+                <input type="text" id="approvalEngineerInput" placeholder="Engineer Name (mandatory)">
+                <input type="text" id="approvalCommentsInput" placeholder="Optional review comments">
+            </div>
+
+            <p id="approvalStatusMessage"></p>
+
+            <div id="approvalSummaryCards" class="summary-grid"></div>
+
+            <section class="data-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PER-ITEM REVIEW</p>
+                        <h2>Impact Items</h2>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Impact Item</th>
+                                <th>Category</th>
+                                <th>Source Evidence IDs</th>
+                                <th>Status</th>
+                                <th>Engineer</th>
+                                <th>Comments</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approvalTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CHANGE RECORD ELIGIBILITY</p>
+                        <h2>Approved Items Eligible for Change Record</h2>
+                    </div>
+                </div>
+                <div id="eligibleItemsContainer" class="summary-card">
+                    <p>No approved items yet.</p>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">APPEND-ONLY LOG</p>
+                        <h2>Approval Audit History</h2>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Timestamp</th>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Transition</th>
+                                <th>Engineer</th>
+                                <th>Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approvalHistoryBody"></tbody>
+                    </table>
+                </div>
+            </section>
 
         </section>
 

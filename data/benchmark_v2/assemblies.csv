@@ -1,0 +1,33 @@
+assembly_id,product_id,parent_assembly_id,name,revision
+A-001,P-001,,Spectrometer Main Assembly,Rev-A
+A-002,P-001,A-001,Spectrometer Module 1,Rev-A
+A-003,P-001,A-002,Spectrometer PCB 1-1,Rev-A
+A-004,P-001,A-002,Spectrometer PCB 1-2,Rev-A
+A-005,P-001,A-001,Spectrometer Module 2,Rev-A
+A-006,P-001,A-005,Spectrometer PCB 2-1,Rev-A
+A-007,P-002,,Chromatography Analyzer Main Assembly,Rev-A
+A-008,P-002,A-007,Chromatography Analyzer Module 1,Rev-A
+A-009,P-002,A-008,Chromatography Analyzer PCB 1-1,Rev-A
+A-010,P-002,A-008,Chromatography Analyzer PCB 1-2,Rev-A
+A-011,P-002,A-007,Chromatography Analyzer Module 2,Rev-A
+A-012,P-002,A-011,Chromatography Analyzer PCB 2-1,Rev-A
+A-013,P-002,A-011,Chromatography Analyzer PCB 2-2,Rev-A
+A-014,P-003,,Particle Size Analyzer Main Assembly,Rev-A
+A-015,P-003,A-014,Particle Size Analyzer Module 1,Rev-A
+A-016,P-003,A-015,Particle Size Analyzer PCB 1-1,Rev-A
+A-017,P-003,A-015,Particle Size Analyzer PCB 1-2,Rev-A
+A-018,P-003,A-014,Particle Size Analyzer Module 2,Rev-A
+A-019,P-003,A-018,Particle Size Analyzer PCB 2-1,Rev-A
+A-020,P-003,A-018,Particle Size Analyzer PCB 2-2,Rev-A
+A-021,P-004,,TMS Main Chassis,Rev-A
+A-022,P-004,A-021,TMS Core Module,Rev-A
+A-023,P-004,A-022,TMS Sensor Sub-Module,Rev-A
+A-024,P-004,A-023,TMS Acquisition PCB A,Rev-A
+A-025,P-004,A-023,TMS Acquisition PCB B,Rev-A
+A-026,P-005,,OEA Main Assembly,Rev-A
+A-027,P-005,A-026,OEA Power Board,Rev-A
+A-028,P-005,A-026,OEA Control Board,Rev-A
+A-029,P-005,A-999,OEA Dangling Parent Board,Rev-A
+A-030,P-999,,Orphan Product Assembly,Rev-A
+A-031,P-005,A-032,Cyclic Assembly 1,Rev-A
+A-032,P-005,A-031,Cyclic Assembly 2,Rev-A

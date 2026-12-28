@@ -124,11 +124,14 @@ def find_all_affected_assemblies(component_id):
                 affected[parent_id] = {
                     "assembly_id": parent_id,
                     "impact_type": "parent",
-                    "source_record_ids": [
-                        f"ASSEMBLY:{current_id}",
-                        f"ASSEMBLY:{parent_id}"
-                    ]
+                    "source_record_ids": []
                 }
+
+            for source_id in (f"ASSEMBLY:{current_id}", f"ASSEMBLY:{parent_id}"):
+                if source_id not in affected[parent_id]["source_record_ids"]:
+                    affected[parent_id]["source_record_ids"].append(source_id)
+
+            affected[parent_id]["source_record_ids"].sort()
 
             current_id = parent_id
 

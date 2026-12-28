@@ -54,6 +54,80 @@ def calculate_metrics(expected, predicted):
         "recall": recall,
         "f1": f1,
         "exact_match": expected == predicted,
+        "missed_ids": sorted(expected - predicted),
+        "unexpected_ids": sorted(predicted - expected),
+    }
+
+
+def normalize_predicted_source_ids(category, record):
+    evidence = record.get("evidence", [])
+    if category == "assemblies":
+        ids = set()
+        for ev in evidence:
+            if ev.get("source_type") == "bom_line":
+                ids.add(f"BOM:{ev['assembly_id']}:{ev['component_id']}:{ev['ref_designator']}")
+            elif ev.get("source_type") == "assembly":
+                if ev.get("child_assembly_id"):
+                    ids.add(f"ASSEMBLY:{ev['child_assembly_id']}")
+                if ev.get("parent_assembly_id"):
+                    ids.add(f"ASSEMBLY:{ev['parent_assembly_id']}")
+        return ids
+    if category == "products":
+        return {
+            f"ASSEMBLY:{ev['source_id']}"
+            for ev in evidence
+            if ev.get("source_id")
+        }
+    return {
+        ev["source_id"]
+        for ev in evidence
+        if ev.get("source_id")
+    }
+
+
+def evaluate_impact_types(expected_records, predicted_records):
+    pred_by_id = {r["assembly_id"]: r for r in predicted_records}
+    matched_ids = sorted(set(expected_records.keys()) & set(pred_by_id.keys()))
+    matches = 0
+    mismatches = []
+    for aid in matched_ids:
+        exp_type = expected_records[aid].get("impact_type")
+        pred_type = pred_by_id[aid].get("impact_type")
+        if exp_type == pred_type:
+            matches += 1
+        else:
+            mismatches.append({
+                "assembly_id": aid,
+                "expected": exp_type,
+                "predicted": pred_type,
+            })
+    return {
+        "checked": len(matched_ids),
+        "matches": matches,
+        "mismatches": mismatches,
+    }
+
+
+def evaluate_evidence_ids(category, id_field, expected_records, predicted_records):
+    pred_by_id = {r[id_field]: r for r in predicted_records}
+    matched_ids = sorted(set(expected_records.keys()) & set(pred_by_id.keys()))
+    exact_matches = 0
+    mismatches = []
+    for rid in matched_ids:
+        exp_sources = set(expected_records[rid].get("source_record_ids", []))
+        pred_sources = normalize_predicted_source_ids(category, pred_by_id[rid])
+        if exp_sources == pred_sources:
+            exact_matches += 1
+        else:
+            mismatches.append({
+                "record_id": rid,
+                "expected_source_ids": sorted(exp_sources),
+                "predicted_source_ids": sorted(pred_sources),
+            })
+    return {
+        "checked": len(matched_ids),
+        "exact_matches": exact_matches,
+        "mismatches": mismatches,
     }
 
 def main():
@@ -97,6 +171,19 @@ def main():
                 predicted_ids
             )
 
+            if category == "assemblies":
+                metrics["impact_type_audit"] = evaluate_impact_types(
+                    expected_data[key],
+                    predicted_data[key],
+                )
+
+            metrics["evidence_audit"] = evaluate_evidence_ids(
+                category,
+                id_field,
+                expected_data[key],
+                predicted_data[key],
+            )
+
             request_result["categories"][category] = metrics
 
         evaluation_results.append(request_result)
@@ -105,7 +192,7 @@ def main():
         PROJECT_ROOT
         / "data"
         / "generated"
-        / "evaluation_results.json"
+        / "evaluation_results_audited.json"
     )
 
     with open(output_path, "w", encoding="utf-8") as file:
