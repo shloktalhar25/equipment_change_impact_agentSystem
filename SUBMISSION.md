@@ -4,7 +4,7 @@
 **Track:** B  
 **Why this track:** Engineering change impact analysis requires traceable, evidence-backed impact identification, deterministic calculations and accountable human approval.
 
-**Hours spent (honest):** [Fill in]  
+**Hours spent (honest):** around 15 hours (spread around 4 days)
 **Money spent:** ₹0 out-of-pocket (Groq free tier).
 
 ## My answer in 3 lines
