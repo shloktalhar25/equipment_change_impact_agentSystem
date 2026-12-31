@@ -1,1440 +1,2115 @@
 {
-  "request_id": "CR-001",
-  "change_type": "replace_part",
-  "description": "Replace C-1001 with C-0018 on every board.",
-  "impact": {
-    "changed_component": {
-      "component_id": "COMP-001",
-      "part_number": "C-1001",
-      "class": "capacitor",
-      "supplier": "Supplier-A",
-      "lifecycle_status": "active"
-    },
+    "request_id": "CR-001",
     "change_type": "replace_part",
-    "affected_assemblies": [
-      {
-        "assembly_id": "A-003",
-        "impact_type": "direct",
-        "evidence": [
-          {
-            "source_type": "bom_line",
-            "source_id": "BOM-0014",
-            "assembly_id": "A-003",
+    "description": "Replace C-1001 with C-0018 on every board.",
+    "impact": {
+        "changed_component": {
             "component_id": "COMP-001",
-            "ref_designator": "C3",
-            "quantity": "2"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-004",
-        "impact_type": "direct",
-        "evidence": [
-          {
-            "source_type": "bom_line",
-            "source_id": "BOM-0028",
-            "assembly_id": "A-004",
-            "component_id": "COMP-001",
-            "ref_designator": "C3",
-            "quantity": "4"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-009",
-        "impact_type": "direct",
-        "evidence": [
-          {
-            "source_type": "bom_line",
-            "source_id": "BOM-0060",
-            "assembly_id": "A-009",
-            "component_id": "COMP-001",
-            "ref_designator": "C3",
-            "quantity": "4"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-010",
-        "impact_type": "direct",
-        "evidence": [
-          {
-            "source_type": "bom_line",
-            "source_id": "BOM-0074",
-            "assembly_id": "A-010",
-            "component_id": "COMP-001",
-            "ref_designator": "C3",
-            "quantity": "2"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-016",
-        "impact_type": "direct",
-        "evidence": [
-          {
-            "source_type": "bom_line",
-            "source_id": "BOM-0115",
-            "assembly_id": "A-016",
-            "component_id": "COMP-001",
-            "ref_designator": "C3",
-            "quantity": "3"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-017",
-        "impact_type": "direct",
-        "evidence": [
-          {
-            "source_type": "bom_line",
-            "source_id": "BOM-0131",
-            "assembly_id": "A-017",
-            "component_id": "COMP-001",
-            "ref_designator": "C3",
-            "quantity": "2"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-008",
-        "impact_type": "parent",
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-010",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-010",
-            "parent_assembly_id": "A-008"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-009",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-009",
-            "parent_assembly_id": "A-008"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-002",
-        "impact_type": "parent",
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-003",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-003",
-            "parent_assembly_id": "A-002"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-004",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-004",
-            "parent_assembly_id": "A-002"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-015",
-        "impact_type": "parent",
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-017",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-017",
-            "parent_assembly_id": "A-015"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-016",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-016",
-            "parent_assembly_id": "A-015"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-007",
-        "impact_type": "parent",
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-008",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-008",
-            "parent_assembly_id": "A-007"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-014",
-        "impact_type": "parent",
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-015",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-015",
-            "parent_assembly_id": "A-014"
-          }
-        ]
-      },
-      {
-        "assembly_id": "A-001",
-        "impact_type": "parent",
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-002",
-            "relationship": "parent_child",
-            "child_assembly_id": "A-002",
-            "parent_assembly_id": "A-001"
-          }
-        ]
-      }
-    ],
-    "affected_products": [
-      {
-        "product_id": "P-001",
-        "product_name": "Spectrometer",
+            "part_number": "C-1001",
+            "class": "capacitor",
+            "supplier": "Supplier-A",
+            "lifecycle_status": "active"
+        },
+        "change_type": "replace_part",
         "affected_assemblies": [
-          "A-003",
-          "A-004",
-          "A-002",
-          "A-001"
+            {
+                "assembly_id": "A-003",
+                "impact_type": "direct",
+                "evidence": [
+                    {
+                        "source_type": "bom_line",
+                        "source_id": "BOM-0014",
+                        "assembly_id": "A-003",
+                        "component_id": "COMP-001",
+                        "ref_designator": "C3",
+                        "quantity": "2"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-004",
+                "impact_type": "direct",
+                "evidence": [
+                    {
+                        "source_type": "bom_line",
+                        "source_id": "BOM-0028",
+                        "assembly_id": "A-004",
+                        "component_id": "COMP-001",
+                        "ref_designator": "C3",
+                        "quantity": "4"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-009",
+                "impact_type": "direct",
+                "evidence": [
+                    {
+                        "source_type": "bom_line",
+                        "source_id": "BOM-0060",
+                        "assembly_id": "A-009",
+                        "component_id": "COMP-001",
+                        "ref_designator": "C3",
+                        "quantity": "4"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-010",
+                "impact_type": "direct",
+                "evidence": [
+                    {
+                        "source_type": "bom_line",
+                        "source_id": "BOM-0074",
+                        "assembly_id": "A-010",
+                        "component_id": "COMP-001",
+                        "ref_designator": "C3",
+                        "quantity": "2"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-016",
+                "impact_type": "direct",
+                "evidence": [
+                    {
+                        "source_type": "bom_line",
+                        "source_id": "BOM-0115",
+                        "assembly_id": "A-016",
+                        "component_id": "COMP-001",
+                        "ref_designator": "C3",
+                        "quantity": "3"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-017",
+                "impact_type": "direct",
+                "evidence": [
+                    {
+                        "source_type": "bom_line",
+                        "source_id": "BOM-0131",
+                        "assembly_id": "A-017",
+                        "component_id": "COMP-001",
+                        "ref_designator": "C3",
+                        "quantity": "2"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-008",
+                "impact_type": "parent",
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-010",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-010",
+                        "parent_assembly_id": "A-008"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-009",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-009",
+                        "parent_assembly_id": "A-008"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-002",
+                "impact_type": "parent",
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-003",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-003",
+                        "parent_assembly_id": "A-002"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-004",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-004",
+                        "parent_assembly_id": "A-002"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-015",
+                "impact_type": "parent",
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-017",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-017",
+                        "parent_assembly_id": "A-015"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-016",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-016",
+                        "parent_assembly_id": "A-015"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-007",
+                "impact_type": "parent",
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-008",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-008",
+                        "parent_assembly_id": "A-007"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-014",
+                "impact_type": "parent",
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-015",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-015",
+                        "parent_assembly_id": "A-014"
+                    }
+                ]
+            },
+            {
+                "assembly_id": "A-001",
+                "impact_type": "parent",
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-002",
+                        "relationship": "parent_child",
+                        "child_assembly_id": "A-002",
+                        "parent_assembly_id": "A-001"
+                    }
+                ]
+            }
         ],
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-003",
-            "relationship": "belongs_to_product",
-            "product_id": "P-001"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-004",
-            "relationship": "belongs_to_product",
-            "product_id": "P-001"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-002",
-            "relationship": "belongs_to_product",
-            "product_id": "P-001"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-001",
-            "relationship": "belongs_to_product",
-            "product_id": "P-001"
-          }
-        ]
-      },
-      {
-        "product_id": "P-002",
-        "product_name": "Chromatography Analyzer",
-        "affected_assemblies": [
-          "A-009",
-          "A-010",
-          "A-008",
-          "A-007"
+        "affected_products": [
+            {
+                "product_id": "P-001",
+                "product_name": "Spectrometer",
+                "affected_assemblies": [
+                    "A-003",
+                    "A-004",
+                    "A-002",
+                    "A-001"
+                ],
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-003",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-001"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-004",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-001"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-002",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-001"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-001",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-001"
+                    }
+                ]
+            },
+            {
+                "product_id": "P-002",
+                "product_name": "Chromatography Analyzer",
+                "affected_assemblies": [
+                    "A-009",
+                    "A-010",
+                    "A-008",
+                    "A-007"
+                ],
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-009",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-002"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-010",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-002"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-008",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-002"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-007",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-002"
+                    }
+                ]
+            },
+            {
+                "product_id": "P-003",
+                "product_name": "Particle Size Analyzer",
+                "affected_assemblies": [
+                    "A-016",
+                    "A-017",
+                    "A-015",
+                    "A-014"
+                ],
+                "evidence": [
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-016",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-003"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-017",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-003"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-015",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-003"
+                    },
+                    {
+                        "source_type": "assembly",
+                        "source_id": "A-014",
+                        "relationship": "belongs_to_product",
+                        "product_id": "P-003"
+                    }
+                ]
+            }
         ],
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-009",
-            "relationship": "belongs_to_product",
-            "product_id": "P-002"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-010",
-            "relationship": "belongs_to_product",
-            "product_id": "P-002"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-008",
-            "relationship": "belongs_to_product",
-            "product_id": "P-002"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-007",
-            "relationship": "belongs_to_product",
-            "product_id": "P-002"
-          }
-        ]
-      },
-      {
-        "product_id": "P-003",
-        "product_name": "Particle Size Analyzer",
-        "affected_assemblies": [
-          "A-016",
-          "A-017",
-          "A-015",
-          "A-014"
+        "affected_tests": [
+            {
+                "test_id": "TEST-005",
+                "name": "Electrical Test 5",
+                "type": "electrical",
+                "applies_to_assembly_id": "A-003",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-005",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-003"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-011",
+                "name": "Functional Test 11",
+                "type": "functional",
+                "applies_to_assembly_id": "A-003",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-011",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-003"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-008",
+                "name": "Calibration Test 8",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-004",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-008",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-004"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-004",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-015",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-004"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-006",
+                "name": "Calibration Test 6",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-009",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-006",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-009"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-010",
+                "name": "Electrical Test 10",
+                "type": "electrical",
+                "applies_to_assembly_id": "A-009",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-010",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-009"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-017",
+                "name": "Calibration Test 17",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-009",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-017",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-009"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-002",
+                "name": "Functional Test 2",
+                "type": "functional",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-002",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-004",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-014",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-010",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-016",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-003",
+                "name": "Environmental Test 3",
+                "type": "environmental",
+                "applies_to_assembly_id": "A-008",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-003",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-008"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-009",
+                "name": "Electrical Test 9",
+                "type": "electrical",
+                "applies_to_assembly_id": "A-008",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-009",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-008"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-024",
+                "name": "Calibration Test 24",
+                "type": "calibration",
+                "applies_to_assembly_id": "A-008",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-024",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-008"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-019",
+                "name": "Functional Test 19",
+                "type": "functional",
+                "applies_to_assembly_id": "A-015",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-019",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-015"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "A-007",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-007",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-007"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "type": "environmental",
+                "applies_to_assembly_id": "A-014",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-021",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-014"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-023",
+                "name": "Functional Test 23",
+                "type": "functional",
+                "applies_to_assembly_id": "A-001",
+                "applies_to_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-023",
+                        "relationship": "applies_to_assembly",
+                        "assembly_id": "A-001"
+                    }
+                ]
+            },
+            {
+                "test_id": "TEST-034",
+                "name": "Incoming Inspection Test 34",
+                "type": "incoming_inspection",
+                "applies_to_assembly_id": "",
+                "applies_to_component_class": "capacitor",
+                "evidence": [
+                    {
+                        "source_type": "test",
+                        "source_id": "TEST-034",
+                        "relationship": "applies_to_component_class",
+                        "component_class": "capacitor"
+                    }
+                ]
+            }
         ],
-        "evidence": [
-          {
-            "source_type": "assembly",
-            "source_id": "A-016",
-            "relationship": "belongs_to_product",
-            "product_id": "P-003"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-017",
-            "relationship": "belongs_to_product",
-            "product_id": "P-003"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-015",
-            "relationship": "belongs_to_product",
-            "product_id": "P-003"
-          },
-          {
-            "source_type": "assembly",
-            "source_id": "A-014",
-            "relationship": "belongs_to_product",
-            "product_id": "P-003"
-          }
-        ]
-      }
-    ],
-    "affected_tests": [
-      {
-        "test_id": "TEST-005",
-        "name": "Electrical Test 5",
-        "type": "electrical",
-        "applies_to_assembly_id": "A-003",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-005",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-003"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-011",
-        "name": "Functional Test 11",
-        "type": "functional",
-        "applies_to_assembly_id": "A-003",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-011",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-003"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-008",
-        "name": "Calibration Test 8",
-        "type": "calibration",
-        "applies_to_assembly_id": "A-004",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-008",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-004"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-015",
-        "name": "Incoming Inspection Test 15",
-        "type": "incoming_inspection",
-        "applies_to_assembly_id": "A-004",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-015",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-004"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-006",
-        "name": "Calibration Test 6",
-        "type": "calibration",
-        "applies_to_assembly_id": "A-009",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-006",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-009"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-010",
-        "name": "Electrical Test 10",
-        "type": "electrical",
-        "applies_to_assembly_id": "A-009",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-010",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-009"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-017",
-        "name": "Calibration Test 17",
-        "type": "calibration",
-        "applies_to_assembly_id": "A-009",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-017",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-009"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-002",
-        "name": "Functional Test 2",
-        "type": "functional",
-        "applies_to_assembly_id": "A-010",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-002",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-004",
-        "name": "Incoming Inspection Test 4",
-        "type": "incoming_inspection",
-        "applies_to_assembly_id": "A-010",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-004",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-014",
-        "name": "Incoming Inspection Test 14",
-        "type": "incoming_inspection",
-        "applies_to_assembly_id": "A-010",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-014",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-016",
-        "name": "Incoming Inspection Test 16",
-        "type": "incoming_inspection",
-        "applies_to_assembly_id": "A-010",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-016",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-003",
-        "name": "Environmental Test 3",
-        "type": "environmental",
-        "applies_to_assembly_id": "A-008",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-003",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-008"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-009",
-        "name": "Electrical Test 9",
-        "type": "electrical",
-        "applies_to_assembly_id": "A-008",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-009",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-008"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-024",
-        "name": "Calibration Test 24",
-        "type": "calibration",
-        "applies_to_assembly_id": "A-008",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-024",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-008"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-019",
-        "name": "Functional Test 19",
-        "type": "functional",
-        "applies_to_assembly_id": "A-015",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-019",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-015"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-007",
-        "name": "Incoming Inspection Test 7",
-        "type": "incoming_inspection",
-        "applies_to_assembly_id": "A-007",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-007",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-007"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-021",
-        "name": "Environmental Test 21",
-        "type": "environmental",
-        "applies_to_assembly_id": "A-014",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-021",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-014"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-023",
-        "name": "Functional Test 23",
-        "type": "functional",
-        "applies_to_assembly_id": "A-001",
-        "applies_to_component_class": "",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-023",
-            "relationship": "applies_to_assembly",
-            "assembly_id": "A-001"
-          }
-        ]
-      },
-      {
-        "test_id": "TEST-034",
-        "name": "Incoming Inspection Test 34",
-        "type": "incoming_inspection",
-        "applies_to_assembly_id": "",
-        "applies_to_component_class": "capacitor",
-        "evidence": [
-          {
-            "source_type": "test",
-            "source_id": "TEST-034",
-            "relationship": "applies_to_component_class",
-            "component_class": "capacitor"
-          }
-        ]
-      }
-    ],
-    "affected_documents": [
-      {
-        "doc_id": "DOC-001",
-        "title": "Supplier Qualification 1",
-        "type": "supplier_qualification",
-        "linked_assembly_id": "A-010",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-001",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-015",
-        "title": "Supplier Qualification 15",
-        "type": "supplier_qualification",
-        "linked_assembly_id": "A-010",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-015",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-019",
-        "title": "Assembly Instruction 19",
-        "type": "assembly_instruction",
-        "linked_assembly_id": "A-010",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-019",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-025",
-        "title": "Assembly Instruction 25",
-        "type": "assembly_instruction",
-        "linked_assembly_id": "A-010",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-025",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-010"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-016",
-        "title": "Drawing 16",
-        "type": "drawing",
-        "linked_assembly_id": "A-016",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-016",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-016"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-010",
-        "title": "Service Manual 10",
-        "type": "service_manual",
-        "linked_assembly_id": "A-017",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-010",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-017"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-018",
-        "title": "Test Procedure 18",
-        "type": "test_procedure",
-        "linked_assembly_id": "A-008",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-018",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-008"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-022",
-        "title": "Drawing 22",
-        "type": "drawing",
-        "linked_assembly_id": "A-008",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-022",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-008"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-009",
-        "title": "Test Procedure 9",
-        "type": "test_procedure",
-        "linked_assembly_id": "A-002",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-009",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-002"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-003",
-        "title": "Drawing 3",
-        "type": "drawing",
-        "linked_assembly_id": "A-015",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-003",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-015"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-008",
-        "title": "Supplier Qualification 8",
-        "type": "supplier_qualification",
-        "linked_assembly_id": "A-015",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-008",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-015"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-012",
-        "title": "Drawing 12",
-        "type": "drawing",
-        "linked_assembly_id": "A-015",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-012",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-015"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-023",
-        "title": "Drawing 23",
-        "type": "drawing",
-        "linked_assembly_id": "A-015",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-023",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-015"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-013",
-        "title": "Service Manual 13",
-        "type": "service_manual",
-        "linked_assembly_id": "A-007",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-013",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-007"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-021",
-        "title": "Drawing 21",
-        "type": "drawing",
-        "linked_assembly_id": "A-014",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-021",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-014"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-007",
-        "title": "Assembly Instruction 7",
-        "type": "assembly_instruction",
-        "linked_assembly_id": "A-001",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-007",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-001"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-017",
-        "title": "Assembly Instruction 17",
-        "type": "assembly_instruction",
-        "linked_assembly_id": "A-001",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-017",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-001"
-          }
-        ]
-      },
-      {
-        "doc_id": "DOC-020",
-        "title": "Assembly Instruction 20",
-        "type": "assembly_instruction",
-        "linked_assembly_id": "A-001",
-        "linked_component_class": "",
-        "evidence": [
-          {
-            "source_type": "document",
-            "source_id": "DOC-020",
-            "relationship": "linked_to_assembly",
-            "assembly_id": "A-001"
-          }
-        ]
-      }
-    ]
-  },
-  "explanation": {
-    "executive_summary": "Replacing part C-1001 with C-0018 will affect 12 assemblies (6 direct, 6 parent), 3 end\u2011products, 19 test procedures, and 18 documentation items.",
-    "change_overview": "The proposed change replaces the capacitor identified as C-1001 (Supplier\u2011A) with a new capacitor part number C-0018 on every board where the original part is currently used.",
-    "assembly_analysis": "A total of 12 assemblies are impacted. Six assemblies contain C-1001 directly and will require the part substitution. The other six assemblies are parent assemblies that incorporate the directly affected boards, so they are indirectly impacted and may need revised bills of materials or updated build instructions.",
-    "product_analysis": "Three finished products that incorporate the affected assemblies will be impacted. These products will inherit the changes made to both the direct and parent assemblies.",
-    "test_analysis": "Nineteen test procedures are linked to the changed assemblies. The distribution by category is: electrical (3), functional (4), calibration (4), incoming inspection (6), and environmental (2). Each of these test sets may need re\u2011execution or revision to validate the new capacitor.",
-    "document_analysis": "Eighteen documents reference the affected parts. The affected document types are: supplier qualification (3), assembly instruction (5), drawing (6), service manual (2), and test procedure (2). These documents will likely require updates to reflect the new part number and any associated specification changes.",
-    "limitations": [
-      "No specific assembly, product, test, or document identifiers are provided.",
-      "The engineering rules engine does not assess electrical or mechanical compatibility of C-0018 with existing circuitry.",
-      "No information on performance differences, reliability data, or supplier qualification status for C-0018 is included.",
-      "Impact on downstream logistics, inventory, or cost is not evaluated.",
-      "The analysis does not include any risk assessment or failure mode impact."
-    ],
-    "engineer_review_required": true,
-    "token_usage": {
-      "prompt_tokens": 712,
-      "completion_tokens": 614,
-      "total_tokens": 1326
-    }
-  },
-  "item_explanations": {
-    "total_items": 52,
-    "total_batches": 18,
-    "explanations": [
-      {
-        "record_type": "assemblies",
-        "record_id": "A-003",
-        "reason": "Assembly A-003 (Spectrometer PCB 1-1) is directly affected because BOM-0014 lists component COMP-001 (C-1001) as a part of the assembly. Change request CR-001 calls for replacing C-1001 with part number C-0018, so BOM-0014 must be reviewed and updated.",
-        "cited_source_ids": [
-          "BOM-0014"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-004",
-        "reason": "Assembly A-004 (Spectrometer PCB 1-2) is directly affected because BOM-0028 records component COMP-001 (C-1001) in that assembly. The replacement specified in CR-001 (C-0018) requires the BOM line to be revised and engineering approval obtained.",
-        "cited_source_ids": [
-          "BOM-0028"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-009",
-        "reason": "Assembly A-009 (Chromatography Analyzer PCB 1-1) is directly affected because BOM-0060 includes component COMP-001 (C-1001). Under CR-001 the part must be swapped to C-0018, triggering a review of BOM-0060.",
-        "cited_source_ids": [
-          "BOM-0060"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-010",
-        "reason": "Assembly A-010 (Chromatography Analyzer PCB 1-2) is directly affected because BOM-0074 lists COMP-001 (C-1001) as a component (ref designator C3, quantity 2). Change request CR-001 replaces C-1001 with C-0018, therefore BOM-0074 requires engineering review.",
-        "cited_source_ids": [
-          "BOM-0074"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-016",
-        "reason": "Assembly A-016 (Particle Size Analyzer PCB 1-1) is directly affected because BOM-0115 records COMP-001 (C-1001) as a component (ref designator C3, quantity 3). Change request CR-001 replaces C-1001 with C-0018, so BOM-0115 must be reviewed for compliance.",
-        "cited_source_ids": [
-          "BOM-0115"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-017",
-        "reason": "Assembly A-017 (Particle Size Analyzer PCB 1-2) is directly affected because BOM-0131 includes COMP-001 (C-1001) as a component (ref designator C3, quantity 2). Change request CR-001 proposes replacing C-1001 with C-0018, making BOM-0131 subject to engineering review.",
-        "cited_source_ids": [
-          "BOM-0131"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-008",
-        "reason": "Assembly A-008 (Chromatography Analyzer Module 1) is indirectly impacted by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. The assembly contains child assemblies A-010 (Chromatography Analyzer PCB 1-2) and A-009 (Chromatography Analyzer PCB 1-1) that directly include the replaced component, as shown by the parent_child relationships in the evidence. Consequently, the parent assembly requires engineering review of the propagated change.",
-        "cited_source_ids": [
-          "A-010",
-          "A-009"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-002",
-        "reason": "Assembly A-002 (Spectrometer Module 1) is indirectly affected by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. Its child assemblies A-003 (Spectrometer PCB 1-1) and A-004 (Spectrometer PCB 1-2) are the direct locations of the replaced component, as indicated by the parent_child links in the evidence. The parent assembly therefore requires an engineering impact assessment.",
-        "cited_source_ids": [
-          "A-003",
-          "A-004"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-015",
-        "reason": "Assembly A-015 (Particle Size Analyzer Module 1) is indirectly impacted by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. Its child assemblies A-017 (Particle Size Analyzer PCB 1-2) and A-016 (Particle Size Analyzer PCB 1-1) host the component being replaced, as documented by the parent_child relationships in the evidence. As a result, the parent assembly must be reviewed for the propagated change.",
-        "cited_source_ids": [
-          "A-017",
-          "A-016"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-007",
-        "reason": "Assembly A-007 (Chromatography Analyzer Main Assembly) is indirectly affected because its child assembly A-008 (Chromatography Analyzer Module 1) contains component COMP-001 (C-1001) that change request CR-001 proposes to replace with part number C-0018. The parent\u2011child link is recorded in source A-008, so the main assembly requires engineering impact assessment.",
-        "cited_source_ids": [
-          "A-008"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-014",
-        "reason": "Assembly A-014 (Particle Size Analyzer Main Assembly) is indirectly affected because its child assembly A-015 (Particle Size Analyzer Module 1) includes component COMP-001 (C-1001) targeted for replacement by change request CR-001 with part number C-0018. The relationship is documented in source A-015, triggering a review of the parent assembly.",
-        "cited_source_ids": [
-          "A-015"
-        ]
-      },
-      {
-        "record_type": "assemblies",
-        "record_id": "A-001",
-        "reason": "Assembly A-001 (Spectrometer Main Assembly) is indirectly affected because its child assembly A-002 (Spectrometer Module 1) houses component COMP-001 (C-1001) slated for replacement under change request CR-001 with part number C-0018. Evidence A-002 confirms the hierarchy, requiring impact analysis of the main assembly.",
-        "cited_source_ids": [
-          "A-002"
-        ]
-      },
-      {
-        "record_type": "products",
-        "record_id": "P-001",
-        "reason": "Product P-001 (Spectrometer) is indirectly affected because it contains assemblies A-003, A-004, A-002, and A-001, each of which includes the component targeted by change request CR-001 (COMP-001, part number C-1001). The request to replace C-1001 with C-0018 therefore propagates to these assemblies and requires product\u2011level engineering review.",
-        "cited_source_ids": [
-          "A-003",
-          "A-004",
-          "A-002",
-          "A-001"
-        ]
-      },
-      {
-        "record_type": "products",
-        "record_id": "P-002",
-        "reason": "Product P-002 (Chromatography Analyzer) is indirectly affected because it comprises assemblies A-009, A-010, A-008, and A-007, which are linked to the component specified in change request CR-001 (COMP-001, part number C-1001). Replacing C-1001 with C-0018 propagates through these assemblies, so the product configuration must be reviewed.",
-        "cited_source_ids": [
-          "A-009",
-          "A-010",
-          "A-008",
-          "A-007"
-        ]
-      },
-      {
-        "record_type": "products",
-        "record_id": "P-003",
-        "reason": "Product P-003 (Particle Size Analyzer) is indirectly affected because it includes assemblies A-016, A-017, A-015, and A-014, each of which references the component addressed by change request CR-001 (COMP-001, part number C-1001). The proposed substitution of C-1001 with C-0018 therefore impacts these assemblies and the overall product, requiring engineering assessment.",
-        "cited_source_ids": [
-          "A-016",
-          "A-017",
-          "A-015",
-          "A-014"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-005",
-        "reason": "Test TEST-005 (Electrical Test 5) is directly affected because it applies to Assembly A-003 (Spectrometer PCB 1-1), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018. The test must be reviewed to ensure it remains valid after the component replacement.",
-        "cited_source_ids": [
-          "TEST-005"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-011",
-        "reason": "Test TEST-011 (Functional Test 11) is directly affected because it applies to Assembly A-003 (Spectrometer PCB 1-1), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018. Consequently, the functional test requires engineering review for any impact of the new component.",
-        "cited_source_ids": [
-          "TEST-011"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-008",
-        "reason": "Test TEST-008 (Calibration Test 8) is directly affected because it applies to Assembly A-004 (Spectrometer PCB 1-2), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018 on every board. The calibration test therefore needs review to verify suitability after the component change.",
-        "cited_source_ids": [
-          "TEST-008"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-015",
-        "reason": "Test TEST-015 (Incoming Inspection Test 15) is directly affected because it applies to Assembly A-004 (Spectrometer PCB 1-2), which contains component COMP-001 (C-1001) that change request CR-001 proposes to replace with part number C-0018. The test validates that assembly, so its procedure and acceptance criteria must be reviewed for the component substitution.",
-        "cited_source_ids": [
-          "TEST-015"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-006",
-        "reason": "Test TEST-006 (Calibration Test 6) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1), which includes component COMP-001 (C-1001) slated for replacement under change request CR-001 with part number C-0018. Calibration of the assembly may be impacted by the new component, requiring reassessment of test parameters.",
-        "cited_source_ids": [
-          "TEST-006"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-010",
-        "reason": "Test TEST-010 (Electrical Test 10) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1), which contains component COMP-001 (C-1001) that CR-001 intends to replace with part number C-0018. Electrical validation must be revisited to confirm the replacement part meets the required performance.",
-        "cited_source_ids": [
-          "TEST-010"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-017",
-        "reason": "Test TEST-017 (Calibration Test 17) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1) that contains component COMP-001 (C-1001) slated for replacement by C-0018 under change request CR-001. The test must be reviewed or re\u2011executed to verify performance with the new component.",
-        "cited_source_ids": [
-          "TEST-017"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-002",
-        "reason": "Test TEST-002 (Functional Test 2) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2) that includes component COMP-001 (C-1001) which CR-001 proposes to replace with C-0018. The functional verification must be reassessed for the revised part.",
-        "cited_source_ids": [
-          "TEST-002"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-004",
-        "reason": "Test TEST-004 (Incoming Inspection Test 4) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains the soon\u2011to\u2011be\u2011replaced component COMP-001 (C-1001) per change request CR-001. Incoming inspection criteria should be updated to reflect the new component C-0018.",
-        "cited_source_ids": [
-          "TEST-004"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-014",
-        "reason": "Test TEST-014 (Incoming Inspection Test 14) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2), which includes component COMP-001 (C-1001) that Change Request CR-001 intends to replace with part number C-0018. The incoming inspection specifications may need to be updated to reflect the new component.",
-        "cited_source_ids": [
-          "TEST-014"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-016",
-        "reason": "Test TEST-016 (Incoming Inspection Test 16) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2), which contains component COMP-001 (C-1001) targeted for replacement by Change Request CR-001 with part number C-0018. Accordingly, the inspection criteria should be reviewed for compatibility with the replacement part.",
-        "cited_source_ids": [
-          "TEST-016"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-003",
-        "reason": "Test TEST-003 (Environmental Test 3) is indirectly affected (parent impact) because it applies to Assembly A-008 (Chromatography Analyzer Module 1), which is a parent of the PCB that directly contains component COMP-001 (C-1001) slated for replacement under Change Request CR-001. The component substitution may influence the environmental performance of the parent module, requiring a review of the test requirements.",
-        "cited_source_ids": [
-          "TEST-003"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-009",
-        "reason": "Test TEST-009 (Electrical Test 9) is indirectly affected because it applies to Assembly A-008 (Chromatography Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-008 contains that component downstream, so the electrical test may require re\u2011evaluation.",
-        "cited_source_ids": [
-          "TEST-009"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-024",
-        "reason": "Test TEST-024 (Calibration Test 24) is indirectly affected because it applies to Assembly A-008 (Chromatography Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-008 includes the replaced component, thus the calibration test may need review.",
-        "cited_source_ids": [
-          "TEST-024"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-019",
-        "reason": "Test TEST-019 (Functional Test 19) is indirectly affected because it applies to Assembly A-015 (Particle Size Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-015 contains the affected component in its hierarchy, so the functional test may need re\u2011assessment.",
-        "cited_source_ids": [
-          "TEST-019"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-007",
-        "reason": "Test TEST-007 (Incoming Inspection Test 7) is indirectly affected because it applies to Assembly A-007 (Chromatography Analyzer Main Assembly) which is a parent assembly of the component being replaced. Change request CR-001 proposes replacing component COMP-001 (C-1001) with C-0018, so the inspection criteria may need revision for the new part. The test record therefore requires engineering review.",
-        "cited_source_ids": [
-          "TEST-007"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-021",
-        "reason": "Test TEST-021 (Environmental Test 21) is indirectly affected because it applies to Assembly A-014 (Particle Size Analyzer Main Assembly) that is a parent of the component targeted by change request CR-001. The request replaces component COMP-001 (C-1001) with C-0018, potentially altering environmental performance limits. Consequently, the environmental test scope should be re\u2011evaluated.",
-        "cited_source_ids": [
-          "TEST-021"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-023",
-        "reason": "Test TEST-023 (Functional Test 23) is indirectly affected because it applies to Assembly A-001 (Spectrometer Main Assembly) which is a parent assembly of the component slated for replacement. Change request CR-001 replaces COMP-001 (C-1001) with part number C-0018, which may impact functional behavior of the spectrometer. The functional test therefore needs review to ensure compliance with the new component.",
-        "cited_source_ids": [
-          "TEST-023"
-        ]
-      },
-      {
-        "record_type": "tests",
-        "record_id": "TEST-034",
-        "reason": "Test TEST-034 (Incoming Inspection Test 34) is affected because it applies to the capacitor component class, and change request CR-001 replaces component COMP-001 part C-1001 with part C-0018. Since the class of the replaced part is capacitor, the test must be reviewed for continued applicability.",
-        "cited_source_ids": [
-          "TEST-034"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-001",
-        "reason": "Document DOC-001 (Supplier Qualification 1) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2). Assembly A-010 contains the component C-1001 that is being replaced under CR-001, so the qualification document requires engineering review.",
-        "cited_source_ids": [
-          "DOC-001"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-015",
-        "reason": "Document DOC-015 (Supplier Qualification 15) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2). Assembly A-010 includes the component C-1001 targeted for replacement by CR-001, thus the document must be reviewed for relevance.",
-        "cited_source_ids": [
-          "DOC-015"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-019",
-        "reason": "Document DOC-019 (Assembly Instruction 19) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains component COMP-001 (C-1001) scheduled for replacement under Change Request CR-001. The assembly's bill of materials will change from C-1001 to C-0018, so the instruction must be reviewed for updated part references.",
-        "cited_source_ids": [
-          "DOC-019"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-025",
-        "reason": "Document DOC-025 (Assembly Instruction 25) is directly affected because it references Assembly A-010 (Chromatography Analyzer PCB 1-2) which includes the changed component COMP-001 (C-1001) per Change Request CR-001. The pending part substitution to C-0018 requires the instruction to be revised to reflect the new component.",
-        "cited_source_ids": [
-          "DOC-025"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-016",
-        "reason": "Document DOC-016 (Drawing 16) is directly affected because it is linked to Assembly A-016 (Particle Size Analyzer PCB 1-1) that uses component COMP-001 (C-1001) targeted for replacement in Change Request CR-001. The drawing must be examined to incorporate the replacement part number C-0018.",
-        "cited_source_ids": [
-          "DOC-016"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-010",
-        "reason": "Document DOC-010 (Service Manual 10) is directly affected because it is linked to Assembly A-017 (Particle Size Analyzer PCB 1-2) which directly uses component COMP-001 (C-1001) that is to be replaced under change request CR-001. The direct link requires the service manual to be reviewed for the part substitution.",
-        "cited_source_ids": [
-          "DOC-010"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-018",
-        "reason": "Document DOC-018 (Test Procedure 18) is indirectly affected (parent impact) because it is linked to Assembly A-008 (Chromatography Analyzer Module 1), which is a parent assembly containing a child assembly that directly incorporates component COMP-001 (C-1001) slated for replacement in CR-001. The parent\u2011level linkage mandates a review of the test procedure.",
-        "cited_source_ids": [
-          "DOC-018"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-022",
-        "reason": "Document DOC-022 (Drawing 22) is indirectly affected (parent impact) as it is linked to Assembly A-008 (Chromatography Analyzer Module 1). Since A-008 contains a child assembly that directly uses component COMP-001 (C-1001) being replaced per CR-001, the drawing must be examined for potential revisions.",
-        "cited_source_ids": [
-          "DOC-022"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-009",
-        "reason": "Document DOC-009 (Test Procedure 9) is indirectly affected by change request CR-001 because it is linked to Assembly A-002 (Spectrometer Module 1). Assembly A-002 contains the board that includes component COMP-001 (C-1001) which is slated for replacement with C-0018, so the test procedure may need engineering review. The link between the document and the assembly is documented in source DOC-009.",
-        "cited_source_ids": [
-          "DOC-009"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-003",
-        "reason": "Document DOC-003 (Drawing 3) is indirectly affected by change request CR-001 because it is linked to Assembly A-015 (Particle Size Analyzer Module 1). Assembly A-015 includes a board that uses component COMP-001 (C-1001) which will be replaced by C-0018, thus the drawing may require revision. The relationship is evidenced by source DOC-003.",
-        "cited_source_ids": [
-          "DOC-003"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-008",
-        "reason": "Document DOC-008 (Supplier Qualification 8) is indirectly affected by change request CR-001 because it is linked to Assembly A-015 (Particle Size Analyzer Module 1). The assembly contains the component COMP-001 (C-1001) being replaced with C-0018, so the supplier qualification may need to be reassessed. This linkage is recorded in source DOC-008.",
-        "cited_source_ids": [
-          "DOC-008"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-012",
-        "reason": "Document DOC-012 (Drawing 12) is indirectly affected because it is linked to Assembly A-015 (Particle Size Analyzer Module 1) as a parent assembly. Assembly A-015 contains component COMP-001 (C-1001) that is being replaced under Change Request CR-001 with part number C-0018, so the drawing must be reviewed for any required updates.",
-        "cited_source_ids": [
-          "DOC-012"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-023",
-        "reason": "Document DOC-023 (Drawing 23) is indirectly affected because it is linked to Assembly A-015 (Particle Size Analyzer Module 1) as a parent assembly. Since Assembly A-015 includes the component COMP-001 (C-1001) slated for replacement by part number C-0018 in Change Request CR-001, the drawing requires engineering review.",
-        "cited_source_ids": [
-          "DOC-023"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-013",
-        "reason": "Document DOC-013 (Service Manual 13) is indirectly affected because it is linked to Assembly A-007 (Chromatography Analyzer Main Assembly) as a parent assembly. Assembly A-007 incorporates component COMP-001 (C-1001) that will be replaced with part number C-0018 under Change Request CR-001, so the service manual should be examined for necessary revisions.",
-        "cited_source_ids": [
-          "DOC-013"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-021",
-        "reason": "Document DOC-021 (Drawing 21) is indirectly affected because it is linked to Assembly A-014 (Particle Size Analyzer Main Assembly) with impact type 'parent'. Assembly A-014 contains child assemblies that include component COMP-001 (C-1001), which is being replaced by C-0018 under change request CR-001, so the drawing may need revision. The linkage is recorded in evidence source DOC-021.",
-        "cited_source_ids": [
-          "DOC-021"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-007",
-        "reason": "Document DOC-007 (Assembly Instruction 7) is indirectly affected as it is linked to Assembly A-001 (Spectrometer Main Assembly) with impact type 'parent'. Assembly A-001 includes sub\u2011assemblies that use component COMP-001 (C-1001) slated for replacement by C-0018 in change request CR-001, thus the instruction set may require update. The relationship is documented in evidence source DOC-007.",
-        "cited_source_ids": [
-          "DOC-007"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-017",
-        "reason": "Document DOC-017 (Assembly Instruction 17) is indirectly affected because it is linked to Assembly A-001 (Spectrometer Main Assembly) with impact type 'parent'. The parent assembly contains child assemblies that house component COMP-001 (C-1001), which will be replaced with C-0018 per change request CR-001, so this instruction document should be reviewed. The linkage is captured in evidence source DOC-017.",
-        "cited_source_ids": [
-          "DOC-017"
-        ]
-      },
-      {
-        "record_type": "documents",
-        "record_id": "DOC-020",
-        "reason": "Document DOC-020 (Assembly Instruction 20) is indirectly affected because it is linked to Assembly A-001 (Spectrometer Main Assembly), which is a parent assembly that contains the component being replaced under change request CR-001 (COMP-001, part number C-1001, to be replaced by C-0018). The assembly instruction may need revision to reflect the part substitution, so engineering review is required.",
-        "cited_source_ids": [
-          "DOC-020"
-        ]
-      }
-    ],
-    "token_usage": {
-      "prompt_tokens": 26342,
-      "completion_tokens": 14989,
-      "total_tokens": 41331
-    }
-  },
-  "review_status": "pending",
-  "token_usage": {
-    "overall_explanation": {
-      "prompt_tokens": 712,
-      "completion_tokens": 614,
-      "total_tokens": 1326
+        "affected_documents": [
+            {
+                "doc_id": "DOC-001",
+                "title": "Supplier Qualification 1",
+                "type": "supplier_qualification",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-001",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-015",
+                "title": "Supplier Qualification 15",
+                "type": "supplier_qualification",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-015",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-019",
+                "title": "Assembly Instruction 19",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-019",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-025",
+                "title": "Assembly Instruction 25",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-010",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-025",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-010"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-016",
+                "title": "Drawing 16",
+                "type": "drawing",
+                "linked_assembly_id": "A-016",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-016",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-016"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-010",
+                "title": "Service Manual 10",
+                "type": "service_manual",
+                "linked_assembly_id": "A-017",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-010",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-017"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-018",
+                "title": "Test Procedure 18",
+                "type": "test_procedure",
+                "linked_assembly_id": "A-008",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-018",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-008"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-022",
+                "title": "Drawing 22",
+                "type": "drawing",
+                "linked_assembly_id": "A-008",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-022",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-008"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-009",
+                "title": "Test Procedure 9",
+                "type": "test_procedure",
+                "linked_assembly_id": "A-002",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-009",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-002"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-003",
+                "title": "Drawing 3",
+                "type": "drawing",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-003",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-015"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-008",
+                "title": "Supplier Qualification 8",
+                "type": "supplier_qualification",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-008",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-015"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-012",
+                "title": "Drawing 12",
+                "type": "drawing",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-012",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-015"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-023",
+                "title": "Drawing 23",
+                "type": "drawing",
+                "linked_assembly_id": "A-015",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-023",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-015"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-013",
+                "title": "Service Manual 13",
+                "type": "service_manual",
+                "linked_assembly_id": "A-007",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-013",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-007"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-021",
+                "title": "Drawing 21",
+                "type": "drawing",
+                "linked_assembly_id": "A-014",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-021",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-014"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-007",
+                "title": "Assembly Instruction 7",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-001",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-007",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-001"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-017",
+                "title": "Assembly Instruction 17",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-001",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-017",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-001"
+                    }
+                ]
+            },
+            {
+                "doc_id": "DOC-020",
+                "title": "Assembly Instruction 20",
+                "type": "assembly_instruction",
+                "linked_assembly_id": "A-001",
+                "linked_component_class": "",
+                "evidence": [
+                    {
+                        "source_type": "document",
+                        "source_id": "DOC-020",
+                        "relationship": "linked_to_assembly",
+                        "assembly_id": "A-001"
+                    }
+                ]
+            }
+        ]
+    },
+    "explanation": {
+        "executive_summary": "Replacing part C-1001 with C-0018 will affect 12 assemblies (6 direct, 6 parent), 3 end‑products, 19 test procedures, and 18 documentation items.",
+        "change_overview": "The proposed change replaces the capacitor identified as C-1001 (Supplier‑A) with a new capacitor part number C-0018 on every board where the original part is currently used.",
+        "assembly_analysis": "A total of 12 assemblies are impacted. Six assemblies contain C-1001 directly and will require the part substitution. The other six assemblies are parent assemblies that incorporate the directly affected boards, so they are indirectly impacted and may need revised bills of materials or updated build instructions.",
+        "product_analysis": "Three finished products that incorporate the affected assemblies will be impacted. These products will inherit the changes made to both the direct and parent assemblies.",
+        "test_analysis": "Nineteen test procedures are linked to the changed assemblies. The distribution by category is: electrical (3), functional (4), calibration (4), incoming inspection (6), and environmental (2). Each of these test sets may need re‑execution or revision to validate the new capacitor.",
+        "document_analysis": "Eighteen documents reference the affected parts. The affected document types are: supplier qualification (3), assembly instruction (5), drawing (6), service manual (2), and test procedure (2). These documents will likely require updates to reflect the new part number and any associated specification changes.",
+        "limitations": [
+            "No specific assembly, product, test, or document identifiers are provided.",
+            "The engineering rules engine does not assess electrical or mechanical compatibility of C-0018 with existing circuitry.",
+            "No information on performance differences, reliability data, or supplier qualification status for C-0018 is included.",
+            "Impact on downstream logistics, inventory, or cost is not evaluated.",
+            "The analysis does not include any risk assessment or failure mode impact."
+        ],
+        "engineer_review_required": true,
+        "token_usage": {
+            "prompt_tokens": 712,
+            "completion_tokens": 614,
+            "total_tokens": 1326
+        }
     },
     "item_explanations": {
-      "prompt_tokens": 26342,
-      "completion_tokens": 14989,
-      "total_tokens": 41331
+        "total_items": 52,
+        "total_batches": 18,
+        "explanations": [
+            {
+                "record_type": "assemblies",
+                "record_id": "A-003",
+                "reason": "Assembly A-003 (Spectrometer PCB 1-1) is directly affected because BOM-0014 lists component COMP-001 (C-1001) as a part of the assembly. Change request CR-001 calls for replacing C-1001 with part number C-0018, so BOM-0014 must be reviewed and updated.",
+                "cited_source_ids": [
+                    "BOM-0014"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-004",
+                "reason": "Assembly A-004 (Spectrometer PCB 1-2) is directly affected because BOM-0028 records component COMP-001 (C-1001) in that assembly. The replacement specified in CR-001 (C-0018) requires the BOM line to be revised and engineering approval obtained.",
+                "cited_source_ids": [
+                    "BOM-0028"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-009",
+                "reason": "Assembly A-009 (Chromatography Analyzer PCB 1-1) is directly affected because BOM-0060 includes component COMP-001 (C-1001). Under CR-001 the part must be swapped to C-0018, triggering a review of BOM-0060.",
+                "cited_source_ids": [
+                    "BOM-0060"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-010",
+                "reason": "Assembly A-010 (Chromatography Analyzer PCB 1-2) is directly affected because BOM-0074 lists COMP-001 (C-1001) as a component (ref designator C3, quantity 2). Change request CR-001 replaces C-1001 with C-0018, therefore BOM-0074 requires engineering review.",
+                "cited_source_ids": [
+                    "BOM-0074"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-016",
+                "reason": "Assembly A-016 (Particle Size Analyzer PCB 1-1) is directly affected because BOM-0115 records COMP-001 (C-1001) as a component (ref designator C3, quantity 3). Change request CR-001 replaces C-1001 with C-0018, so BOM-0115 must be reviewed for compliance.",
+                "cited_source_ids": [
+                    "BOM-0115"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-017",
+                "reason": "Assembly A-017 (Particle Size Analyzer PCB 1-2) is directly affected because BOM-0131 includes COMP-001 (C-1001) as a component (ref designator C3, quantity 2). Change request CR-001 proposes replacing C-1001 with C-0018, making BOM-0131 subject to engineering review.",
+                "cited_source_ids": [
+                    "BOM-0131"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-008",
+                "reason": "Assembly A-008 (Chromatography Analyzer Module 1) is indirectly impacted by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. The assembly contains child assemblies A-010 (Chromatography Analyzer PCB 1-2) and A-009 (Chromatography Analyzer PCB 1-1) that directly include the replaced component, as shown by the parent_child relationships in the evidence. Consequently, the parent assembly requires engineering review of the propagated change.",
+                "cited_source_ids": [
+                    "A-010",
+                    "A-009"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-002",
+                "reason": "Assembly A-002 (Spectrometer Module 1) is indirectly affected by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. Its child assemblies A-003 (Spectrometer PCB 1-1) and A-004 (Spectrometer PCB 1-2) are the direct locations of the replaced component, as indicated by the parent_child links in the evidence. The parent assembly therefore requires an engineering impact assessment.",
+                "cited_source_ids": [
+                    "A-003",
+                    "A-004"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-015",
+                "reason": "Assembly A-015 (Particle Size Analyzer Module 1) is indirectly impacted by change request CR-001, which replaces component COMP-001 (C-1001) with C-0018. Its child assemblies A-017 (Particle Size Analyzer PCB 1-2) and A-016 (Particle Size Analyzer PCB 1-1) host the component being replaced, as documented by the parent_child relationships in the evidence. As a result, the parent assembly must be reviewed for the propagated change.",
+                "cited_source_ids": [
+                    "A-017",
+                    "A-016"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-007",
+                "reason": "Assembly A-007 (Chromatography Analyzer Main Assembly) is indirectly affected because its child assembly A-008 (Chromatography Analyzer Module 1) contains component COMP-001 (C-1001) that change request CR-001 proposes to replace with part number C-0018. The parent‑child link is recorded in source A-008, so the main assembly requires engineering impact assessment.",
+                "cited_source_ids": [
+                    "A-008"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-014",
+                "reason": "Assembly A-014 (Particle Size Analyzer Main Assembly) is indirectly affected because its child assembly A-015 (Particle Size Analyzer Module 1) includes component COMP-001 (C-1001) targeted for replacement by change request CR-001 with part number C-0018. The relationship is documented in source A-015, triggering a review of the parent assembly.",
+                "cited_source_ids": [
+                    "A-015"
+                ]
+            },
+            {
+                "record_type": "assemblies",
+                "record_id": "A-001",
+                "reason": "Assembly A-001 (Spectrometer Main Assembly) is indirectly affected because its child assembly A-002 (Spectrometer Module 1) houses component COMP-001 (C-1001) slated for replacement under change request CR-001 with part number C-0018. Evidence A-002 confirms the hierarchy, requiring impact analysis of the main assembly.",
+                "cited_source_ids": [
+                    "A-002"
+                ]
+            },
+            {
+                "record_type": "products",
+                "record_id": "P-001",
+                "reason": "Product P-001 (Spectrometer) is indirectly affected because it contains assemblies A-003, A-004, A-002, and A-001, each of which includes the component targeted by change request CR-001 (COMP-001, part number C-1001). The request to replace C-1001 with C-0018 therefore propagates to these assemblies and requires product‑level engineering review.",
+                "cited_source_ids": [
+                    "A-003",
+                    "A-004",
+                    "A-002",
+                    "A-001"
+                ]
+            },
+            {
+                "record_type": "products",
+                "record_id": "P-002",
+                "reason": "Product P-002 (Chromatography Analyzer) is indirectly affected because it comprises assemblies A-009, A-010, A-008, and A-007, which are linked to the component specified in change request CR-001 (COMP-001, part number C-1001). Replacing C-1001 with C-0018 propagates through these assemblies, so the product configuration must be reviewed.",
+                "cited_source_ids": [
+                    "A-009",
+                    "A-010",
+                    "A-008",
+                    "A-007"
+                ]
+            },
+            {
+                "record_type": "products",
+                "record_id": "P-003",
+                "reason": "Product P-003 (Particle Size Analyzer) is indirectly affected because it includes assemblies A-016, A-017, A-015, and A-014, each of which references the component addressed by change request CR-001 (COMP-001, part number C-1001). The proposed substitution of C-1001 with C-0018 therefore impacts these assemblies and the overall product, requiring engineering assessment.",
+                "cited_source_ids": [
+                    "A-016",
+                    "A-017",
+                    "A-015",
+                    "A-014"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-005",
+                "reason": "Test TEST-005 (Electrical Test 5) is directly affected because it applies to Assembly A-003 (Spectrometer PCB 1-1), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018. The test must be reviewed to ensure it remains valid after the component replacement.",
+                "cited_source_ids": [
+                    "TEST-005"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-011",
+                "reason": "Test TEST-011 (Functional Test 11) is directly affected because it applies to Assembly A-003 (Spectrometer PCB 1-1), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018. Consequently, the functional test requires engineering review for any impact of the new component.",
+                "cited_source_ids": [
+                    "TEST-011"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-008",
+                "reason": "Test TEST-008 (Calibration Test 8) is directly affected because it applies to Assembly A-004 (Spectrometer PCB 1-2), which is directly impacted by change request CR-001 that replaces component COMP-001 (C-1001) with part number C-0018 on every board. The calibration test therefore needs review to verify suitability after the component change.",
+                "cited_source_ids": [
+                    "TEST-008"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-015",
+                "reason": "Test TEST-015 (Incoming Inspection Test 15) is directly affected because it applies to Assembly A-004 (Spectrometer PCB 1-2), which contains component COMP-001 (C-1001) that change request CR-001 proposes to replace with part number C-0018. The test validates that assembly, so its procedure and acceptance criteria must be reviewed for the component substitution.",
+                "cited_source_ids": [
+                    "TEST-015"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-006",
+                "reason": "Test TEST-006 (Calibration Test 6) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1), which includes component COMP-001 (C-1001) slated for replacement under change request CR-001 with part number C-0018. Calibration of the assembly may be impacted by the new component, requiring reassessment of test parameters.",
+                "cited_source_ids": [
+                    "TEST-006"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-010",
+                "reason": "Test TEST-010 (Electrical Test 10) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1), which contains component COMP-001 (C-1001) that CR-001 intends to replace with part number C-0018. Electrical validation must be revisited to confirm the replacement part meets the required performance.",
+                "cited_source_ids": [
+                    "TEST-010"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-017",
+                "reason": "Test TEST-017 (Calibration Test 17) is directly affected because it applies to Assembly A-009 (Chromatography Analyzer PCB 1-1) that contains component COMP-001 (C-1001) slated for replacement by C-0018 under change request CR-001. The test must be reviewed or re‑executed to verify performance with the new component.",
+                "cited_source_ids": [
+                    "TEST-017"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-002",
+                "reason": "Test TEST-002 (Functional Test 2) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2) that includes component COMP-001 (C-1001) which CR-001 proposes to replace with C-0018. The functional verification must be reassessed for the revised part.",
+                "cited_source_ids": [
+                    "TEST-002"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-004",
+                "reason": "Test TEST-004 (Incoming Inspection Test 4) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains the soon‑to‑be‑replaced component COMP-001 (C-1001) per change request CR-001. Incoming inspection criteria should be updated to reflect the new component C-0018.",
+                "cited_source_ids": [
+                    "TEST-004"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-014",
+                "reason": "Test TEST-014 (Incoming Inspection Test 14) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2), which includes component COMP-001 (C-1001) that Change Request CR-001 intends to replace with part number C-0018. The incoming inspection specifications may need to be updated to reflect the new component.",
+                "cited_source_ids": [
+                    "TEST-014"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-016",
+                "reason": "Test TEST-016 (Incoming Inspection Test 16) is directly affected because it applies to Assembly A-010 (Chromatography Analyzer PCB 1-2), which contains component COMP-001 (C-1001) targeted for replacement by Change Request CR-001 with part number C-0018. Accordingly, the inspection criteria should be reviewed for compatibility with the replacement part.",
+                "cited_source_ids": [
+                    "TEST-016"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-003",
+                "reason": "Test TEST-003 (Environmental Test 3) is indirectly affected (parent impact) because it applies to Assembly A-008 (Chromatography Analyzer Module 1), which is a parent of the PCB that directly contains component COMP-001 (C-1001) slated for replacement under Change Request CR-001. The component substitution may influence the environmental performance of the parent module, requiring a review of the test requirements.",
+                "cited_source_ids": [
+                    "TEST-003"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-009",
+                "reason": "Test TEST-009 (Electrical Test 9) is indirectly affected because it applies to Assembly A-008 (Chromatography Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-008 contains that component downstream, so the electrical test may require re‑evaluation.",
+                "cited_source_ids": [
+                    "TEST-009"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-024",
+                "reason": "Test TEST-024 (Calibration Test 24) is indirectly affected because it applies to Assembly A-008 (Chromatography Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-008 includes the replaced component, thus the calibration test may need review.",
+                "cited_source_ids": [
+                    "TEST-024"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-019",
+                "reason": "Test TEST-019 (Functional Test 19) is indirectly affected because it applies to Assembly A-015 (Particle Size Analyzer Module 1) with impact type \"parent\". Change request CR-001 replaces component COMP-001 (C-1001) with C-0018, and Assembly A-015 contains the affected component in its hierarchy, so the functional test may need re‑assessment.",
+                "cited_source_ids": [
+                    "TEST-019"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-007",
+                "reason": "Test TEST-007 (Incoming Inspection Test 7) is indirectly affected because it applies to Assembly A-007 (Chromatography Analyzer Main Assembly) which is a parent assembly of the component being replaced. Change request CR-001 proposes replacing component COMP-001 (C-1001) with C-0018, so the inspection criteria may need revision for the new part. The test record therefore requires engineering review.",
+                "cited_source_ids": [
+                    "TEST-007"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-021",
+                "reason": "Test TEST-021 (Environmental Test 21) is indirectly affected because it applies to Assembly A-014 (Particle Size Analyzer Main Assembly) that is a parent of the component targeted by change request CR-001. The request replaces component COMP-001 (C-1001) with C-0018, potentially altering environmental performance limits. Consequently, the environmental test scope should be re‑evaluated.",
+                "cited_source_ids": [
+                    "TEST-021"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-023",
+                "reason": "Test TEST-023 (Functional Test 23) is indirectly affected because it applies to Assembly A-001 (Spectrometer Main Assembly) which is a parent assembly of the component slated for replacement. Change request CR-001 replaces COMP-001 (C-1001) with part number C-0018, which may impact functional behavior of the spectrometer. The functional test therefore needs review to ensure compliance with the new component.",
+                "cited_source_ids": [
+                    "TEST-023"
+                ]
+            },
+            {
+                "record_type": "tests",
+                "record_id": "TEST-034",
+                "reason": "Test TEST-034 (Incoming Inspection Test 34) is affected because it applies to the capacitor component class, and change request CR-001 replaces component COMP-001 part C-1001 with part C-0018. Since the class of the replaced part is capacitor, the test must be reviewed for continued applicability.",
+                "cited_source_ids": [
+                    "TEST-034"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-001",
+                "reason": "Document DOC-001 (Supplier Qualification 1) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2). Assembly A-010 contains the component C-1001 that is being replaced under CR-001, so the qualification document requires engineering review.",
+                "cited_source_ids": [
+                    "DOC-001"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-015",
+                "reason": "Document DOC-015 (Supplier Qualification 15) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2). Assembly A-010 includes the component C-1001 targeted for replacement by CR-001, thus the document must be reviewed for relevance.",
+                "cited_source_ids": [
+                    "DOC-015"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-019",
+                "reason": "Document DOC-019 (Assembly Instruction 19) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains component COMP-001 (C-1001) scheduled for replacement under Change Request CR-001. The assembly's bill of materials will change from C-1001 to C-0018, so the instruction must be reviewed for updated part references.",
+                "cited_source_ids": [
+                    "DOC-019"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-025",
+                "reason": "Document DOC-025 (Assembly Instruction 25) is directly affected because it references Assembly A-010 (Chromatography Analyzer PCB 1-2) which includes the changed component COMP-001 (C-1001) per Change Request CR-001. The pending part substitution to C-0018 requires the instruction to be revised to reflect the new component.",
+                "cited_source_ids": [
+                    "DOC-025"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-016",
+                "reason": "Document DOC-016 (Drawing 16) is directly affected because it is linked to Assembly A-016 (Particle Size Analyzer PCB 1-1) that uses component COMP-001 (C-1001) targeted for replacement in Change Request CR-001. The drawing must be examined to incorporate the replacement part number C-0018.",
+                "cited_source_ids": [
+                    "DOC-016"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-010",
+                "reason": "Document DOC-010 (Service Manual 10) is directly affected because it is linked to Assembly A-017 (Particle Size Analyzer PCB 1-2) which directly uses component COMP-001 (C-1001) that is to be replaced under change request CR-001. The direct link requires the service manual to be reviewed for the part substitution.",
+                "cited_source_ids": [
+                    "DOC-010"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-018",
+                "reason": "Document DOC-018 (Test Procedure 18) is indirectly affected (parent impact) because it is linked to Assembly A-008 (Chromatography Analyzer Module 1), which is a parent assembly containing a child assembly that directly incorporates component COMP-001 (C-1001) slated for replacement in CR-001. The parent‑level linkage mandates a review of the test procedure.",
+                "cited_source_ids": [
+                    "DOC-018"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-022",
+                "reason": "Document DOC-022 (Drawing 22) is indirectly affected (parent impact) as it is linked to Assembly A-008 (Chromatography Analyzer Module 1). Since A-008 contains a child assembly that directly uses component COMP-001 (C-1001) being replaced per CR-001, the drawing must be examined for potential revisions.",
+                "cited_source_ids": [
+                    "DOC-022"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-009",
+                "reason": "Document DOC-009 (Test Procedure 9) is indirectly affected by change request CR-001 because it is linked to Assembly A-002 (Spectrometer Module 1). Assembly A-002 contains the board that includes component COMP-001 (C-1001) which is slated for replacement with C-0018, so the test procedure may need engineering review. The link between the document and the assembly is documented in source DOC-009.",
+                "cited_source_ids": [
+                    "DOC-009"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-003",
+                "reason": "Document DOC-003 (Drawing 3) is indirectly affected by change request CR-001 because it is linked to Assembly A-015 (Particle Size Analyzer Module 1). Assembly A-015 includes a board that uses component COMP-001 (C-1001) which will be replaced by C-0018, thus the drawing may require revision. The relationship is evidenced by source DOC-003.",
+                "cited_source_ids": [
+                    "DOC-003"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-008",
+                "reason": "Document DOC-008 (Supplier Qualification 8) is indirectly affected by change request CR-001 because it is linked to Assembly A-015 (Particle Size Analyzer Module 1). The assembly contains the component COMP-001 (C-1001) being replaced with C-0018, so the supplier qualification may need to be reassessed. This linkage is recorded in source DOC-008.",
+                "cited_source_ids": [
+                    "DOC-008"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-012",
+                "reason": "Document DOC-012 (Drawing 12) is indirectly affected because it is linked to Assembly A-015 (Particle Size Analyzer Module 1) as a parent assembly. Assembly A-015 contains component COMP-001 (C-1001) that is being replaced under Change Request CR-001 with part number C-0018, so the drawing must be reviewed for any required updates.",
+                "cited_source_ids": [
+                    "DOC-012"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-023",
+                "reason": "Document DOC-023 (Drawing 23) is indirectly affected because it is linked to Assembly A-015 (Particle Size Analyzer Module 1) as a parent assembly. Since Assembly A-015 includes the component COMP-001 (C-1001) slated for replacement by part number C-0018 in Change Request CR-001, the drawing requires engineering review.",
+                "cited_source_ids": [
+                    "DOC-023"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-013",
+                "reason": "Document DOC-013 (Service Manual 13) is indirectly affected because it is linked to Assembly A-007 (Chromatography Analyzer Main Assembly) as a parent assembly. Assembly A-007 incorporates component COMP-001 (C-1001) that will be replaced with part number C-0018 under Change Request CR-001, so the service manual should be examined for necessary revisions.",
+                "cited_source_ids": [
+                    "DOC-013"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-021",
+                "reason": "Document DOC-021 (Drawing 21) is indirectly affected because it is linked to Assembly A-014 (Particle Size Analyzer Main Assembly) with impact type 'parent'. Assembly A-014 contains child assemblies that include component COMP-001 (C-1001), which is being replaced by C-0018 under change request CR-001, so the drawing may need revision. The linkage is recorded in evidence source DOC-021.",
+                "cited_source_ids": [
+                    "DOC-021"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-007",
+                "reason": "Document DOC-007 (Assembly Instruction 7) is indirectly affected as it is linked to Assembly A-001 (Spectrometer Main Assembly) with impact type 'parent'. Assembly A-001 includes sub‑assemblies that use component COMP-001 (C-1001) slated for replacement by C-0018 in change request CR-001, thus the instruction set may require update. The relationship is documented in evidence source DOC-007.",
+                "cited_source_ids": [
+                    "DOC-007"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-017",
+                "reason": "Document DOC-017 (Assembly Instruction 17) is indirectly affected because it is linked to Assembly A-001 (Spectrometer Main Assembly) with impact type 'parent'. The parent assembly contains child assemblies that house component COMP-001 (C-1001), which will be replaced with C-0018 per change request CR-001, so this instruction document should be reviewed. The linkage is captured in evidence source DOC-017.",
+                "cited_source_ids": [
+                    "DOC-017"
+                ]
+            },
+            {
+                "record_type": "documents",
+                "record_id": "DOC-020",
+                "reason": "Document DOC-020 (Assembly Instruction 20) is indirectly affected because it is linked to Assembly A-001 (Spectrometer Main Assembly), which is a parent assembly that contains the component being replaced under change request CR-001 (COMP-001, part number C-1001, to be replaced by C-0018). The assembly instruction may need revision to reflect the part substitution, so engineering review is required.",
+                "cited_source_ids": [
+                    "DOC-020"
+                ]
+            }
+        ],
+        "token_usage": {
+            "prompt_tokens": 26342,
+            "completion_tokens": 14989,
+            "total_tokens": 41331
+        }
+    },
+    "review_status": "in_review",
+    "token_usage": {
+        "overall_explanation": {
+            "prompt_tokens": 712,
+            "completion_tokens": 614,
+            "total_tokens": 1326
+        },
+        "item_explanations": {
+            "prompt_tokens": 26342,
+            "completion_tokens": 14989,
+            "total_tokens": 41331
+        },
+        "engineering_suggestions": {
+            "prompt_tokens": 4261,
+            "completion_tokens": 2456,
+            "total_tokens": 6717
+        }
     },
     "engineering_suggestions": {
-      "prompt_tokens": 4261,
-      "completion_tokens": 2456,
-      "total_tokens": 6717
+        "total_suggestions": 5,
+        "suggestions": [
+            {
+                "title": "Update BOM entries for replaced capacitor",
+                "action": "Replace part number C-1001 with C-0018 in all listed BOM lines",
+                "reason": "Ensures BOM reflects the component substitution",
+                "priority": "high",
+                "related_record_ids": [
+                    "BOM-0014",
+                    "BOM-0028",
+                    "BOM-0060",
+                    "BOM-0074",
+                    "BOM-0115",
+                    "BOM-0131"
+                ]
+            },
+            {
+                "title": "Revise affected documentation for component change",
+                "action": "Update affected documentation to reflect the new capacitor",
+                "reason": "Maintains documentation accuracy after part change",
+                "priority": "medium",
+                "related_record_ids": [
+                    "DOC-019",
+                    "DOC-025",
+                    "DOC-016",
+                    "DOC-010",
+                    "DOC-022",
+                    "DOC-003",
+                    "DOC-012",
+                    "DOC-023",
+                    "DOC-013",
+                    "DOC-021",
+                    "DOC-007",
+                    "DOC-017",
+                    "DOC-020"
+                ]
+            },
+            {
+                "title": "Review test procedures linked to impacted assemblies",
+                "action": "Confirm test procedures accurately describe steps for assemblies using the new capacitor",
+                "reason": "Ensures procedures match the revised component",
+                "priority": "medium",
+                "related_record_ids": [
+                    "DOC-018",
+                    "DOC-009"
+                ]
+            },
+            {
+                "title": "Assess test coverage for all affected assemblies",
+                "action": "Perform a coverage review of electrical, functional, calibration, and inspection tests for impacted assemblies",
+                "reason": "Identifies any gaps in testing after the change",
+                "priority": "high",
+                "related_record_ids": [
+                    "TEST-005",
+                    "TEST-011",
+                    "TEST-008",
+                    "TEST-015",
+                    "TEST-006",
+                    "TEST-010",
+                    "TEST-017",
+                    "TEST-002",
+                    "TEST-004",
+                    "TEST-014",
+                    "TEST-016",
+                    "TEST-003",
+                    "TEST-009",
+                    "TEST-024",
+                    "TEST-019",
+                    "TEST-007",
+                    "TEST-021",
+                    "TEST-023",
+                    "TEST-034"
+                ]
+            },
+            {
+                "title": "Validate supplier qualification records for new part",
+                "action": "Verify supplier qualification files are current and complete for the capacitor supplier",
+                "reason": "Confirms supplier meets qualification requirements for the part",
+                "priority": "medium",
+                "related_record_ids": [
+                    "DOC-001",
+                    "DOC-015",
+                    "DOC-008"
+                ]
+            }
+        ],
+        "token_usage": {
+            "prompt_tokens": 4261,
+            "completion_tokens": 2456,
+            "total_tokens": 6717
+        }
+    },
+    "approvals": {
+        "items": {
+            "assemblies:A-003": {
+                "record_type": "assemblies",
+                "record_id": "A-003",
+                "name": "A-003",
+                "source_evidence_ids": [
+                    "BOM-0014"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-004": {
+                "record_type": "assemblies",
+                "record_id": "A-004",
+                "name": "A-004",
+                "source_evidence_ids": [
+                    "BOM-0028"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-009": {
+                "record_type": "assemblies",
+                "record_id": "A-009",
+                "name": "A-009",
+                "source_evidence_ids": [
+                    "BOM-0060"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-010": {
+                "record_type": "assemblies",
+                "record_id": "A-010",
+                "name": "A-010",
+                "source_evidence_ids": [
+                    "BOM-0074"
+                ],
+                "status": "Approved",
+                "engineer_name": "shlok",
+                "comments": "try testing this component again",
+                "updated_at": "2026-12-28T03:11:14.943365+00:00"
+            },
+            "assemblies:A-016": {
+                "record_type": "assemblies",
+                "record_id": "A-016",
+                "name": "A-016",
+                "source_evidence_ids": [
+                    "BOM-0115"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-017": {
+                "record_type": "assemblies",
+                "record_id": "A-017",
+                "name": "A-017",
+                "source_evidence_ids": [
+                    "BOM-0131"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-008": {
+                "record_type": "assemblies",
+                "record_id": "A-008",
+                "name": "A-008",
+                "source_evidence_ids": [
+                    "A-010",
+                    "A-009"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-002": {
+                "record_type": "assemblies",
+                "record_id": "A-002",
+                "name": "A-002",
+                "source_evidence_ids": [
+                    "A-003",
+                    "A-004"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-015": {
+                "record_type": "assemblies",
+                "record_id": "A-015",
+                "name": "A-015",
+                "source_evidence_ids": [
+                    "A-017",
+                    "A-016"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-007": {
+                "record_type": "assemblies",
+                "record_id": "A-007",
+                "name": "A-007",
+                "source_evidence_ids": [
+                    "A-008"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-014": {
+                "record_type": "assemblies",
+                "record_id": "A-014",
+                "name": "A-014",
+                "source_evidence_ids": [
+                    "A-015"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-001": {
+                "record_type": "assemblies",
+                "record_id": "A-001",
+                "name": "A-001",
+                "source_evidence_ids": [
+                    "A-002"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "products:P-001": {
+                "record_type": "products",
+                "record_id": "P-001",
+                "name": "Spectrometer",
+                "source_evidence_ids": [
+                    "A-003",
+                    "A-004",
+                    "A-002",
+                    "A-001"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "products:P-002": {
+                "record_type": "products",
+                "record_id": "P-002",
+                "name": "Chromatography Analyzer",
+                "source_evidence_ids": [
+                    "A-009",
+                    "A-010",
+                    "A-008",
+                    "A-007"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "products:P-003": {
+                "record_type": "products",
+                "record_id": "P-003",
+                "name": "Particle Size Analyzer",
+                "source_evidence_ids": [
+                    "A-016",
+                    "A-017",
+                    "A-015",
+                    "A-014"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-005": {
+                "record_type": "tests",
+                "record_id": "TEST-005",
+                "name": "Electrical Test 5",
+                "source_evidence_ids": [
+                    "TEST-005"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-011": {
+                "record_type": "tests",
+                "record_id": "TEST-011",
+                "name": "Functional Test 11",
+                "source_evidence_ids": [
+                    "TEST-011"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-008": {
+                "record_type": "tests",
+                "record_id": "TEST-008",
+                "name": "Calibration Test 8",
+                "source_evidence_ids": [
+                    "TEST-008"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-015": {
+                "record_type": "tests",
+                "record_id": "TEST-015",
+                "name": "Incoming Inspection Test 15",
+                "source_evidence_ids": [
+                    "TEST-015"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-006": {
+                "record_type": "tests",
+                "record_id": "TEST-006",
+                "name": "Calibration Test 6",
+                "source_evidence_ids": [
+                    "TEST-006"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-010": {
+                "record_type": "tests",
+                "record_id": "TEST-010",
+                "name": "Electrical Test 10",
+                "source_evidence_ids": [
+                    "TEST-010"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-017": {
+                "record_type": "tests",
+                "record_id": "TEST-017",
+                "name": "Calibration Test 17",
+                "source_evidence_ids": [
+                    "TEST-017"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-002": {
+                "record_type": "tests",
+                "record_id": "TEST-002",
+                "name": "Functional Test 2",
+                "source_evidence_ids": [
+                    "TEST-002"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-004": {
+                "record_type": "tests",
+                "record_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "source_evidence_ids": [
+                    "TEST-004"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-014": {
+                "record_type": "tests",
+                "record_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "source_evidence_ids": [
+                    "TEST-014"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-016": {
+                "record_type": "tests",
+                "record_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "source_evidence_ids": [
+                    "TEST-016"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-003": {
+                "record_type": "tests",
+                "record_id": "TEST-003",
+                "name": "Environmental Test 3",
+                "source_evidence_ids": [
+                    "TEST-003"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-009": {
+                "record_type": "tests",
+                "record_id": "TEST-009",
+                "name": "Electrical Test 9",
+                "source_evidence_ids": [
+                    "TEST-009"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-024": {
+                "record_type": "tests",
+                "record_id": "TEST-024",
+                "name": "Calibration Test 24",
+                "source_evidence_ids": [
+                    "TEST-024"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-019": {
+                "record_type": "tests",
+                "record_id": "TEST-019",
+                "name": "Functional Test 19",
+                "source_evidence_ids": [
+                    "TEST-019"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-007": {
+                "record_type": "tests",
+                "record_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "source_evidence_ids": [
+                    "TEST-007"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-021": {
+                "record_type": "tests",
+                "record_id": "TEST-021",
+                "name": "Environmental Test 21",
+                "source_evidence_ids": [
+                    "TEST-021"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-023": {
+                "record_type": "tests",
+                "record_id": "TEST-023",
+                "name": "Functional Test 23",
+                "source_evidence_ids": [
+                    "TEST-023"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-034": {
+                "record_type": "tests",
+                "record_id": "TEST-034",
+                "name": "Incoming Inspection Test 34",
+                "source_evidence_ids": [
+                    "TEST-034"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-001": {
+                "record_type": "documents",
+                "record_id": "DOC-001",
+                "name": "Supplier Qualification 1",
+                "source_evidence_ids": [
+                    "DOC-001"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-015": {
+                "record_type": "documents",
+                "record_id": "DOC-015",
+                "name": "Supplier Qualification 15",
+                "source_evidence_ids": [
+                    "DOC-015"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-019": {
+                "record_type": "documents",
+                "record_id": "DOC-019",
+                "name": "Assembly Instruction 19",
+                "source_evidence_ids": [
+                    "DOC-019"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-025": {
+                "record_type": "documents",
+                "record_id": "DOC-025",
+                "name": "Assembly Instruction 25",
+                "source_evidence_ids": [
+                    "DOC-025"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-016": {
+                "record_type": "documents",
+                "record_id": "DOC-016",
+                "name": "Drawing 16",
+                "source_evidence_ids": [
+                    "DOC-016"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-010": {
+                "record_type": "documents",
+                "record_id": "DOC-010",
+                "name": "Service Manual 10",
+                "source_evidence_ids": [
+                    "DOC-010"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-018": {
+                "record_type": "documents",
+                "record_id": "DOC-018",
+                "name": "Test Procedure 18",
+                "source_evidence_ids": [
+                    "DOC-018"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-022": {
+                "record_type": "documents",
+                "record_id": "DOC-022",
+                "name": "Drawing 22",
+                "source_evidence_ids": [
+                    "DOC-022"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-009": {
+                "record_type": "documents",
+                "record_id": "DOC-009",
+                "name": "Test Procedure 9",
+                "source_evidence_ids": [
+                    "DOC-009"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-003": {
+                "record_type": "documents",
+                "record_id": "DOC-003",
+                "name": "Drawing 3",
+                "source_evidence_ids": [
+                    "DOC-003"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-008": {
+                "record_type": "documents",
+                "record_id": "DOC-008",
+                "name": "Supplier Qualification 8",
+                "source_evidence_ids": [
+                    "DOC-008"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-012": {
+                "record_type": "documents",
+                "record_id": "DOC-012",
+                "name": "Drawing 12",
+                "source_evidence_ids": [
+                    "DOC-012"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-023": {
+                "record_type": "documents",
+                "record_id": "DOC-023",
+                "name": "Drawing 23",
+                "source_evidence_ids": [
+                    "DOC-023"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-013": {
+                "record_type": "documents",
+                "record_id": "DOC-013",
+                "name": "Service Manual 13",
+                "source_evidence_ids": [
+                    "DOC-013"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-021": {
+                "record_type": "documents",
+                "record_id": "DOC-021",
+                "name": "Drawing 21",
+                "source_evidence_ids": [
+                    "DOC-021"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-007": {
+                "record_type": "documents",
+                "record_id": "DOC-007",
+                "name": "Assembly Instruction 7",
+                "source_evidence_ids": [
+                    "DOC-007"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-017": {
+                "record_type": "documents",
+                "record_id": "DOC-017",
+                "name": "Assembly Instruction 17",
+                "source_evidence_ids": [
+                    "DOC-017"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-020": {
+                "record_type": "documents",
+                "record_id": "DOC-020",
+                "name": "Assembly Instruction 20",
+                "source_evidence_ids": [
+                    "DOC-020"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            }
+        },
+        "history": [
+            {
+                "history_id": 1,
+                "request_id": "CR-001",
+                "record_type": "assemblies",
+                "record_id": "A-010",
+                "previous_status": "Pending",
+                "decision": "Approved",
+                "engineer_name": "shlok",
+                "comments": "try testing this component again",
+                "timestamp": "2026-12-28T03:11:05.170534+00:00"
+            },
+            {
+                "history_id": 2,
+                "request_id": "CR-001",
+                "record_type": "assemblies",
+                "record_id": "A-010",
+                "previous_status": "Approved",
+                "decision": "Rejected",
+                "engineer_name": "shlok",
+                "comments": "try testing this component again",
+                "timestamp": "2026-12-28T03:11:13.699735+00:00"
+            },
+            {
+                "history_id": 3,
+                "request_id": "CR-001",
+                "record_type": "assemblies",
+                "record_id": "A-010",
+                "previous_status": "Rejected",
+                "decision": "Approved",
+                "engineer_name": "shlok",
+                "comments": "try testing this component again",
+                "timestamp": "2026-12-28T03:11:14.943365+00:00"
+            }
+        ]
     }
-  },
-  "engineering_suggestions": {
-    "total_suggestions": 5,
-    "suggestions": [
-      {
-        "title": "Update BOM entries for replaced capacitor",
-        "action": "Replace part number C-1001 with C-0018 in all listed BOM lines",
-        "reason": "Ensures BOM reflects the component substitution",
-        "priority": "high",
-        "related_record_ids": [
-          "BOM-0014",
-          "BOM-0028",
-          "BOM-0060",
-          "BOM-0074",
-          "BOM-0115",
-          "BOM-0131"
-        ]
-      },
-      {
-        "title": "Revise affected documentation for component change",
-        "action": "Update affected documentation to reflect the new capacitor",
-        "reason": "Maintains documentation accuracy after part change",
-        "priority": "medium",
-        "related_record_ids": [
-          "DOC-019",
-          "DOC-025",
-          "DOC-016",
-          "DOC-010",
-          "DOC-022",
-          "DOC-003",
-          "DOC-012",
-          "DOC-023",
-          "DOC-013",
-          "DOC-021",
-          "DOC-007",
-          "DOC-017",
-          "DOC-020"
-        ]
-      },
-      {
-        "title": "Review test procedures linked to impacted assemblies",
-        "action": "Confirm test procedures accurately describe steps for assemblies using the new capacitor",
-        "reason": "Ensures procedures match the revised component",
-        "priority": "medium",
-        "related_record_ids": [
-          "DOC-018",
-          "DOC-009"
-        ]
-      },
-      {
-        "title": "Assess test coverage for all affected assemblies",
-        "action": "Perform a coverage review of electrical, functional, calibration, and inspection tests for impacted assemblies",
-        "reason": "Identifies any gaps in testing after the change",
-        "priority": "high",
-        "related_record_ids": [
-          "TEST-005",
-          "TEST-011",
-          "TEST-008",
-          "TEST-015",
-          "TEST-006",
-          "TEST-010",
-          "TEST-017",
-          "TEST-002",
-          "TEST-004",
-          "TEST-014",
-          "TEST-016",
-          "TEST-003",
-          "TEST-009",
-          "TEST-024",
-          "TEST-019",
-          "TEST-007",
-          "TEST-021",
-          "TEST-023",
-          "TEST-034"
-        ]
-      },
-      {
-        "title": "Validate supplier qualification records for new part",
-        "action": "Verify supplier qualification files are current and complete for the capacitor supplier",
-        "reason": "Confirms supplier meets qualification requirements for the part",
-        "priority": "medium",
-        "related_record_ids": [
-          "DOC-001",
-          "DOC-015",
-          "DOC-008"
-        ]
-      }
-    ],
-    "token_usage": {
-      "prompt_tokens": 4261,
-      "completion_tokens": 2456,
-      "total_tokens": 6717
-    }
-  }
 }

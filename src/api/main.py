@@ -19,9 +19,10 @@ from src.api.approvals import (
     get_eligible_change_items,
     record_item_decision,
 )
-from src.api.pdf_generator import generate_pdf
+from src.api.pdf_generator import generate_approvals_pdf, generate_pdf
 
 from src.engine.data_loader import load_engine_data
+from src.engine.impact_engine import analyze_change
 from src.engine.lineage import build_lineage_graph
 
 
@@ -56,6 +57,21 @@ def load_impact_results():
 
 
 def get_or_generate_report(request_id: str):
+    report_path = REPORTS_DIR / f"{request_id}.json"
+
+    # Reuse cached or custom-generated report if complete.
+    if report_path.exists():
+        with open(report_path, "r", encoding="utf-8") as file:
+            cached_report = json.load(file)
+
+        if (
+            "impact" in cached_report
+            and "item_explanations" in cached_report
+            and "token_usage" in cached_report
+        ):
+            ensure_approvals_initialized(cached_report)
+            return cached_report
+
     results = load_impact_results()
 
     selected_report = next(
@@ -71,19 +87,6 @@ def get_or_generate_report(request_id: str):
             status_code=404,
             detail="Change request not found"
         )
-
-    report_path = REPORTS_DIR / f"{request_id}.json"
-
-    # Reuse cached report only if item explanations are available.
-    if report_path.exists():
-        with open(report_path, "r", encoding="utf-8") as file:
-            cached_report = json.load(file)
-
-        if (
-            "item_explanations" in cached_report
-            and "token_usage" in cached_report
-        ):
-            return cached_report
 
     # Generate overall AI explanation.
     explanation = generate_explanation(selected_report)
@@ -151,6 +154,124 @@ def health_check():
         "status": "healthy",
         "application": "Engineering Change Impact Analysis"
     }
+
+
+@app.get("/api/components")
+def list_components():
+    data = load_engine_data()
+    return {"components": data["components"]}
+
+
+class CustomChangeRequest(BaseModel):
+    request_id: str | None = Field(default=None, description="Optional custom CR ID")
+    change_type: str = Field(..., description="replace_part or new_supplier_same_spec")
+    existing_component_id: str = Field(..., description="Existing component ID")
+    proposed_component_id: str | None = Field(default=None, description="Proposed replacement component ID")
+    existing_supplier: str | None = Field(default=None, description="Existing supplier/manufacturer")
+    proposed_supplier: str | None = Field(default=None, description="Proposed supplier/manufacturer")
+    spec_unchanged_confirmed: bool = Field(default=False, description="Confirmation that spec is unchanged")
+    change_reason: str = Field(..., description="Reason for engineering change")
+
+
+def validate_custom_change_request(payload: CustomChangeRequest, data: dict) -> dict:
+    """Validate explicit existing vs proposed change request fields."""
+    comp_lookup = data["component_lookup"]
+    existing_id = (payload.existing_component_id or "").strip()
+    if not existing_id or existing_id not in comp_lookup:
+        raise ValueError(f"Unknown or missing existing_component_id: '{existing_id}'")
+
+    reason = (payload.change_reason or "").strip()
+    if not reason:
+        raise ValueError("change_reason is mandatory and cannot be empty.")
+
+    existing_comp = comp_lookup[existing_id]
+
+    if payload.change_type == "replace_part":
+        proposed_id = (payload.proposed_component_id or "").strip()
+        if not proposed_id or proposed_id not in comp_lookup:
+            raise ValueError(f"Unknown or missing proposed_component_id: '{proposed_id}'")
+        if proposed_id == existing_id:
+            raise ValueError("proposed_component_id cannot be the same as existing_component_id.")
+        proposed_comp = comp_lookup[proposed_id]
+        return {
+            "existing_component": existing_comp,
+            "proposed_component_id": proposed_id,
+            "proposed_part_number": proposed_comp["part_number"],
+            "existing_supplier": existing_comp.get("supplier"),
+            "proposed_supplier": proposed_comp.get("supplier"),
+            "spec_unchanged_confirmed": False,
+            "change_reason": reason,
+        }
+
+    if payload.change_type == "new_supplier_same_spec":
+        existing_sup = (payload.existing_supplier or "").strip()
+        proposed_sup = (payload.proposed_supplier or "").strip()
+        if not existing_sup:
+            raise ValueError("existing_supplier is mandatory for new_supplier_same_spec.")
+        if not proposed_sup:
+            raise ValueError("proposed_supplier is mandatory for new_supplier_same_spec.")
+        if not payload.spec_unchanged_confirmed:
+            raise ValueError("spec_unchanged_confirmed must be true for new_supplier_same_spec.")
+        return {
+            "existing_component": existing_comp,
+            "proposed_component_id": None,
+            "proposed_part_number": None,
+            "existing_supplier": existing_sup,
+            "proposed_supplier": proposed_sup,
+            "spec_unchanged_confirmed": True,
+            "change_reason": reason,
+        }
+
+    raise ValueError(f"Unsupported change_type: '{payload.change_type}'. Must be 'replace_part' or 'new_supplier_same_spec'.")
+
+
+@app.post("/api/reports/analyze")
+def analyze_custom_change(payload: CustomChangeRequest):
+    data = load_engine_data()
+    try:
+        change_def = validate_custom_change_request(payload, data)
+    except ValueError as err:
+        raise HTTPException(status_code=422, detail=str(err))
+
+    impact = analyze_change(
+        component_id=change_def["existing_component"]["component_id"],
+        change_type=payload.change_type,
+        data=data,
+    )
+
+    request_id = (payload.request_id or "").strip() or f"CR-CUSTOM-{change_def['existing_component']['component_id']}"
+    report_input = {
+        "request_id": request_id,
+        "change_type": payload.change_type,
+        "description": change_def["change_reason"],
+        "change_reason": change_def["change_reason"],
+        "changed_component": impact["changed_component"],
+        "replacement_component_id": change_def["proposed_component_id"],
+        "replacement_part_number": change_def["proposed_part_number"],
+        "existing_supplier": change_def["existing_supplier"],
+        "new_supplier": change_def["proposed_supplier"],
+        "spec_unchanged_confirmed": change_def["spec_unchanged_confirmed"],
+        "change_definition": change_def,
+        "impact": impact,
+    }
+
+    explanation = generate_explanation(report_input)
+    item_explanations = generate_item_explanations(report_input)
+
+    report = {
+        **report_input,
+        "explanation": explanation,
+        "item_explanations": item_explanations,
+        "review_status": "pending",
+        "token_usage": {
+            "overall_explanation": explanation.get("token_usage", {}),
+            "item_explanations": item_explanations.get("token_usage", {}),
+            "engineering_suggestions": {},
+        },
+    }
+    ensure_approvals_initialized(report)
+    _save_report(request_id, report)
+    return report
 
 
 @app.get("/api/reports/{request_id}")
@@ -227,15 +348,20 @@ def download_report_pdf(request_id: str):
 def get_report_lineage(request_id: str):
 
     try:
-        results = load_impact_results()
-
-        selected_report = next(
-            (
-                item for item in results
-                if item["request_id"] == request_id
-            ),
-            None
-        )
+        report_path = REPORTS_DIR / f"{request_id}.json"
+        selected_report = None
+        if report_path.exists():
+            with open(report_path, "r", encoding="utf-8") as file:
+                selected_report = json.load(file)
+        else:
+            results = load_impact_results()
+            selected_report = next(
+                (
+                    item for item in results
+                    if item["request_id"] == request_id
+                ),
+                None
+            )
 
         if selected_report is None:
             raise HTTPException(
@@ -323,3 +449,19 @@ def get_report_approval_history(request_id: str):
 def get_report_eligible_items(request_id: str):
     report = get_or_generate_report(request_id)
     return get_eligible_change_items(report)
+
+
+@app.get("/api/reports/{request_id}/approvals/pdf")
+def download_approvals_pdf(request_id: str):
+    report = get_or_generate_report(request_id)
+    ensure_approvals_initialized(report)
+    pdf_buffer = generate_approvals_pdf(report)
+    return StreamingResponse(
+        pdf_buffer,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{request_id}_approvals_audit.pdf"'
+            )
+        },
+    )

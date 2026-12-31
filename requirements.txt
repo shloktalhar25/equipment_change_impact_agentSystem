@@ -8,3 +8,4 @@ pluggy==1.6.0
 python-dotenv
 groq
 reportlab
+mcp<2

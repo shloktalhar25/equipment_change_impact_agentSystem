@@ -1,0 +1,567 @@
+[
+    {
+        "request_id": "CR-001",
+        "status": "error",
+        "error": "Error code: 400 - {'error': {'message': \"Tool call validation failed: tool call validation failed: attempted to call tool 'JSON' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"JSON\", \"arguments\": {\\n  \"affected_assemblies\": [\\n    \"A-003\",\\n    \"A-004\",\\n    \"A-009\",\\n    \"A-010\",\\n    \"A-016\",\\n    \"A-017\",\\n    \"A-008\",\\n    \"A-002\",\\n    \"A-015\",\\n    \"A-007\",\\n    \"A-014\",\\n    \"A-001\"\\n  ],\\n  \"affected_products\": [\\n    \"P-001\",\\n    \"P-002\",\\n    \"P-003\"\\n  ],\\n  \"affected_tests\": [\\n    \"TEST-005\",\\n    \"TEST-011\",\\n    \"TEST-008\",\\n    \"TEST-015\",\\n    \"TEST-006\",\\n    \"TEST-010\",\\n    \"TEST-017\",\\n    \"TEST-002\",\\n    \"TEST-004\",\\n    \"TEST-014\",\\n    \"TEST-016\",\\n    \"TEST-003\",\\n    \"TEST-009\",\\n    \"TEST-024\",\\n    \"TEST-019\",\\n    \"TEST-007\",\\n    \"TEST-021\",\\n    \"TEST-023\",\\n    \"TEST-034\"\\n  ],\\n  \"affected_documents\": [\\n    \"DOC-001\",\\n    \"DOC-015\",\\n    \"DOC-019\",\\n    \"DOC-025\",\\n    \"DOC-016\",\\n    \"DOC-010\",\\n    \"DOC-018\",\\n    \"DOC-022\",\\n    \"DOC-009\",\\n    \"DOC-013\",\\n    \"DOC-021\",\\n    \"DOC-007\",\\n    \"DOC-017\",\\n    \"DOC-020\"\\n  ]\\n}}'}}",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-002",
+        "status": "ok",
+        "execution_time_seconds": 28.357323199999882,
+        "token_usage": {
+            "prompt_tokens": 2736,
+            "completion_tokens": 475,
+            "total_tokens": 3211
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 5,
+                "precision": 1.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "exact_match": false,
+                "missed_ids": [
+                    "DOC-007",
+                    "DOC-009",
+                    "DOC-017",
+                    "DOC-020",
+                    "DOC-026"
+                ],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-003",
+        "status": "ok",
+        "execution_time_seconds": 34.119131299999935,
+        "token_usage": {
+            "prompt_tokens": 3193,
+            "completion_tokens": 383,
+            "total_tokens": 3576
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-004",
+        "status": "error",
+        "error": "Expecting value: line 1 column 1 (char 0)",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-005",
+        "status": "ok",
+        "execution_time_seconds": 35.192214499999864,
+        "token_usage": {
+            "prompt_tokens": 2964,
+            "completion_tokens": 627,
+            "total_tokens": 3591
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 15,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 8,
+                "FP": 1,
+                "FN": 1,
+                "precision": 0.8888888888888888,
+                "recall": 0.8888888888888888,
+                "f1": 0.8888888888888888,
+                "exact_match": false,
+                "missed_ids": [
+                    "DOC-021"
+                ],
+                "unexpected_ids": [
+                    "DOC-21"
+                ]
+            }
+        }
+    },
+    {
+        "request_id": "CR-006",
+        "status": "ok",
+        "execution_time_seconds": 34.643643399999746,
+        "token_usage": {
+            "prompt_tokens": 2852,
+            "completion_tokens": 624,
+            "total_tokens": 3476
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 8,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-007",
+        "status": "ok",
+        "execution_time_seconds": 34.63463210000009,
+        "token_usage": {
+            "prompt_tokens": 2817,
+            "completion_tokens": 521,
+            "total_tokens": 3338
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 5,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 3,
+                "FP": 1,
+                "FN": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75,
+                "exact_match": false,
+                "missed_ids": [
+                    "TEST-019"
+                ],
+                "unexpected_ids": [
+                    "TEST-19"
+                ]
+            },
+            "documents": {
+                "TP": 10,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-008",
+        "status": "ok",
+        "execution_time_seconds": 34.11989259999973,
+        "token_usage": {
+            "prompt_tokens": 2771,
+            "completion_tokens": 482,
+            "total_tokens": 3253
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 11,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-009",
+        "status": "ok",
+        "execution_time_seconds": 35.15725480000037,
+        "token_usage": {
+            "prompt_tokens": 2941,
+            "completion_tokens": 581,
+            "total_tokens": 3522
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 12,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-010",
+        "status": "ok",
+        "execution_time_seconds": 35.87106189999986,
+        "token_usage": {
+            "prompt_tokens": 2899,
+            "completion_tokens": 524,
+            "total_tokens": 3423
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 6,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 9,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 7,
+                "FP": 0,
+                "FN": 1,
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1": 0.9333333333333333,
+                "exact_match": false,
+                "missed_ids": [
+                    "DOC-026"
+                ],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-011",
+        "status": "ok",
+        "execution_time_seconds": 35.045293899999706,
+        "token_usage": {
+            "prompt_tokens": 2707,
+            "completion_tokens": 459,
+            "total_tokens": 3166
+        },
+        "tool_calls_count": 4,
+        "categories": {
+            "assemblies": {
+                "TP": 3,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "products": {
+                "TP": 1,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "tests": {
+                "TP": 4,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            },
+            "documents": {
+                "TP": 2,
+                "FP": 0,
+                "FN": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "missed_ids": [],
+                "unexpected_ids": []
+            }
+        }
+    },
+    {
+        "request_id": "CR-012",
+        "status": "error",
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-013",
+        "status": "error",
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-014",
+        "status": "error",
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+        "categories": {}
+    },
+    {
+        "request_id": "CR-015",
+        "status": "error",
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01jy8ypd9ge9aab4jbbm9qw7gf` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+        "categories": {}
+    }
+]

@@ -193,6 +193,10 @@ def prepare_ai_context(impact_report):
         "replacement_part_number": impact_report.get(
             "replacement_part_number"
         ),
+        "existing_supplier": impact_report.get("existing_supplier"),
+        "new_supplier": impact_report.get("new_supplier"),
+        "spec_unchanged_confirmed": impact_report.get("spec_unchanged_confirmed"),
+        "change_reason": impact_report.get("change_reason"),
 
         "impact_summary": {
             "total_assemblies": len(assemblies),
@@ -312,8 +316,14 @@ def prepare_item_explanation_context(impact_report):
         change_request["replacement_component_id"] = impact_report["replacement_component_id"]
     if impact_report.get("replacement_part_number"):
         change_request["replacement_part_number"] = impact_report["replacement_part_number"]
+    if impact_report.get("existing_supplier"):
+        change_request["existing_supplier"] = impact_report["existing_supplier"]
     if impact_report.get("new_supplier"):
         change_request["new_supplier"] = impact_report["new_supplier"]
+    if impact_report.get("spec_unchanged_confirmed") is not None:
+        change_request["spec_unchanged_confirmed"] = impact_report["spec_unchanged_confirmed"]
+    if impact_report.get("change_reason"):
+        change_request["change_reason"] = impact_report["change_reason"]
 
     return {
         "change_request": change_request,

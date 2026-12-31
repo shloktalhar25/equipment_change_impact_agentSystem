@@ -177,31 +177,37 @@
                     }
                 ]
             }
-        ]
+        ],
+        "data_quality_warnings": []
     },
     "explanation": {
-        "executive_summary": "Changing the supplier of transistor Q-0120 from Supplier-C to Supplier-E (specifications unchanged) affects 3 assemblies (1 direct, 2 parent), 1 product, 4 incoming inspection tests, and 2 supplier‑qualification documents.",
-        "change_overview": "The proposed change replaces the current supplier of part Q-0120 with a new supplier while keeping the part specification identical. No part number change is indicated.",
-        "assembly_analysis": "Three assemblies are impacted: one assembly directly incorporates Q-0120, and two higher‑level parent assemblies include that direct assembly. All assemblies will need to be updated in their bill‑of‑materials to reference the new supplier.",
-        "product_analysis": "One finished product that includes the affected assemblies will be impacted. The product’s design remains unchanged because the component spec is identical, but the product record must reflect the new supplier reference.",
-        "test_analysis": "Four tests are impacted, all classified under incoming inspection. These tests will need to verify the quality and conformance of the newly sourced Q-0120 parts during receipt.",
-        "document_analysis": "Two documents, both in the supplier‑qualification category, are affected. They should be revised to replace Supplier-C with Supplier-E and to capture any new qualification evidence required for Supplier-E.",
+        "executive_summary": "Changing the supplier for transistor Q-0120 from Supplier-C to Supplier-E affects 3 assemblies (1 direct, 2 parent), 1 product, 4 incoming inspection tests, and 2 supplier‑qualification documents.",
+        "change_overview": "The proposed engineering change replaces the current supplier of part Q-0120 with a new supplier while keeping the same part number and specifications. No design or functional modifications are required.",
+        "assembly_analysis": "A total of three assemblies are impacted. One assembly uses Q-0120 directly; two additional parent assemblies include the directly affected assembly as a sub‑component. No further downstream assemblies are reported.",
+        "product_analysis": "One finished product incorporates the affected assemblies, therefore the product is considered impacted by the supplier change.",
+        "test_analysis": "Four incoming‑inspection tests are linked to the component. All four are categorized as incoming inspection, reflecting the need to verify the new supplier's parts meet existing specifications.",
+        "document_analysis": "Two documents classified under supplier qualification are impacted, requiring updates to reflect the new supplier relationship.",
         "limitations": [
-            "The analysis provides only counts; specific assembly, product, test, and document identifiers are not included.",
-            "No assessment of actual functional or reliability impact was performed beyond the unchanged specification claim.",
-            "Compatibility of the new supplier’s production processes with existing manufacturing flow is not verified.",
-            "The report does not include any cost, schedule, or supply‑chain risk evaluation."
+            "Counts are provided without specific assembly, product, test, or document identifiers.",
+            "No assessment of mechanical, electrical, or functional performance impact is included; the analysis assumes specification equivalence.",
+            "Potential downstream effects beyond the reported parent assemblies are unknown.",
+            "The report does not contain detailed test procedures or qualification criteria."
         ],
-        "engineer_review_required": true
+        "engineer_review_required": true,
+        "token_usage": {
+            "prompt_tokens": 651,
+            "completion_tokens": 437,
+            "total_tokens": 1088
+        }
     },
     "item_explanations": {
         "total_items": 10,
-        "total_batches": 4,
+        "total_batches": 2,
         "explanations": [
             {
                 "record_type": "assemblies",
                 "record_id": "A-010",
-                "reason": "This assembly is directly affected because its bill of materials includes the component whose supplier is changing.",
+                "reason": "Assembly A-010 (Chromatography Analyzer PCB 1-2) is directly affected because BOM-0061 records component COMP-120 (Q-0120) at ref designator Q1 (quantity 4). Change request CR-011 proposes changing the supplier of Q-0120 from Supplier-C to Supplier-E, so BOM-0061 requires engineering review.",
                 "cited_source_ids": [
                     "BOM-0061"
                 ]
@@ -209,7 +215,7 @@
             {
                 "record_type": "assemblies",
                 "record_id": "A-008",
-                "reason": "This assembly is impacted as it is a parent of an assembly that contains the component with the supplier change.",
+                "reason": "Assembly A-008 (Chromatography Analyzer Module 1) is indirectly impacted as a parent assembly because its child assembly A-010 (Chromatography Analyzer PCB 1-2) is directly affected by CR-011. The parent‑child link is documented by source A-010.",
                 "cited_source_ids": [
                     "A-010"
                 ]
@@ -217,7 +223,7 @@
             {
                 "record_type": "assemblies",
                 "record_id": "A-007",
-                "reason": "This assembly is impacted as it is a parent of an assembly that is itself affected by the supplier change.",
+                "reason": "[CR-011] Assembly A-007 (Chromatography Analyzer Main Assembly) is indirectly impacted as a higher‑level parent because its child assembly A-008 is itself impacted by the supplier change. The relationship is recorded in source A-008.",
                 "cited_source_ids": [
                     "A-008"
                 ]
@@ -225,7 +231,7 @@
             {
                 "record_type": "products",
                 "record_id": "P-002",
-                "reason": "The product is affected because it includes assemblies that are linked to the changed component.",
+                "reason": "Product P-002 (Chromatography Analyzer) is indirectly affected because it includes assemblies A-010, A-008, and A-007, all of which are impacted by change request CR-011. The product‑assembly links are shown by sources A-010, A-008, and A-007.",
                 "cited_source_ids": [
                     "A-010",
                     "A-008",
@@ -235,7 +241,7 @@
             {
                 "record_type": "tests",
                 "record_id": "TEST-004",
-                "reason": "The test is affected because it applies to an assembly that contains the changed component.",
+                "reason": "Incoming Inspection Test 4 (TEST-004) applies to assembly A-010, which is directly affected by the supplier change in CR-011; therefore the test plan must be reviewed.",
                 "cited_source_ids": [
                     "TEST-004"
                 ]
@@ -243,7 +249,7 @@
             {
                 "record_type": "tests",
                 "record_id": "TEST-014",
-                "reason": "The test is affected because it applies to an assembly that contains the changed component.",
+                "reason": "Incoming Inspection Test 14 (TEST-014) applies to assembly A-010, which is directly affected by change request CR-011; the test requirements need verification.",
                 "cited_source_ids": [
                     "TEST-014"
                 ]
@@ -251,7 +257,7 @@
             {
                 "record_type": "tests",
                 "record_id": "TEST-016",
-                "reason": "This incoming inspection test is affected because it applies to an assembly that incorporates the component whose supplier is being changed.",
+                "reason": "Incoming Inspection Test 16 (TEST-016) applies to assembly A-010, directly impacted by the supplier change in CR-011, so the test scope must be re‑evaluated.",
                 "cited_source_ids": [
                     "TEST-016"
                 ]
@@ -259,7 +265,7 @@
             {
                 "record_type": "tests",
                 "record_id": "TEST-007",
-                "reason": "This incoming inspection test is affected because it applies to an assembly that incorporates the component whose supplier is being changed.",
+                "reason": "Incoming Inspection Test 7 (TEST-007) applies to assembly A-007, which is indirectly affected (parent impact) because its descendant assemblies are impacted by CR-011; the test documentation should be checked for relevance.",
                 "cited_source_ids": [
                     "TEST-007"
                 ]
@@ -267,7 +273,7 @@
             {
                 "record_type": "documents",
                 "record_id": "DOC-001",
-                "reason": "This supplier qualification document is affected because it is linked to an assembly that includes the component whose supplier is being changed.",
+                "reason": "Document DOC-001 (Supplier Qualification 1) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2) that contains component COMP-120 (Q-0120) whose supplier is changing from Supplier-C to Supplier-E under change request CR-011. The supplier qualification must be updated to reflect the new supplier.",
                 "cited_source_ids": [
                     "DOC-001"
                 ]
@@ -275,12 +281,157 @@
             {
                 "record_type": "documents",
                 "record_id": "DOC-015",
-                "reason": "This document is affected because it is linked to an assembly that contains the component whose supplier is being changed.",
+                "reason": "Document DOC-015 (Supplier Qualification 15) is directly affected because it is linked to Assembly A-010 (Chromatography Analyzer PCB 1-2) that includes component COMP-120 (Q-0120) whose supplier is being changed to Supplier-E per CR-011. The qualification document requires revision to capture the new supplier information.",
                 "cited_source_ids": [
                     "DOC-015"
                 ]
             }
-        ]
+        ],
+        "token_usage": {
+            "prompt_tokens": 3023,
+            "completion_tokens": 2061,
+            "total_tokens": 5084
+        }
     },
-    "review_status": "pending"
+    "review_status": "pending",
+    "token_usage": {
+        "overall_explanation": {
+            "prompt_tokens": 651,
+            "completion_tokens": 437,
+            "total_tokens": 1088
+        },
+        "item_explanations": {
+            "prompt_tokens": 3023,
+            "completion_tokens": 2061,
+            "total_tokens": 5084
+        },
+        "engineering_suggestions": {}
+    },
+    "approvals": {
+        "items": {
+            "assemblies:A-010": {
+                "record_type": "assemblies",
+                "record_id": "A-010",
+                "name": "A-010",
+                "source_evidence_ids": [
+                    "BOM-0061"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-008": {
+                "record_type": "assemblies",
+                "record_id": "A-008",
+                "name": "A-008",
+                "source_evidence_ids": [
+                    "A-010"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "assemblies:A-007": {
+                "record_type": "assemblies",
+                "record_id": "A-007",
+                "name": "A-007",
+                "source_evidence_ids": [
+                    "A-008"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "products:P-002": {
+                "record_type": "products",
+                "record_id": "P-002",
+                "name": "Chromatography Analyzer",
+                "source_evidence_ids": [
+                    "A-010",
+                    "A-008",
+                    "A-007"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-004": {
+                "record_type": "tests",
+                "record_id": "TEST-004",
+                "name": "Incoming Inspection Test 4",
+                "source_evidence_ids": [
+                    "TEST-004"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-014": {
+                "record_type": "tests",
+                "record_id": "TEST-014",
+                "name": "Incoming Inspection Test 14",
+                "source_evidence_ids": [
+                    "TEST-014"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-016": {
+                "record_type": "tests",
+                "record_id": "TEST-016",
+                "name": "Incoming Inspection Test 16",
+                "source_evidence_ids": [
+                    "TEST-016"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "tests:TEST-007": {
+                "record_type": "tests",
+                "record_id": "TEST-007",
+                "name": "Incoming Inspection Test 7",
+                "source_evidence_ids": [
+                    "TEST-007"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-001": {
+                "record_type": "documents",
+                "record_id": "DOC-001",
+                "name": "Supplier Qualification 1",
+                "source_evidence_ids": [
+                    "DOC-001"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            },
+            "documents:DOC-015": {
+                "record_type": "documents",
+                "record_id": "DOC-015",
+                "name": "Supplier Qualification 15",
+                "source_evidence_ids": [
+                    "DOC-015"
+                ],
+                "status": "Pending",
+                "engineer_name": null,
+                "comments": null,
+                "updated_at": null
+            }
+        },
+        "history": []
+    }
 }

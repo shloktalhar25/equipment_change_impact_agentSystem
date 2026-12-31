@@ -11,13 +11,154 @@ const reportTitle = document.getElementById("reportTitle");
 const summaryCards = document.getElementById("summaryCards");
 const reportContent = document.getElementById("reportContent");
 let currentRequestId = null;
+let currentReport = null;
 let itemExplanationLookup = new Map();
 let lineageCy = null;
 let loadedLineageRequestId = null;
 let loadedSuggestionsRequestId = null;
+let lineageDataCache = null;
+let annotatedGraphCache = null;
+let selectedLineageNodeId = null;
+let collapsedBranchNodeIds = new Set();
+let lineageControlsInitialized = false;
+let currentSuggestions = null;
 function setStatus(message, isError = false) {
     statusMessage.textContent = message;
     statusMessage.style.color = isError ? "#dc2626" : "#64748b";
+}
+
+let componentCatalog = [];
+
+async function loadComponentCatalog() {
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/components`);
+        if (!res.ok) return;
+        const data = await res.json();
+        componentCatalog = data.components || [];
+
+        const existingSel = document.getElementById("existingComponentSelect");
+        const proposedSel = document.getElementById("proposedComponentSelect");
+        if (!existingSel || !proposedSel) return;
+
+        componentCatalog.forEach(c => {
+            const label = `${c.component_id} (${c.part_number} · ${c.class} · ${c.supplier})`;
+            const opt1 = document.createElement("option");
+            opt1.value = c.component_id;
+            opt1.textContent = label;
+            existingSel.appendChild(opt1);
+
+            const opt2 = document.createElement("option");
+            opt2.value = c.component_id;
+            opt2.textContent = label;
+            proposedSel.appendChild(opt2);
+        });
+    } catch (_) {
+        // Non-blocking if backend is offline at page load
+    }
+}
+
+function updateCustomChangePreview() {
+    const type = document.getElementById("customChangeType")?.value;
+    const existingId = document.getElementById("existingComponentSelect")?.value;
+    const proposedId = document.getElementById("proposedComponentSelect")?.value;
+    const existingSup = document.getElementById("existingSupplierInput")?.value.trim();
+    const proposedSup = document.getElementById("proposedSupplierInput")?.value.trim();
+    const specConfirmed = document.getElementById("specUnchangedCheckbox")?.checked;
+    const reason = document.getElementById("changeReasonInput")?.value.trim();
+    const preview = document.getElementById("changePreviewBox");
+    if (!preview) return;
+
+    const existingComp = componentCatalog.find(c => c.component_id === existingId);
+    const proposedComp = componentCatalog.find(c => c.component_id === proposedId);
+
+    if (!existingComp) {
+        preview.textContent = "Select an existing component to preview the change.";
+        return;
+    }
+
+    if (type === "replace_part") {
+        const before = `${existingComp.component_id} (${existingComp.part_number})`;
+        const after = proposedComp ? `${proposedComp.component_id} (${proposedComp.part_number})` : "[Select proposed component]";
+        preview.textContent = `Before: ${before} → After: ${after}` + (reason ? ` | Reason: ${reason}` : "");
+    } else {
+        const beforeSup = existingSup || existingComp.supplier || "[Existing supplier]";
+        const afterSup = proposedSup || "[Proposed supplier]";
+        const specText = specConfirmed ? "Spec unchanged confirmed" : "Spec confirmation required";
+        preview.textContent = `Component: ${existingComp.component_id} (${existingComp.part_number}) | Supplier Before: ${beforeSup} → After: ${afterSup} | ${specText}` + (reason ? ` | Reason: ${reason}` : "");
+    }
+}
+
+function initializeCustomChangeForm() {
+    const typeSel = document.getElementById("customChangeType");
+    const existingSel = document.getElementById("existingComponentSelect");
+    const replaceFields = document.getElementById("replacePartFields");
+    const supplierFields = document.getElementById("supplierChangeFields");
+
+    if (!typeSel) return;
+
+    const syncVisibility = () => {
+        const isReplace = typeSel.value === "replace_part";
+        replaceFields?.classList.toggle("hidden", !isReplace);
+        supplierFields?.classList.toggle("hidden", isReplace);
+        updateCustomChangePreview();
+    };
+
+    typeSel.addEventListener("change", syncVisibility);
+    existingSel?.addEventListener("change", () => {
+        const comp = componentCatalog.find(c => c.component_id === existingSel.value);
+        const supInput = document.getElementById("existingSupplierInput");
+        if (comp && supInput) supInput.value = comp.supplier || "";
+        updateCustomChangePreview();
+    });
+
+    ["proposedComponentSelect", "existingSupplierInput", "proposedSupplierInput", "specUnchangedCheckbox", "changeReasonInput"]
+        .forEach(id => document.getElementById(id)?.addEventListener("input", updateCustomChangePreview));
+
+    document.getElementById("analyzeCustomBtn")?.addEventListener("click", async () => {
+        const payload = {
+            change_type: typeSel.value,
+            existing_component_id: existingSel?.value || "",
+            proposed_component_id: document.getElementById("proposedComponentSelect")?.value || null,
+            existing_supplier: document.getElementById("existingSupplierInput")?.value.trim() || null,
+            proposed_supplier: document.getElementById("proposedSupplierInput")?.value.trim() || null,
+            spec_unchanged_confirmed: Boolean(document.getElementById("specUnchangedCheckbox")?.checked),
+            change_reason: document.getElementById("changeReasonInput")?.value.trim() || ""
+        };
+
+        setStatus("Analyzing explicit change request...");
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/reports/analyze`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (!res.ok) throw new Error(result.detail || "Custom change analysis failed.");
+
+            currentRequestId = result.request_id;
+            currentReport = result;
+            loadedSuggestionsRequestId = null;
+            loadedLineageRequestId = null;
+            downloadBtn.disabled = false;
+            reportTitle.textContent = `Impact Report — ${result.request_id}`;
+
+            renderSummary(result.impact);
+            renderExplanation(result.explanation);
+            buildExplanationLookup(result.item_explanations);
+            renderAssemblyTable(result.impact.affected_assemblies);
+            renderProductTable(result.impact.affected_products);
+            renderTestTable(result.impact.affected_tests);
+            renderDocumentTable(result.impact.affected_documents);
+
+            reportSection.classList.remove("hidden");
+            setStatus("Custom impact report generated successfully.");
+        } catch (err) {
+            setStatus(err.message, true);
+        }
+    });
+
+    syncVisibility();
+    loadComponentCatalog();
 }
 
 function buildExplanationLookup(itemExplanations) {
@@ -31,10 +172,12 @@ function buildExplanationLookup(itemExplanations) {
     });
 }
 async function loadLineageGraph(requestId) {
-    if (loadedLineageRequestId === requestId) {
+    initializeLineageControls();
+
+    if (loadedLineageRequestId === requestId && lineageDataCache) {
         if (lineageCy) {
             lineageCy.resize();
-            lineageCy.fit();
+            lineageCy.fit(undefined, 36);
         }
         return;
     }
@@ -48,9 +191,16 @@ async function loadLineageGraph(requestId) {
     }
 
     const result = await response.json();
+    lineageDataCache = result;
+    annotatedGraphCache = buildAnnotatedDependencyGraph(result, currentReport);
+    selectedLineageNodeId = null;
+    collapsedBranchNodeIds.clear();
 
-    renderLineageSummary(result.summary);
-    renderLineageGraph(result.graph);
+    populateProductBranchFilter(annotatedGraphCache);
+    renderLineageNarrative(result, currentReport);
+    renderLineageSummary(result);
+    applyLineageFiltersAndRender();
+    renderLineageRelatedPanels(null);
 
     loadedLineageRequestId = requestId;
 }
@@ -69,19 +219,20 @@ async function loadEngineeringSuggestions(requestId) {
             `${API_BASE_URL}/api/reports/${encodeURIComponent(requestId)}/suggestions`
         );
 
+        const result = await response.json().catch(() => ({}));
         if (!response.ok) {
-            throw new Error("Failed to fetch engineering suggestions.");
+            throw new Error(result.detail || "Failed to fetch engineering suggestions.");
         }
 
-        const result = await response.json();
         console.log("Suggestions API response:", result);
-        renderEngineeringSuggestions(result.suggestions || []);
+        currentSuggestions = result.suggestions || [];
+        renderEngineeringSuggestions(currentSuggestions);
 
         loadedSuggestionsRequestId = requestId;
 
     } catch (error) {
         console.error(error);
-        container.textContent = "Unable to load engineering suggestions.";
+        container.textContent = error.message || "Unable to load engineering suggestions.";
     }
 }
 
@@ -119,19 +270,368 @@ function renderEngineeringSuggestions(suggestions) {
     });
 }
 
-function renderLineageSummary(summary) {
+function renderLineageSummary(lineageResult) {
     const container = document.getElementById("lineageSummary");
+    container.replaceChildren();
 
-    container.innerHTML = "";
+    const comp = lineageResult?.changed_component || currentReport?.impact?.changed_component || {};
+    const nodes = lineageResult?.graph?.nodes || [];
+    const directCount = nodes.filter(n => n.type === "assembly" && n.impact_type === "direct").length;
+    const parentCount = nodes.filter(n => n.type === "assembly" && n.impact_type === "parent").length;
+    const productCount = nodes.filter(n => n.type === "product").length;
+    const testCount = (currentReport?.impact?.affected_tests || []).length;
+    const docCount = (currentReport?.impact?.affected_documents || []).length;
 
-    container.appendChild(
-        createSummaryCard("Graph Nodes", summary.total_nodes)
-    );
+    const compLabel = comp.part_number ? `${comp.component_id} (${comp.part_number})` : (comp.component_id || "-");
+    const compCard = createSummaryCard("Changed Component", compLabel);
+    compCard.querySelector("h3").style.fontSize = "1.1rem";
 
-    container.appendChild(
-        createSummaryCard("Relationships", summary.total_edges)
+    container.append(
+        compCard,
+        createSummaryCard("Direct Assemblies", directCount),
+        createSummaryCard("Propagated Parents", parentCount),
+        createSummaryCard("Affected Products", productCount),
+        createSummaryCard("Affected Tests", testCount),
+        createSummaryCard("Affected Documents", docCount)
     );
 }
+
+function populateProductBranchFilter(graph) {
+    const select = document.getElementById("filterProductBranch");
+    if (!select) return;
+    select.replaceChildren();
+
+    const allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "All Product Branches";
+    select.appendChild(allOpt);
+
+    (graph?.nodes || [])
+        .filter(n => n.type === "product")
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .forEach(p => {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = `${p.id} (${p.label})`;
+            select.appendChild(opt);
+        });
+}
+
+function getUpstreamAncestorIds(startNodeId, edges) {
+    const ancestors = new Set([startNodeId]);
+    const queue = [startNodeId];
+    while (queue.length) {
+        const cur = queue.shift();
+        edges.forEach(e => {
+            if (e.target === cur && !ancestors.has(e.source)) {
+                ancestors.add(e.source);
+                queue.push(e.source);
+            }
+        });
+    }
+    return ancestors;
+}
+
+function renderLineageNarrative(lineageResult, report) {
+    const el = document.getElementById("lineageNarrative");
+    if (!el) return;
+    const comp = lineageResult?.changed_component || report?.impact?.changed_component || {};
+    const nodes = lineageResult?.graph?.nodes || [];
+    const directCount = nodes.filter(n => n.type === "assembly" && n.impact_type === "direct").length;
+    const parentCount = nodes.filter(n => n.type === "assembly" && n.impact_type === "parent").length;
+    const prodCount = nodes.filter(n => n.type === "product").length;
+    const testCount = (report?.impact?.affected_tests || []).length;
+    const docCount = (report?.impact?.affected_documents || []).length;
+
+    const compText = comp.part_number ? `${comp.component_id} (${comp.part_number})` : (comp.component_id || "The changed component");
+    el.textContent =
+        `Component ${compText} directly affects ${directCount} assembl${directCount === 1 ? "y" : "ies"} via BOM usage` +
+        (parentCount ? `, propagates through ${parentCount} parent assembl${parentCount === 1 ? "y" : "ies"}` : "") +
+        `, and reaches ${prodCount} finished product${prodCount === 1 ? "" : "s"}. ` +
+        `${testCount} qualification test${testCount === 1 ? "" : "s"} and ${docCount} technical document${docCount === 1 ? "" : "s"} are linked for review.`;
+}
+
+function buildAnnotatedDependencyGraph(lineageResult, report) {
+    const baseNodes = lineageResult?.graph?.nodes || [];
+    const baseEdges = lineageResult?.graph?.edges || [];
+    const approvals = report?.approvals?.items || {};
+    const compId = lineageResult?.changed_component?.component_id;
+
+    const getApprovalStatus = (cat, id) => approvals[`${cat}:${id}`]?.status || "Pending";
+
+    const nodes = baseNodes.map(n => {
+        const cat = n.type === "assembly" ? "assemblies" : n.type === "product" ? "products" : null;
+        const approvalStatus = n.type === "component" ? "N/A" : getApprovalStatus(cat, n.id);
+        const classification = n.type === "component"
+            ? "Root"
+            : (n.type === "assembly" && n.impact_type === "direct")
+                ? "Direct"
+                : "Propagated";
+        const shortReason = n.type === "component"
+            ? `Changed (${report?.change_type || "change"})`
+            : n.type === "assembly"
+                ? (n.impact_type === "direct" ? "Direct BOM match" : "Child assembly impact")
+                : "Contains affected assembly";
+        const evCount = baseEdges.filter(e => e.target === n.id && e.evidence?.source_id).length;
+        return {
+            ...n,
+            classification,
+            shortReason,
+            evidenceCount: evCount,
+            approvalStatus
+        };
+    });
+
+    const nodeIds = new Set(nodes.map(n => n.id));
+    const edges = [...baseEdges];
+
+    (report?.impact?.affected_tests || []).forEach(t => {
+        if (!nodeIds.has(t.test_id)) {
+            nodeIds.add(t.test_id);
+            nodes.push({
+                id: t.test_id,
+                type: "test",
+                label: t.name || t.test_id,
+                test_type: t.type,
+                classification: "Propagated",
+                shortReason: `${t.type} test`,
+                evidenceCount: (t.evidence || []).length,
+                approvalStatus: getApprovalStatus("tests", t.test_id)
+            });
+        }
+        const targetParent = t.applies_to_assembly_id && nodeIds.has(t.applies_to_assembly_id)
+            ? t.applies_to_assembly_id
+            : compId;
+        if (targetParent) {
+            edges.push({
+                id: `test:${t.test_id}:${targetParent}`,
+                source: targetParent,
+                target: t.test_id,
+                relationship: t.applies_to_assembly_id ? "verified_by_test" : "class_test",
+                evidence: (t.evidence || [])[0] || { source_id: t.test_id }
+            });
+        }
+    });
+
+    (report?.impact?.affected_documents || []).forEach(d => {
+        if (!nodeIds.has(d.doc_id)) {
+            nodeIds.add(d.doc_id);
+            nodes.push({
+                id: d.doc_id,
+                type: "document",
+                label: d.title || d.doc_id,
+                doc_type: d.type,
+                classification: "Propagated",
+                shortReason: `${d.type} doc`,
+                evidenceCount: (d.evidence || []).length,
+                approvalStatus: getApprovalStatus("documents", d.doc_id)
+            });
+        }
+        const targetParent = d.linked_assembly_id && nodeIds.has(d.linked_assembly_id)
+            ? d.linked_assembly_id
+            : compId;
+        if (targetParent) {
+            edges.push({
+                id: `doc:${d.doc_id}:${targetParent}`,
+                source: targetParent,
+                target: d.doc_id,
+                relationship: d.linked_assembly_id ? "documented_by" : "class_document",
+                evidence: (d.evidence || [])[0] || { source_id: d.doc_id }
+            });
+        }
+    });
+
+    return { nodes, edges };
+}
+
+function getFilteredGraph(graph) {
+    const showDirect = document.getElementById("filterDirect")?.checked ?? true;
+    const showPropagated = document.getElementById("filterPropagated")?.checked ?? true;
+    const showAssemblies = document.getElementById("filterAssemblies")?.checked ?? true;
+    const showProducts = document.getElementById("filterProducts")?.checked ?? true;
+    const showTestsDocs = document.getElementById("filterTestsDocs")?.checked ?? true;
+    const branchProductId = document.getElementById("filterProductBranch")?.value || "all";
+
+    let branchAllowedIds = null;
+    if (branchProductId !== "all") {
+        branchAllowedIds = getUpstreamAncestorIds(branchProductId, graph.edges || []);
+    }
+
+    // Collect descendants of any collapsed branch nodes
+    const hiddenByCollapse = new Set();
+    if (collapsedBranchNodeIds.size) {
+        const adj = new Map();
+        (graph.edges || []).forEach(e => {
+            if (!adj.has(e.source)) adj.set(e.source, []);
+            adj.get(e.source).push(e.target);
+        });
+        collapsedBranchNodeIds.forEach(startId => {
+            const q = [...(adj.get(startId) || [])];
+            while (q.length) {
+                const cur = q.shift();
+                if (!hiddenByCollapse.has(cur)) {
+                    hiddenByCollapse.add(cur);
+                    (adj.get(cur) || []).forEach(nxt => q.push(nxt));
+                }
+            }
+        });
+    }
+
+    const visibleNodes = (graph.nodes || []).filter(node => {
+        if (hiddenByCollapse.has(node.id)) return false;
+        if (branchAllowedIds && !branchAllowedIds.has(node.id)) return false;
+        if (node.type === "component") return true;
+        if (node.type === "product") return showProducts;
+        if (node.type === "test" || node.type === "document") return showTestsDocs;
+        if (node.type === "assembly") {
+            if (!showAssemblies) return false;
+            if (node.impact_type === "direct" && !showDirect) return false;
+            if (node.impact_type === "parent" && !showPropagated) return false;
+            return true;
+        }
+        return true;
+    });
+
+    const visibleIds = new Set(visibleNodes.map(n => n.id));
+    const visibleEdges = (graph.edges || []).filter(
+        e => visibleIds.has(e.source) && visibleIds.has(e.target)
+    );
+
+    return { nodes: visibleNodes, edges: visibleEdges };
+}
+
+function computeLayeredPositions(nodes, edges) {
+    const nodeById = new Map(nodes.map(n => [n.id, n]));
+    const layerOf = new Map();
+
+    nodes.forEach(n => {
+        if (n.type === "component") layerOf.set(n.id, 0);
+        else if (n.type === "assembly" && n.impact_type === "direct") layerOf.set(n.id, 1);
+    });
+
+    let maxAsmLayer = 1;
+    let changed = true;
+    let guard = 0;
+    while (changed && guard < nodes.length + 2) {
+        changed = false;
+        guard += 1;
+        edges.forEach(e => {
+            const srcNode = nodeById.get(e.source);
+            const tgtNode = nodeById.get(e.target);
+            if (!srcNode || !tgtNode) return;
+            if (tgtNode.type === "assembly" && tgtNode.impact_type === "parent") {
+                const srcLayer = layerOf.get(e.source) ?? 1;
+                const nextLayer = srcLayer + 1;
+                if ((layerOf.get(e.target) ?? 0) < nextLayer) {
+                    layerOf.set(e.target, nextLayer);
+                    if (nextLayer > maxAsmLayer) maxAsmLayer = nextLayer;
+                    changed = true;
+                }
+            }
+        });
+    }
+
+    const productLayer = maxAsmLayer + 1;
+    nodes.forEach(n => {
+        if (n.type === "product") layerOf.set(n.id, productLayer);
+        else if (!layerOf.has(n.id)) layerOf.set(n.id, 1);
+    });
+
+    const columns = new Map();
+    nodes.forEach(n => {
+        const col = layerOf.get(n.id);
+        if (!columns.has(col)) columns.set(col, []);
+        columns.get(col).push(n);
+    });
+
+    const positions = {};
+    const xSpacing = 270;
+    const ySpacing = 105;
+
+    Array.from(columns.keys()).sort((a, b) => a - b).forEach(col => {
+        const colNodes = columns.get(col).sort((a, b) => a.id.localeCompare(b.id));
+        const totalHeight = (colNodes.length - 1) * ySpacing;
+        colNodes.forEach((n, idx) => {
+            positions[n.id] = {
+                x: col * xSpacing + 120,
+                y: idx * ySpacing - totalHeight / 2 + 280
+            };
+        });
+    });
+
+    return positions;
+}
+
+function applyLineageFiltersAndRender() {
+    if (!annotatedGraphCache) return;
+    const filtered = getFilteredGraph(annotatedGraphCache);
+    renderLineageGraph(filtered);
+}
+
+function initializeLineageControls() {
+    if (lineageControlsInitialized) return;
+    lineageControlsInitialized = true;
+
+    ["filterDirect", "filterPropagated", "filterAssemblies", "filterProducts", "filterTestsDocs", "filterProductBranch"]
+        .forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener("change", () => {
+                selectedLineageNodeId = null;
+                document.getElementById("lineageFocusBtn").disabled = true;
+                document.getElementById("lineageToggleBranchBtn").disabled = true;
+                applyLineageFiltersAndRender();
+                renderLineageRelatedPanels(null);
+            });
+        });
+
+    document.getElementById("lineageToggleBranchBtn")?.addEventListener("click", () => {
+        if (!selectedLineageNodeId) return;
+        if (collapsedBranchNodeIds.has(selectedLineageNodeId)) {
+            collapsedBranchNodeIds.delete(selectedLineageNodeId);
+        } else {
+            collapsedBranchNodeIds.add(selectedLineageNodeId);
+        }
+        document.getElementById("lineageToggleBranchBtn").textContent =
+            collapsedBranchNodeIds.has(selectedLineageNodeId) ? "Expand Branch" : "Collapse Branch";
+        applyLineageFiltersAndRender();
+    });
+
+    document.getElementById("lineageFitBtn")?.addEventListener("click", () => {
+        if (lineageCy) lineageCy.fit(undefined, 36);
+    });
+    document.getElementById("lineageZoomInBtn")?.addEventListener("click", () => {
+        if (lineageCy) lineageCy.zoom({ level: lineageCy.zoom() * 1.2, renderedPosition: { x: lineageCy.width() / 2, y: lineageCy.height() / 2 } });
+    });
+    document.getElementById("lineageZoomOutBtn")?.addEventListener("click", () => {
+        if (lineageCy) lineageCy.zoom({ level: lineageCy.zoom() * 0.8, renderedPosition: { x: lineageCy.width() / 2, y: lineageCy.height() / 2 } });
+    });
+    document.getElementById("lineageAllPathsBtn")?.addEventListener("click", () => {
+        if (!lineageCy) return;
+        lineageCy.elements().removeClass("dimmed highlighted");
+        lineageCy.fit(undefined, 36);
+    });
+    document.getElementById("lineageFocusBtn")?.addEventListener("click", () => {
+        if (!lineageCy || !selectedLineageNodeId) return;
+        const node = lineageCy.getElementById(selectedLineageNodeId);
+        if (node.length) {
+            const path = node.predecessors().union(node).union(node.successors());
+            lineageCy.fit(path, 50);
+        }
+    });
+    document.getElementById("lineageResetBtn")?.addEventListener("click", () => {
+        selectedLineageNodeId = null;
+        document.getElementById("lineageFocusBtn").disabled = true;
+        if (lineageCy) {
+            lineageCy.elements().removeClass("dimmed highlighted");
+            lineageCy.fit(undefined, 36);
+        }
+        document.getElementById("lineageEdgeInfo").textContent = "Hover or click an edge to inspect its source relationship.";
+        document.getElementById("lineageNodeDetails").innerHTML =
+            '<p class="muted-text">Click any node in the propagation map to inspect its details, impact path, source evidence, and linked tests/documents.</p>';
+        renderLineageRelatedPanels(null);
+    });
+}
+
 function renderLineageGraph(graph) {
     if (typeof cytoscape === "undefined") {
         throw new Error("Cytoscape library is not loaded.");
@@ -141,13 +641,16 @@ function renderLineageGraph(graph) {
         lineageCy.destroy();
     }
 
+    const positions = computeLayeredPositions(graph.nodes, graph.edges);
+
     const elements = [
         ...graph.nodes.map(node => ({
             data: {
                 ...node,
                 id: node.id,
-                label: node.label
-            }
+                displayLabel: `${node.id} · ${node.label}\n${node.type.toUpperCase()} (${node.classification})\n${node.shortReason} | Ev:${node.evidenceCount} | ${node.approvalStatus}`
+            },
+            position: positions[node.id]
         })),
         ...graph.edges.map(edge => ({
             data: {
@@ -158,55 +661,63 @@ function renderLineageGraph(graph) {
             }
         }))
     ];
-    const graphContainer = document.getElementById("lineageGraph");
 
-    graphContainer.style.width = "100%";
-    graphContainer.style.height = "650px";
+    const useDagre = typeof cytoscapeDagre !== "undefined" && typeof dagre !== "undefined";
+    if (useDagre && typeof cytoscape.use === "function") {
+        try { cytoscape.use(cytoscapeDagre); } catch (_) { /* already registered */ }
+    }
+
     lineageCy = cytoscape({
         container: document.getElementById("lineageGraph"),
         elements,
-        layout: {
-            name: "breadthfirst",
-            directed: true,
-            padding: 40,
-            spacingFactor: 1.3
-        },
+        autoungrabify: true,
+        layout: useDagre
+            ? { name: "dagre", rankDir: "LR", nodeSep: 28, rankSep: 90, padding: 30 }
+            : { name: "preset", padding: 36 },
         style: [
             {
                 selector: "node",
                 style: {
-                    "label": "data(label)",
+                    "label": "data(displayLabel)",
                     "text-wrap": "wrap",
-                    "text-max-width": 110,
-                    "font-size": 11,
+                    "text-max-width": 170,
+                    "font-size": 10,
+                    "font-weight": 600,
+                    "shape": "round-rectangle",
                     "background-color": "#64748b",
-                    "color": "#1e293b",
-                    "text-valign": "bottom",
-                    "text-margin-y": 8,
-                    "width": 42,
-                    "height": 42
+                    "color": "#ffffff",
+                    "text-valign": "center",
+                    "text-halign": "center",
+                    "width": 185,
+                    "height": 64,
+                    "padding": "6px",
+                    "border-width": 2,
+                    "border-color": "#ffffff"
                 }
             },
             {
                 selector: 'node[type="component"]',
-                style: {
-                    "background-color": "#f59e0b",
-                    "shape": "diamond"
-                }
+                style: { "background-color": "#ea580c" }
             },
             {
-                selector: 'node[type="assembly"]',
-                style: {
-                    "background-color": "#3b82f6",
-                    "shape": "round-rectangle"
-                }
+                selector: 'node[type="assembly"][impact_type="direct"]',
+                style: { "background-color": "#2563eb" }
+            },
+            {
+                selector: 'node[type="assembly"][impact_type="parent"]',
+                style: { "background-color": "#7c3aed" }
             },
             {
                 selector: 'node[type="product"]',
-                style: {
-                    "background-color": "#16a34a",
-                    "shape": "hexagon"
-                }
+                style: { "background-color": "#16a34a" }
+            },
+            {
+                selector: 'node[type="test"]',
+                style: { "background-color": "#0d9488" }
+            },
+            {
+                selector: 'node[type="document"]',
+                style: { "background-color": "#d97706" }
             },
             {
                 selector: "edge",
@@ -215,45 +726,301 @@ function renderLineageGraph(graph) {
                     "line-color": "#94a3b8",
                     "target-arrow-color": "#94a3b8",
                     "target-arrow-shape": "triangle",
-                    "curve-style": "bezier",
-                    "label": "data(relationship)",
-                    "font-size": 8
+                    "curve-style": "taxi",
+                    "taxi-direction": "rightward",
+                    "arrow-scale": 1.1
+                }
+            },
+            {
+                selector: ".dimmed",
+                style: {
+                    "opacity": 0.18
+                }
+            },
+            {
+                selector: "node.highlighted",
+                style: {
+                    "border-width": 3,
+                    "border-color": "#0f172a",
+                    "opacity": 1
+                }
+            },
+            {
+                selector: "edge.highlighted",
+                style: {
+                    "width": 3,
+                    "line-color": "#0f172a",
+                    "target-arrow-color": "#0f172a",
+                    "opacity": 1
                 }
             }
         ]
     });
 
     lineageCy.on("tap", "node", event => {
-        renderLineageNodeDetails(event.target.data(), graph.edges);
+        const cyNode = event.target;
+        selectedLineageNodeId = cyNode.id();
+        document.getElementById("lineageFocusBtn").disabled = false;
+        const toggleBtn = document.getElementById("lineageToggleBranchBtn");
+        toggleBtn.disabled = false;
+        toggleBtn.textContent = collapsedBranchNodeIds.has(selectedLineageNodeId) ? "Expand Branch" : "Collapse Branch";
+
+        const pathElements = cyNode.predecessors().union(cyNode).union(cyNode.successors());
+        lineageCy.elements().addClass("dimmed").removeClass("highlighted");
+        pathElements.removeClass("dimmed").addClass("highlighted");
+
+        renderLineageNodeDetails(cyNode.data(), annotatedGraphCache || lineageDataCache.graph);
+        renderLineageRelatedPanels(cyNode.data());
     });
+
+    const showEdgeDetails = event => {
+        const edge = event.target.data();
+        const ev = edge.evidence || {};
+        const srcText = ev.source_id ? ` | Source: ${ev.source_id}` : "";
+        document.getElementById("lineageEdgeInfo").textContent =
+            `${edge.source} → ${edge.target} (${edge.relationship.replaceAll("_", " ")}${srcText})`;
+    };
+
+    lineageCy.on("mouseover", "edge", showEdgeDetails);
+    lineageCy.on("tap", "edge", showEdgeDetails);
 }
 
-function renderLineageNodeDetails(node, edges) {
-    const container = document.getElementById("lineageNodeDetails");
+function findReadablePathsToNode(targetNodeId, graph) {
+    const nodesById = new Map((graph.nodes || []).map(n => [n.id, n]));
+    const compNode = (graph.nodes || []).find(n => n.type === "component");
+    if (!compNode) return [];
+    if (compNode.id === targetNodeId) {
+        return [`${compNode.id} (${compNode.label})`];
+    }
 
-    const relatedEdges = edges.filter(
-        edge => edge.source === node.id || edge.target === node.id
+    const adj = new Map();
+    (graph.edges || []).forEach(e => {
+        if (!adj.has(e.source)) adj.set(e.source, []);
+        adj.get(e.source).push(e.target);
+    });
+
+    const paths = [];
+    const dfs = (cur, trail) => {
+        if (paths.length >= 6) return;
+        if (cur === targetNodeId) {
+            paths.push(
+                trail.map(id => {
+                    const n = nodesById.get(id);
+                    return n ? `${n.id} (${n.label})` : id;
+                }).join(" → ")
+            );
+            return;
+        }
+        for (const nxt of adj.get(cur) || []) {
+            if (!trail.includes(nxt)) {
+                dfs(nxt, [...trail, nxt]);
+            }
+        }
+    };
+    dfs(compNode.id, [compNode.id]);
+    return paths;
+}
+
+function getRelatedTestsAndDocs(nodeData) {
+    const tests = currentReport?.impact?.affected_tests || [];
+    const docs = currentReport?.impact?.affected_documents || [];
+    if (!nodeData) return { tests, docs };
+
+    if (nodeData.type === "component") {
+        const cls = nodeData.component_class;
+        return {
+            tests: tests.filter(t => t.applies_to_component_class === cls),
+            docs: docs.filter(d => d.linked_component_class === cls)
+        };
+    }
+    if (nodeData.type === "assembly") {
+        return {
+            tests: tests.filter(t => t.applies_to_assembly_id === nodeData.id),
+            docs: docs.filter(d => d.linked_assembly_id === nodeData.id)
+        };
+    }
+    if (nodeData.type === "product") {
+        const prod = (currentReport?.impact?.affected_products || []).find(p => p.product_id === nodeData.id);
+        const asmSet = new Set(prod?.affected_assemblies || []);
+        return {
+            tests: tests.filter(t => asmSet.has(t.applies_to_assembly_id)),
+            docs: docs.filter(d => asmSet.has(d.linked_assembly_id))
+        };
+    }
+    return { tests: [], docs: [] };
+}
+
+function renderLineageRelatedPanels(nodeData) {
+    const { tests, docs } = getRelatedTestsAndDocs(nodeData);
+    const testsPanel = document.getElementById("lineageTestsPanel");
+    const docsPanel = document.getElementById("lineageDocsPanel");
+    document.getElementById("lineageTestCount").textContent = tests.length;
+    document.getElementById("lineageDocCount").textContent = docs.length;
+
+    testsPanel.replaceChildren();
+    if (!tests.length) {
+        const p = document.createElement("p");
+        p.textContent = "No linked tests for the current selection.";
+        testsPanel.appendChild(p);
+    } else {
+        tests.forEach(t => {
+            const div = document.createElement("div");
+            div.className = "lineage-list-item";
+            const target = t.applies_to_assembly_id || t.applies_to_component_class || "-";
+            div.textContent = `${t.test_id} (${t.name}) — ${t.type} [Target: ${target}]`;
+            testsPanel.appendChild(div);
+        });
+    }
+
+    docsPanel.replaceChildren();
+    if (!docs.length) {
+        const p = document.createElement("p");
+        p.textContent = "No linked documents for the current selection.";
+        docsPanel.appendChild(p);
+    } else {
+        docs.forEach(d => {
+            const div = document.createElement("div");
+            div.className = "lineage-list-item";
+            const target = d.linked_assembly_id || d.linked_component_class || "-";
+            div.textContent = `${d.doc_id} (${d.title}) — ${d.type} [Linked: ${target}]`;
+            docsPanel.appendChild(div);
+        });
+    }
+}
+
+function renderLineageNodeDetails(node, graph) {
+    const container = document.getElementById("lineageNodeDetails");
+    container.replaceChildren();
+
+    const edges = graph?.edges || [];
+    const upstream = edges.filter(e => e.target === node.id);
+    const downstream = edges.filter(e => e.source === node.id);
+    const classification =
+        node.type === "component"
+            ? "Root Changed Component"
+            : node.type === "assembly"
+                ? (node.impact_type === "direct" ? "Direct Impact" : "Propagated Impact")
+                : "Propagated Impact (Product)";
+
+    const expCategory = node.type === "assembly"
+        ? "assemblies"
+        : node.type === "product"
+            ? "products"
+            : node.type === "test"
+                ? "tests"
+                : node.type === "document"
+                    ? "documents"
+                    : null;
+    const aiExp = expCategory ? getItemExplanation(expCategory, node.id) : null;
+    const paths = findReadablePathsToNode(node.id, graph);
+    const { tests, docs } = getRelatedTestsAndDocs(node);
+    const approvalItem = expCategory ? currentReport?.approvals?.items?.[`${expCategory}:${node.id}`] : null;
+    const approvalHistory = (currentReport?.approvals?.history || []).filter(
+        h => h.record_type === expCategory && h.record_id === node.id
+    );
+    const relatedSuggestions = (currentSuggestions || currentReport?.engineering_suggestions?.suggestions || []).filter(
+        s => Array.isArray(s.related_record_ids) && s.related_record_ids.includes(node.id)
     );
 
-    container.innerHTML = `
-        <h3>${node.label}</h3>
-        <p><strong>Type:</strong> ${node.type}</p>
-        <p><strong>ID:</strong> ${node.id}</p>
-        <h4>Connected relationships</h4>
-        ${relatedEdges.length
-            ? relatedEdges.map(edge => `
-                    <p>
-                        ${edge.source} → ${edge.target}
-                        (${edge.relationship})
-                    </p>
-                    ${(edge.evidence || []).map(item =>
-                `<p>Source: ${item.source_id || "N/A"}</p>`
-            ).join("")
-                }
-                `).join("")
-            : "<p>No connected relationships.</p>"
+    const evidenceIds = new Set(aiExp?.cited_source_ids || []);
+    [...upstream, ...downstream].forEach(e => {
+        if (e.evidence?.source_id) evidenceIds.add(e.evidence.source_id);
+    });
+
+    const title = document.createElement("h3");
+    title.textContent = `${node.id} — ${node.label}`;
+
+    const meta = document.createElement("p");
+    meta.innerHTML = `<strong>Type:</strong> ${node.type} &nbsp;|&nbsp; <strong>Classification:</strong> ${classification}`;
+
+    container.append(title, meta);
+
+    if (aiExp?.reason) {
+        const whyH = document.createElement("h4");
+        whyH.textContent = "Why Affected";
+        const whyP = document.createElement("p");
+        whyP.textContent = aiExp.reason;
+        container.append(whyH, whyP);
+    }
+
+    if (paths.length) {
+        const pathH = document.createElement("h4");
+        pathH.textContent = "Impact Propagation Path";
+        container.appendChild(pathH);
+        paths.forEach(pStr => {
+            const box = document.createElement("div");
+            box.className = "lineage-path-box";
+            box.textContent = pStr;
+            container.appendChild(box);
+        });
+    }
+
+    const relH = document.createElement("h4");
+    relH.textContent = "Parent / Child Relationships";
+    const relList = document.createElement("ul");
+    if (!upstream.length && !downstream.length) {
+        const li = document.createElement("li");
+        li.textContent = "No connected relationships in current filter.";
+        relList.appendChild(li);
+    } else {
+        upstream.forEach(e => {
+            const li = document.createElement("li");
+            li.textContent = `Upstream: ${e.source} → ${e.target} (${e.relationship})`;
+            relList.appendChild(li);
+        });
+        downstream.forEach(e => {
+            const li = document.createElement("li");
+            li.textContent = `Downstream: ${e.source} → ${e.target} (${e.relationship})`;
+            relList.appendChild(li);
+        });
+    }
+    container.append(relH, relList);
+
+    const evH = document.createElement("h4");
+    evH.textContent = "Source Evidence IDs";
+    const evP = document.createElement("p");
+    evP.textContent = evidenceIds.size ? Array.from(evidenceIds).join(", ") : "None";
+    container.append(evH, evP);
+
+    const tdH = document.createElement("h4");
+    tdH.textContent = `Related Tests (${tests.length}) & Documents (${docs.length})`;
+    const tdP = document.createElement("p");
+    const tText = tests.slice(0, 4).map(t => t.test_id).join(", ") || "None";
+    const dText = docs.slice(0, 4).map(d => d.doc_id).join(", ") || "None";
+    tdP.textContent = `Tests: ${tText}${tests.length > 4 ? " ..." : ""} | Documents: ${dText}${docs.length > 4 ? " ..." : ""}`;
+    container.append(tdH, tdP);
+
+    if (relatedSuggestions.length) {
+        const sugH = document.createElement("h4");
+        sugH.textContent = "AI Engineering Suggestions (Advisory Only — Not Approval)";
+        container.appendChild(sugH);
+        relatedSuggestions.forEach(s => {
+            const box = document.createElement("div");
+            box.className = "advisory-note";
+            box.textContent = `[${(s.priority || "medium").toUpperCase()}] ${s.title}: ${s.action}`;
+            container.appendChild(box);
+        });
+    }
+
+    if (approvalItem) {
+        const appH = document.createElement("h4");
+        appH.textContent = "Engineer Approval";
+        const appP = document.createElement("p");
+        appP.textContent = `Status: ${approvalItem.status}` +
+            (approvalItem.engineer_name ? ` | Engineer: ${approvalItem.engineer_name}` : "") +
+            (approvalItem.comments ? ` | Comments: ${approvalItem.comments}` : "");
+        container.append(appH, appP);
+
+        if (approvalHistory.length) {
+            const histList = document.createElement("ul");
+            approvalHistory.forEach(h => {
+                const li = document.createElement("li");
+                li.textContent = `${h.previous_status} → ${h.decision} by ${h.engineer_name} (${h.timestamp})`;
+                histList.appendChild(li);
+            });
+            container.appendChild(histList);
         }
-    `;
+    }
 }
 
 
@@ -667,6 +1434,7 @@ async function generateReport() {
             throw new Error(result.detail || "Report generation failed.");
         }
         currentRequestId = result.request_id;
+        currentReport = result;
         loadedSuggestionsRequestId = null;
         loadedLineageRequestId = null;
         downloadBtn.disabled = false;
@@ -752,6 +1520,15 @@ downloadBtn.addEventListener("click", () => {
         `${API_BASE_URL}/api/reports/${encodeURIComponent(currentRequestId)}/pdf`;
 
     window.location.href = pdfUrl;
+});
+
+document.getElementById("downloadApprovalsPdfBtn")?.addEventListener("click", () => {
+    if (!currentRequestId) {
+        setApprovalStatus("Generate a report before downloading.", true);
+        return;
+    }
+    window.location.href =
+        `${API_BASE_URL}/api/reports/${encodeURIComponent(currentRequestId)}/approvals/pdf`;
 });
 
 function setApprovalStatus(message, isError = false) {
@@ -928,3 +1705,4 @@ async function submitApprovalDecision(requestId, recordType, recordId, action) {
 }
 
 initializeReportTabs();
+initializeCustomChangeForm();
