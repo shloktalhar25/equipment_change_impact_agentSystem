@@ -51,8 +51,8 @@ I also implemented a free-acting tool-calling agent (Design 2) and an MCP server
 *Design 2 measurements should be supported by the corresponding evaluation logs. Benchmark accuracy figures are based on synthetic datasets and do not establish real-world engineering accuracy. Cost per request was not independently measured.*
 
 ## Links
-
-- **Loom:** [Add Loom URL]
+- **Loom(Quick Explanation):** https://www.loom.com/share/6e6252444f90473cb31d22afb186ac41
+- **Loom(implementation):** https://www.loom.com/share/83cf11ad3148446db8c53f80cb80ae33
 - **Memo PDF:** `docs/TransformTechX_ECIA_Final_Evaluation_Memo.pdf`
 - **Live demo:** `uvicorn src.api.main:app --host 127.0.0.1 --port 8001`
 - **Frontend:** `python -m http.server 5500 --directory frontend`
