@@ -109,7 +109,7 @@ The free-acting Design 2 agent was separately evaluated on the same 15 requests 
 
 - **[Project Submission](SUBMISSION.md)** — Main evaluation summary, key results and submission details.
 - **[AI Usage Log](AI_LOG.md)** — AI tools used, observed failures and how they were caught.
-- **[Mid-Project Change Note](mid_project_change.md)** — Changes introduced during development.
+- **[Mid-Project Change Note](MID_PROJECT_CHANGE.md)** — Changes introduced during development.
 - **[Final Evaluation Memo](final_evaluation_memo.pdf)** — Detailed benchmark results, architecture comparison and limitations.
 
 ---
