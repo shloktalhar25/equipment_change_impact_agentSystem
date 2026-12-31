@@ -44,7 +44,7 @@ The deterministic engine remains responsible for the core impact calculation. AI
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone shloktalhar25/equipment_change_impact_agentSystem
 cd TransformTechX-ECIA
 ```
 
