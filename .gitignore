@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .cursor/
+
+data/generated/reports/
+data/generated/test_report.json
+test_report_store.py
+test_supabase.py
