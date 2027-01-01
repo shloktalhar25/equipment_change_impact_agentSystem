@@ -3,9 +3,11 @@ faker
 fastapi
 uvicorn
 pydantic
-pytest==8.4.2
-pluggy==1.6.0
 python-dotenv
 groq
 reportlab
 mcp<2
+supabase
+# Developement and testing dependencies
+#pytest==8.4.2 
+#pluggy==1.6.0

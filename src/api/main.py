@@ -25,13 +25,20 @@ from src.engine.data_loader import load_engine_data
 from src.engine.impact_engine import analyze_change
 from src.engine.lineage import build_lineage_graph
 
+from src.db.report_store import (
+    USE_SUPABASE,
+    get_report,
+    save_report
+)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 RESULTS_PATH = BASE_DIR / "data" / "generated" / "impact_results.json"
 
 REPORTS_DIR = BASE_DIR / "data" / "generated" / "reports"
-REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+if not USE_SUPABASE:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 app = FastAPI(
@@ -60,9 +67,9 @@ def get_or_generate_report(request_id: str):
     report_path = REPORTS_DIR / f"{request_id}.json"
 
     # Reuse cached or custom-generated report if complete.
-    if report_path.exists():
-        with open(report_path, "r", encoding="utf-8") as file:
-            cached_report = json.load(file)
+    cached_report = get_report(request_id, report_path)
+
+    if cached_report:
 
         if (
             "impact" in cached_report
@@ -111,8 +118,8 @@ def get_or_generate_report(request_id: str):
 
     # Persist the complete report.
     ensure_approvals_initialized(report)
-    with open(report_path, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4, ensure_ascii=False)
+    save_report(report, report_path)
+
 
     return report
 
@@ -124,8 +131,7 @@ class ApprovalDecisionRequest(BaseModel):
 
 def _save_report(request_id: str, report: dict):
     report_path = REPORTS_DIR / f"{request_id}.json"
-    with open(report_path, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4, ensure_ascii=False)
+    save_report(report, report_path)
 
 
 def _apply_decision(request_id: str, record_type: str, record_id: str, decision: str, payload: ApprovalDecisionRequest):
@@ -306,8 +312,7 @@ def get_engineering_suggestions(request_id: str):
 
         report_path = REPORTS_DIR / f"{request_id}.json"
 
-        with open(report_path, "w", encoding="utf-8") as file:
-            json.dump(report, file, indent=2)
+        _save_report(request_id, report)
 
         return suggestions
 
@@ -346,13 +351,13 @@ def download_report_pdf(request_id: str):
         )
 @app.get("/api/reports/{request_id}/lineage")
 def get_report_lineage(request_id: str):
-
     try:
         report_path = REPORTS_DIR / f"{request_id}.json"
-        selected_report = None
-        if report_path.exists():
-            with open(report_path, "r", encoding="utf-8") as file:
-                selected_report = json.load(file)
+
+        report = get_report(request_id, report_path)
+
+        if report is not None:
+            selected_report = report
         else:
             results = load_impact_results()
             selected_report = next(
@@ -366,9 +371,10 @@ def get_report_lineage(request_id: str):
         if selected_report is None:
             raise HTTPException(
                 status_code=404,
-                detail="Change request not found"
+                detail=f"Report not found for request_id: {request_id}"
             )
 
+       
         impact = selected_report["impact"]
 
         # Convert affected assembly and product lists into dictionaries.
