@@ -591,7 +591,7 @@ def _explain_batch_with_recovery(client, batch_context, token_usage, batch_numbe
                 messages.append({"role": "assistant", "content": raw_content})
                 messages.append({"role": "user", "content": "Return valid JSON matching the required schema."})
                 continue
-            raise last_error
+            raise last_error or ValueError(f"Batch {batch_number} failed validation.")
 
         explanations = result.get("explanations")
         if not isinstance(explanations, list):
@@ -600,7 +600,7 @@ def _explain_batch_with_recovery(client, batch_context, token_usage, batch_numbe
                 messages.append({"role": "assistant", "content": raw_content})
                 messages.append({"role": "user", "content": "Return a JSON object with an 'explanations' list."})
                 continue
-            raise last_error
+            raise last_error or ValueError(f"Batch {batch_number} failed validation.")
 
         # Validate item-by-item so valid explanations are kept without regeneration.
         errors = []
@@ -642,7 +642,7 @@ def _explain_batch_with_recovery(client, batch_context, token_usage, batch_numbe
                 },
             ]
 
-    raise last_error
+    raise last_error or ValueError(f"Batch {batch_number} failed validation.")
 
 
 def generate_item_explanations(impact_report, batch_size=8, inter_batch_delay=8):
@@ -1002,38 +1002,79 @@ Engineering impact report:
     # 
     client = get_groq_client()
 
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "Generate evidence-based engineering recommendations. "
-                    "Never invent source IDs. "
-                    "Keep record IDs out of titles, actions and reasons. "
-                    "Put source references only in related_record_ids."
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Generate evidence-based engineering recommendations. "
+                "Never invent source IDs. "
+                "Keep record IDs out of titles, actions and reasons. "
+                "Put source references only in related_record_ids."
+            )
+        },
+        {
+            "role": "user",
+            "content": prompt
+        }
+    ]
+
+    total_usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+    last_error = None
+    suggestions = None
+
+    for attempt in range(3):
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=messages,
+            temperature=0.2,
+            max_completion_tokens=3000,
+            response_format={"type": "json_object"}
+        )
+
+        attempt_usage = extract_token_usage(response)
+        for k in total_usage:
+            total_usage[k] += attempt_usage[k]
+
+        raw_content = response.choices[0].message.content
+        try:
+            result = json.loads(raw_content)
+            suggestions = result.get("suggestions", [])
+
+            if not 3 <= len(suggestions) <= 5:
+                raise ValueError(
+                    f"Expected between 3 and 5 suggestions, received {len(suggestions)}."
                 )
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        temperature=0.2,
-        max_completion_tokens=3000,
-        response_format={"type": "json_object"}
-    )
 
-    result = json.loads(response.choices[0].message.content)
-    result["token_usage"] = extract_token_usage(response)
-    suggestions = result.get("suggestions", [])
+            _validate_engineering_suggestions_list(suggestions, record_lookup, valid_source_ids)
+            last_error = None
+            break
+        except (ValueError, json.JSONDecodeError) as err:
+            last_error = err
+            if attempt < 2:
+                messages.append({"role": "assistant", "content": raw_content})
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        f"Your previous JSON failed validation: {err}. "
+                        "Fix this exact issue: return 3 to 5 suggestions, put record IDs ONLY in related_record_ids, "
+                        "match record ID prefixes to the suggestion category, and include all impacted DOC-* IDs across suggestions."
+                    )
+                })
+            else:
+                raise last_error or ValueError("Engineering suggestions failed validation.")
 
+    return {
+        "total_suggestions": len(suggestions),
+        "suggestions": suggestions,
+        "token_usage": total_usage
+    }
+
+
+def _validate_engineering_suggestions_list(suggestions, record_lookup, valid_source_ids):
     if not 3 <= len(suggestions) <= 5:
         raise ValueError(
             f"Expected between 3 and 5 suggestions, received {len(suggestions)}."
         )
-
-    #
     
     for suggestion in suggestions:
 
@@ -1200,10 +1241,3 @@ Engineering impact report:
             f"Suggestions are missing impacted documents: "
             f"{sorted(missing_docs)}"
         )
-
-
-    return {
-        "total_suggestions": len(suggestions),
-        "suggestions": suggestions,
-        "token_usage": result["token_usage"]
-    }
