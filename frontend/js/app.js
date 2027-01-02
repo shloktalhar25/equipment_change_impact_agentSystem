@@ -605,10 +605,23 @@ function initializeLineageControls() {
         if (lineageCy) lineageCy.fit(undefined, 36);
     });
     document.getElementById("lineageZoomInBtn")?.addEventListener("click", () => {
-        if (lineageCy) lineageCy.zoom({ level: lineageCy.zoom() * 1.2, renderedPosition: { x: lineageCy.width() / 2, y: lineageCy.height() / 2 } });
+        if (!lineageCy) return;
+        const nextZoom = Math.min(2.5, lineageCy.zoom() * 1.25);
+        lineageCy.zoom({
+            level: nextZoom,
+            renderedPosition: { x: lineageCy.width() / 2, y: lineageCy.height() / 2 }
+        });
     });
     document.getElementById("lineageZoomOutBtn")?.addEventListener("click", () => {
-        if (lineageCy) lineageCy.zoom({ level: lineageCy.zoom() * 0.8, renderedPosition: { x: lineageCy.width() / 2, y: lineageCy.height() / 2 } });
+        if (!lineageCy) return;
+        const nextZoom = Math.max(0.25, lineageCy.zoom() * 0.8);
+        lineageCy.zoom({
+            level: nextZoom,
+            renderedPosition: { x: lineageCy.width() / 2, y: lineageCy.height() / 2 }
+        });
+        if (nextZoom <= 0.35) {
+            lineageCy.center();
+        }
     });
     document.getElementById("lineageAllPathsBtn")?.addEventListener("click", () => {
         if (!lineageCy) return;
@@ -676,6 +689,9 @@ function renderLineageGraph(graph) {
         container: document.getElementById("lineageGraph"),
         elements,
         autoungrabify: true,
+        minZoom: 0.25,
+        maxZoom: 2.5,
+        wheelSensitivity: 0.25,
         layout: useDagre
             ? { name: "dagre", rankDir: "LR", nodeSep: 28, rankSep: 90, padding: 30 }
             : { name: "preset", padding: 36 },
